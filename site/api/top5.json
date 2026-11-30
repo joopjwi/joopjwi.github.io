@@ -7,37 +7,39 @@
  "maxPrice": 10000,
  "currency": "KRW",
  "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 updatedAt 기준이며 쿠팡에서 바뀔 수 있음. 이미지 저작권은 판매자에게 있음.",
- "selection": "auto",
+ "selection": "curated",
  "count": 5,
  "items": [
   {
    "rank": 1,
-   "productId": "2233944989",
-   "productName": "국내산 알배기",
-   "price": 2580,
-   "imageUrl": "https://img3c.coupangcdn.com/image/retail/images/6843631065462347-75b36d8f-5b10-4b8e-a674-cd6e481ce214.png",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=2233944989&itemId=3812413037&vendorItemId=71797311591&traceid=V0-113-c08de07eceb715c2&pt=0&slot=4",
-   "category": "식품·간식",
+   "productId": "9040217221",
+   "productName": "비로르 무타공 주방 선반 키친타올 걸이",
+   "price": 3030,
+   "imageUrl": "https://ads-partners.coupang.com/image1/sRMrQv1hpaTuSIAXsXEwnXaMtr_YFJIYemsc6L3SbNZqAwq3CP7EKRm-teira7Bfw40GP6jnQg_yN169ZoUJJivu2J58n3oiGJ28LM1DD0D2MbCxPBbfg3ukJiF9k4QyhVGvuYALfw__YOGouX1OBvwq7n4YKrF5pLeq1xSCLkpWj51QHS8iulyVOl5Wnn6GPjKPwb4w2wN3x8-oxewpVdrQiUTFpzdQq1Gw-Fu7gSyHaQKRL3z5b_Bi-VZJ-kjLO2LMbMmvQGvJqkxutysj0KwLgU-m_P31nXsyjsmO20iwHpm-Pxt2ZHzdG4zmLPjNF_WbmNwI-dqx0lawCH9hhgKIaW9z5ypJG4nqvGchhEajmNnq_m1kMd6c5D5OYcHsdby_t7VemKCOqZaNLonVPkFyqe4N9ov7IPX1xz4DetGBPCvNXkBVCNH0R5MhKOOa-ZVCKtrd0BmCfq5GWV_AFU5cWVG6X0BgFPavE6BLa80T4t7kpJqqP54dZaJ3fgWGXZoVeEGjQN9ameuU3k9D7eirrQ==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9040217221&itemId=26613772660&vendorItemId=93586802661&traceid=V0-153-3b2d5d3077a4b499&requestid=20261201063156165031688719&token=31850C%7CMIXED&pt=0&slot=7",
+   "category": "신기한템",
    "updatedAt": "2026-12-01T06:31:47+09:00",
-   "overallRank": 1,
-   "subCategory": "식품",
+   "overallRank": 10,
+   "subCategory": "주방 꿀템",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_best_category",
-    "coupangRank": 4,
-    "keyword": null,
-    "joopjwiScore": 1.35
+    "source": "coupang_keyword_search",
+    "coupangRank": 7,
+    "keyword": "주방 꿀템",
+    "joopjwiScore": 1.09
    },
    "price_history": {
-    "previousPrice": 5000,
-    "previousPriceDate": "2026-11-17",
-    "dropPercent": 48
+    "previousPrice": 3180,
+    "previousPriceDate": "2026-11-28",
+    "dropPercent": 5
    },
-   "tags": [],
+   "tags": [
+    "궁금한 템"
+   ],
    "validation": {
     "price": "ok",
     "affiliateUrl": "ok",
@@ -48,15 +50,15 @@
   },
   {
    "rank": 2,
-   "productId": "8010806804",
-   "productName": "풀무원 퓨어 무라벨 생수, 2L, 12개",
-   "price": 6900,
-   "imageUrl": "https://ads-partners.coupang.com/image1/xx1effihzcaqkooix0D-vsF3hp3TxAWn-8ZtHpP9yL_cvRrJ-vpYmVoCSjRN8D7jT7AoAlWOJxY6mbXp-h0slAQQmtKWUiBmQKDpJv5NOUVk7lLWgRjgopX5x8Yd8hl5UMoz0kfbpFVl0gXqyKRVJGT3JX0r-KKVH_SfS_Y7DOKE5EQPrFfy9fPWm_lJrzJ2m40a5KN8OLPLctxolNgpgVzZjjUMvEhfcv9aYVrjlyJdNYJWW0P_OqFjDFB4XPdyVgP5oGsyZcU8FoZ9spQkZoxazEwaYt_Y53-g08bvG5qZ51jHhrmIilYf-J6zNJSBWb34f8iiBIuwqP37VT4Qu_tSwvmZ2ZUDuPtrFnleTZWRh_2Uo3uh4jK8L85iJy8FHtZV_M-znPvmaXbQZpk9FbnC47TlgmjWR808ya6FBdnRZaF1Oz-gAA6HOZ3YUdU8JwPmvoKWfzumLnmEwU9CwL0LpYUc_x2AQ_7eVGIBg5F-Wj-r8mHmvbWCN0zAviMQX_Hv7PjWFfMf61T_Fqog_6_eReRrArYoKvlVEkgLrEk30eGKX-K1upllXs4dLZxYzN8bQ0k=",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8010806804&itemId=27311078171&vendorItemId=86494112156&traceid=V0-153-813b314348313aea&clickBeacon=744e6470-ed05-11f1-93e2-a933a05838eb%7E3&requestid=20261201063150687030357073&token=31850C%7CMIXED&pt=1&slot=4",
-   "category": "식품·간식",
+   "productId": "8176112350",
+   "productName": "바른리빙 스르륵 자동 계란보관함",
+   "price": 2850,
+   "imageUrl": "https://ads-partners.coupang.com/image1/OF8SLp2b5UhH0HTVOFOCmJNRIaMg2sYvxfs-SwIYt8L5i2W1Sw2l-qBaxuOjlMpZErynNelFEtjC-oERJ1s1sYP6kmdhrQ8jKPnxH_HV6IVZVp9j-tYvLGR1M27YHBJ5QBVGT3QDW5TWEofIXqKfdUetvQmDOe83I-Yy3qI-_HYIP0iF7_VxiDB7V750H0-qX_zBL7VrvVmlMchjWrhTVbysWAhSYKb9sFe82ng3ibhPaIDLzEncsAhHb3LVOEfDSafcs0Q1a8DIwaaTEbpya1wuaPdXZVMk9damjBg9T9Ydcz7l1apQnNyZ7--lfvlAieLFxUxBeTJG2lSsVfLR0cJ2yJvXWWdnTBJrKZCFmZJX2nraQ4h5F2yjQ_155YdmHD5erBSvLFjOUCKG28sZwvRVj9jGr3eDOy6O2hZkqCc7hzfD9DE0tG5-4b0Qw-ZeHlXSwCxqXz4CiLrgpuCT1q4Ij-GUplyV3x-lVu_e1Ia1t8dwo7kWR5u0DkPt0S9b3V4liIBTdfnyLg==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8176112350&itemId=27493253386&vendorItemId=93363051569&traceid=V0-153-13ff1cce5c7f4e29&requestid=20261201063156165031688719&token=31850C%7CMIXED&pt=0&slot=6",
+   "category": "신기한템",
    "updatedAt": "2026-12-01T06:31:47+09:00",
-   "overallRank": 2,
-   "subCategory": "생수",
+   "overallRank": 7,
+   "subCategory": "주방 꿀템",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -64,17 +66,17 @@
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 4,
-    "keyword": "생수",
-    "joopjwiScore": 1.17
+    "coupangRank": 6,
+    "keyword": "주방 꿀템",
+    "joopjwiScore": 1.13
    },
    "price_history": {
-    "previousPrice": 6900,
-    "previousPriceDate": "2026-11-30",
-    "dropPercent": 0
+    "previousPrice": 3090,
+    "previousPriceDate": "2026-11-28",
+    "dropPercent": 8
    },
    "tags": [
-    "매일 쓰는 템"
+    "궁금한 템"
    ],
    "validation": {
     "price": "ok",
@@ -124,34 +126,32 @@
   },
   {
    "rank": 4,
-   "productId": "8176112350",
-   "productName": "바른리빙 스르륵 자동 계란보관함",
-   "price": 2850,
-   "imageUrl": "https://ads-partners.coupang.com/image1/OF8SLp2b5UhH0HTVOFOCmJNRIaMg2sYvxfs-SwIYt8L5i2W1Sw2l-qBaxuOjlMpZErynNelFEtjC-oERJ1s1sYP6kmdhrQ8jKPnxH_HV6IVZVp9j-tYvLGR1M27YHBJ5QBVGT3QDW5TWEofIXqKfdUetvQmDOe83I-Yy3qI-_HYIP0iF7_VxiDB7V750H0-qX_zBL7VrvVmlMchjWrhTVbysWAhSYKb9sFe82ng3ibhPaIDLzEncsAhHb3LVOEfDSafcs0Q1a8DIwaaTEbpya1wuaPdXZVMk9damjBg9T9Ydcz7l1apQnNyZ7--lfvlAieLFxUxBeTJG2lSsVfLR0cJ2yJvXWWdnTBJrKZCFmZJX2nraQ4h5F2yjQ_155YdmHD5erBSvLFjOUCKG28sZwvRVj9jGr3eDOy6O2hZkqCc7hzfD9DE0tG5-4b0Qw-ZeHlXSwCxqXz4CiLrgpuCT1q4Ij-GUplyV3x-lVu_e1Ia1t8dwo7kWR5u0DkPt0S9b3V4liIBTdfnyLg==",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8176112350&itemId=27493253386&vendorItemId=93363051569&traceid=V0-153-13ff1cce5c7f4e29&requestid=20261201063156165031688719&token=31850C%7CMIXED&pt=0&slot=6",
-   "category": "신기한템",
+   "productId": "309327580",
+   "productName": "깨끗한데이 국산 스마일 무봉제 다용도 김장매트",
+   "price": 9880,
+   "imageUrl": "https://image3.coupangcdn.com/image/vendor_inventory/9ef5/1f7d33e8d09d28f839a9b26d1383033ee269cb3c1bf6fea91d634591eb5c.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=309327580&itemId=975087226&vendorItemId=5388460378&traceid=V0-113-830671d17506cd71&pt=0&slot=3",
+   "category": "주방·살림",
    "updatedAt": "2026-12-01T06:31:47+09:00",
-   "overallRank": 7,
-   "subCategory": "주방 꿀템",
+   "overallRank": 56,
+   "subCategory": "주방용품",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 6,
-    "keyword": "주방 꿀템",
-    "joopjwiScore": 1.13
+    "source": "coupang_best_category",
+    "coupangRank": 3,
+    "keyword": null,
+    "joopjwiScore": 0.98
    },
    "price_history": {
-    "previousPrice": 3090,
-    "previousPriceDate": "2026-11-28",
-    "dropPercent": 8
+    "previousPrice": 9670,
+    "previousPriceDate": "2026-11-24",
+    "dropPercent": 0
    },
-   "tags": [
-    "궁금한 템"
-   ],
+   "tags": [],
    "validation": {
     "price": "ok",
     "affiliateUrl": "ok",
@@ -162,15 +162,15 @@
   },
   {
    "rank": 5,
-   "productId": "9040217221",
-   "productName": "비로르 무타공 주방 선반 키친타올 걸이",
-   "price": 3030,
-   "imageUrl": "https://ads-partners.coupang.com/image1/sRMrQv1hpaTuSIAXsXEwnXaMtr_YFJIYemsc6L3SbNZqAwq3CP7EKRm-teira7Bfw40GP6jnQg_yN169ZoUJJivu2J58n3oiGJ28LM1DD0D2MbCxPBbfg3ukJiF9k4QyhVGvuYALfw__YOGouX1OBvwq7n4YKrF5pLeq1xSCLkpWj51QHS8iulyVOl5Wnn6GPjKPwb4w2wN3x8-oxewpVdrQiUTFpzdQq1Gw-Fu7gSyHaQKRL3z5b_Bi-VZJ-kjLO2LMbMmvQGvJqkxutysj0KwLgU-m_P31nXsyjsmO20iwHpm-Pxt2ZHzdG4zmLPjNF_WbmNwI-dqx0lawCH9hhgKIaW9z5ypJG4nqvGchhEajmNnq_m1kMd6c5D5OYcHsdby_t7VemKCOqZaNLonVPkFyqe4N9ov7IPX1xz4DetGBPCvNXkBVCNH0R5MhKOOa-ZVCKtrd0BmCfq5GWV_AFU5cWVG6X0BgFPavE6BLa80T4t7kpJqqP54dZaJ3fgWGXZoVeEGjQN9ameuU3k9D7eirrQ==",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9040217221&itemId=26613772660&vendorItemId=93586802661&traceid=V0-153-3b2d5d3077a4b499&requestid=20261201063156165031688719&token=31850C%7CMIXED&pt=0&slot=7",
-   "category": "신기한템",
+   "productId": "9727610179",
+   "productName": "카밀 핸드 앤 네일 크림 클래식",
+   "price": 8190,
+   "imageUrl": "https://ads-partners.coupang.com/image1/uwJd9vFJbJaaWoK6u7BJWXR1FnVvH2QWeJMayyMf2vkYVPwLFS_FIw5Z-luyUbq5i7kX91-BcBk_zSHvtoUePWq3kX9bmXnlHzjrB3WvI1dFTE41GGcudKMTGutFQBrObb3ir2ADltPW3ERwL_-5S5eTo6iqJSJJ2YIC9ThZarbKqDClQHnlxeJ5zw_PdCfBzCtf7nOPMejULlRtCnMFR5P4zpXfyu-fuzXXEmnKl39kkebaqs__8nLdA1nFUqkR5d1grBp1CwGuVElUgQSxEUswaj_yJ0GeFXECCrsWIzWW8JpRFfvyUr99IIP67UCYMzFnvRSFAFUr5EJ0442j8bDVua6SrFXaddZpc8ykfBIoJFRILOaOmqi1aNB9V0bMYUA-zadCPrYMtOBaSB1t0X_cG9jh86YLAUEii2phYNotQQL4RCdNSjklCrPS0sP7fNDU0c4DMrGCnmetSLby7osqyqVTAgtt0eNVPIrJskAvlcLCc7Jv8-veqD8hR1zyx2fESYjZ4-YDsEQY5q8reQC_g55rMUbKqx3iEKQaDM1bRy42FzgxsfOJzPoX5dXwO4r_okKu2YOwUw8v8eU=",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9727610179&itemId=26571328841&vendorItemId=85072867800&traceid=V0-153-7b0edb3418755532&requestid=20261201063154373030358173&token=31850C%7CMIXED&pt=0&slot=6",
+   "category": "뷰티·패션",
    "updatedAt": "2026-12-01T06:31:47+09:00",
-   "overallRank": 10,
-   "subCategory": "주방 꿀템",
+   "overallRank": 15,
+   "subCategory": "핸드크림",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -178,17 +178,17 @@
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 7,
-    "keyword": "주방 꿀템",
-    "joopjwiScore": 1.09
+    "coupangRank": 6,
+    "keyword": "핸드크림",
+    "joopjwiScore": 1.07
    },
    "price_history": {
-    "previousPrice": 3180,
-    "previousPriceDate": "2026-11-28",
-    "dropPercent": 5
+    "previousPrice": 5960,
+    "previousPriceDate": "2026-11-30",
+    "dropPercent": 0
    },
    "tags": [
-    "궁금한 템"
+    "매일 쓰는 템"
    ],
    "validation": {
     "price": "ok",
