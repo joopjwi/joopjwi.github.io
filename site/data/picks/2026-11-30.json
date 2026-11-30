@@ -1,14 +1,16 @@
 {
  "date": "2026-11-30",
  "id": "8735123379",
- "copySource": "template",
- "title": "이게 만원도 안 한다고?",
- "story": "오늘 줍쥐 TOP 100에서 고른 신기한템 상품이에요. 쿠팡 아이디어 상품 카테고리 베스트 10위에 올라 있어요.",
+ "copySource": "ai",
+ "title": "비누 받침대에 물이 고여 비누가 흐물흐물해졌을 때?",
+ "problem": "세면대 옆 비누가 늘 물에 잠겨 있어서 금방 무르고 닳아요. 받침대 바닥에 고인 물때까지 닦으려면 손이 한 번 더 가죠.",
+ "story": "이름처럼 물이 빠지는 구조의 오리 모양 비누 받침대예요. 쿠팡 아이디어 상품 카테고리 베스트 10위에 올라 있고, 지금은 어제 4,990원에서 20% 내린 3,990원이에요. 욕실에 귀여운 포인트 하나 두고 싶을 때 부담 없이 골라 보기 좋아요.",
  "points": [
-  "쿠팡 아이디어 상품 베스트 10위",
+  "물빠짐 오리 비누 받침대",
   "어제보다 20% 내린 가격",
   "로켓배송 상품"
  ],
+ "usage": "세면대나 욕실 선반에 두고 비누를 올려 쓰면 돼요. 크기와 소재, 설치 방식은 쿠팡 상품 페이지에서 확인해 주세요.",
  "name": "디오벨러 물빠짐 오리 비누 받침대",
  "price": 3990,
  "image": "https://ads-partners.coupang.com/image1/kB9r16yefNXrSoP5kOQ8c00OPx7sdsn8z3FfcT1qQtDOg8GaFpk8Bti3fDTu9hixkV4ZNnBJZhM98bi2bbC2qrRQ8WeXx2M00bgDqwCNFEpkdcxA0BpXzmmlAHHElcrYm7_lnTQouBefz2NGToBLcvp8pehjRV6YSqVVKiIaDaUCn3hAgJfYAhjv0W_zfc9BPN0t-eV5j0pXW_b_ZRHxrpap5VI6d-EmSH3FoSz37o5vCTFj2NHiAvfhjotOwbEtP5jjfI_6Zb1WwWMyENjRHebtcT2M2pJoPfH7px3x2rkW09xSpm53Uj1kiTQm6OvmItCTdnpEEU-HUFUkulG4S31_-p6yL9Obwm_Nd0kXf35RO8kuo3MGThfqh5z6OUW-pUYqfySYJB98Zn39MrkKwFtm1d-c9QAEB7hSek7UFVzGeGsc67PPZOwk6_2nzZZxY8EYkP0QsCLwMMWTeJBcO7IIAGakKLSgA7KAGhq38zegInVLEOWpwwPZETMTn-h0OTna6uI_AdJESui9X5gmc4aPUmFMjavLLxZsI6UphTv7WMLJ",
