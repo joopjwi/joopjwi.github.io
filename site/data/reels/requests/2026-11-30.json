@@ -1,0 +1,192 @@
+{
+ "date": "2026-11-30",
+ "dateLabel": "11월 30일 (월)",
+ "dataCheckedAt": "2026-11-30 06:27",
+ "intro": "자꾸 흘러내리는 샤워기, 8,900원으로 딱 붙인다고?",
+ "outro": "가격은 바뀔 수 있으니까, 프로필 링크에서 번호로 바로 줍쥐!",
+ "items": [
+  {
+   "id": "8716285302",
+   "short": "샤워기 거치대",
+   "script": "1번! 샤워기 각도 안 맞아 불편하죠? 누바르 완전딱붙 샤워기 거치대 360도 각도조절 8,900원!"
+  },
+  {
+   "id": "8735123379",
+   "short": "오리 비누받침",
+   "script": "2번! 비누 물러지는 거 싫죠? 물빠짐 오리 비누 받침대 4,990원 하던 게 오늘 3,990원!"
+  },
+  {
+   "id": "7230779632",
+   "short": "계란",
+   "script": "3번! 계란은 늘 떨어지죠! 신선한 대란 7,880원! 가격 바뀌기 전에 저장!"
+  },
+  {
+   "id": "4310015590",
+   "short": "바세린",
+   "script": "4번! 찬바람에 피부 건조하죠? 바세린 프로텍팅 젤리 멀티밤 3,020원!"
+  },
+  {
+   "id": "8990153687",
+   "short": "핫팩",
+   "script": "5번! 손 시린 출근길엔 핫팩! 불곰하사 핫핸드 핫팩 100g 10,000원 하던 게 오늘 8,970원!"
+  }
+ ],
+ "chunks": [
+  {
+   "scene": "intro",
+   "display": "자꾸 흘러내리는 샤워기,",
+   "spoken": "자꾸 흘러내리는 샤워기,"
+  },
+  {
+   "scene": "intro",
+   "display": "8,900원으로 딱 붙인다고?",
+   "spoken": "팔천구백원으로 딱 붙인다고?"
+  },
+  {
+   "scene": 1,
+   "display": "1번!",
+   "spoken": "일번!"
+  },
+  {
+   "scene": 1,
+   "display": "샤워기 각도 안 맞아 불편하죠?",
+   "spoken": "샤워기 각도 안 맞아 불편하죠?"
+  },
+  {
+   "scene": 1,
+   "display": "누바르 완전딱붙 샤워기 거치대",
+   "spoken": "누바르 완전딱붙 샤워기 거치대"
+  },
+  {
+   "scene": 1,
+   "display": "360도 각도조절",
+   "spoken": "삼백육십도 각도조절"
+  },
+  {
+   "scene": 1,
+   "display": "8,900원!",
+   "spoken": "팔천구백원!"
+  },
+  {
+   "scene": 2,
+   "display": "2번!",
+   "spoken": "이번!"
+  },
+  {
+   "scene": 2,
+   "display": "비누 물러지는 거 싫죠?",
+   "spoken": "비누 물러지는 거 싫죠?"
+  },
+  {
+   "scene": 2,
+   "display": "물빠짐 오리 비누 받침대",
+   "spoken": "물빠짐 오리 비누 받침대"
+  },
+  {
+   "scene": 2,
+   "display": "4,990원 하던 게",
+   "spoken": "사천구백구십원 하던 게"
+  },
+  {
+   "scene": 2,
+   "display": "오늘 3,990원!",
+   "spoken": "오늘 삼천구백구십원!"
+  },
+  {
+   "scene": 3,
+   "display": "3번!",
+   "spoken": "삼번!"
+  },
+  {
+   "scene": 3,
+   "display": "계란은 늘 떨어지죠!",
+   "spoken": "계란은 늘 떨어지죠!"
+  },
+  {
+   "scene": 3,
+   "display": "신선한 대란",
+   "spoken": "신선한 대란"
+  },
+  {
+   "scene": 3,
+   "display": "7,880원!",
+   "spoken": "칠천팔백팔십원!"
+  },
+  {
+   "scene": 3,
+   "display": "가격 바뀌기 전에 저장!",
+   "spoken": "가격 바뀌기 전에 저장!"
+  },
+  {
+   "scene": 4,
+   "display": "4번!",
+   "spoken": "사번!"
+  },
+  {
+   "scene": 4,
+   "display": "찬바람에 피부 건조하죠?",
+   "spoken": "찬바람에 피부 건조하죠?"
+  },
+  {
+   "scene": 4,
+   "display": "바세린 프로텍팅 젤리 멀티밤",
+   "spoken": "바세린 프로텍팅 젤리 멀티밤"
+  },
+  {
+   "scene": 4,
+   "display": "3,020원!",
+   "spoken": "삼천이십원!"
+  },
+  {
+   "scene": 5,
+   "display": "5번!",
+   "spoken": "오번!"
+  },
+  {
+   "scene": 5,
+   "display": "손 시린 출근길엔 핫팩!",
+   "spoken": "손 시린 출근길엔 핫팩!"
+  },
+  {
+   "scene": 5,
+   "display": "불곰하사 핫핸드 핫팩 100g",
+   "spoken": "불곰하사 핫핸드 핫팩 백그램"
+  },
+  {
+   "scene": 5,
+   "display": "10,000원 하던 게",
+   "spoken": "만원 하던 게"
+  },
+  {
+   "scene": 5,
+   "display": "오늘 8,970원!",
+   "spoken": "오늘 팔천구백칠십원!"
+  },
+  {
+   "scene": "outro",
+   "display": "가격은 바뀔 수 있으니까,",
+   "spoken": "가격은 바뀔 수 있으니까,"
+  },
+  {
+   "scene": "outro",
+   "display": "프로필 링크에서",
+   "spoken": "프로필 링크에서"
+  },
+  {
+   "scene": "outro",
+   "display": "번호로 바로 줍쥐!",
+   "spoken": "번호로 바로 줍쥐!"
+  }
+ ],
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2",
+  "voiceSettings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ }
+}
