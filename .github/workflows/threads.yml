@@ -1,0 +1,46 @@
+name: 줍쥐 스레드 게시
+
+on:
+  schedule:
+    - cron: "17 23 * * *"  # 매일 한국시간 오전 8:17 (GitHub 예약 지연으로 조금 늦을 수 있음)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "테스트만 (게시하지 않고 토큰·문구만 확인)"
+        type: boolean
+        default: true
+      date:
+        description: "픽 날짜 (비우면 오늘)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: joopjwi-threads
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 스레드 게시
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
+          PICK_DATE: ${{ inputs.date }}
+        run: python tools/threads/post.py
+      - name: 게시 기록 저장
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "joopjwi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/threads
+          git diff --cached --quiet || git commit -m "줍쥐 스레드 게시 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push
