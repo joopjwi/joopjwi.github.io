@@ -7,20 +7,20 @@
  "maxPrice": 10000,
  "currency": "KRW",
  "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 updatedAt 기준이며 쿠팡에서 바뀔 수 있음. 이미지 저작권은 판매자에게 있음.",
- "selection": "auto",
+ "selection": "curated",
  "count": 5,
  "items": [
   {
    "rank": 1,
-   "productId": "320531572",
-   "productName": "케이투세이프티 베이직 방한 귀마개",
-   "price": 4890,
-   "imageUrl": "https://img4a.coupangcdn.com/image/retail/images/1380084176102643-fff1e1fe-6837-46af-b6c3-df727df0885a.jpg",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=320531572&itemId=1025698987&vendorItemId=5468983638&traceid=V0-113-89abe78ac772c042&pt=0&slot=2",
-   "category": "뷰티·패션",
+   "productId": "9287063502",
+   "productName": "주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프 반투명 45mm x 5m",
+   "price": 3000,
+   "imageUrl": "https://image9.coupangcdn.com/image/retail/images/2026/01/05/17/9/a83e3cab-0bfb-4c6c-b5e2-b0c80cfc4eee.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9287063502&itemId=27501525383&vendorItemId=94466585855&traceid=V0-113-5d39e0eb8bc3a7e0&pt=0&slot=19",
+   "category": "청소·수납",
    "updatedAt": "2026-12-02T07:16:48+09:00",
-   "overallRank": 1,
-   "subCategory": "패션",
+   "overallRank": 94,
+   "subCategory": "홈인테리어",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -28,14 +28,14 @@
    },
    "popularity": {
     "source": "coupang_best_category",
-    "coupangRank": 2,
+    "coupangRank": 19,
     "keyword": null,
-    "joopjwiScore": 1.29
+    "joopjwiScore": 0.82
    },
    "price_history": {
-    "previousPrice": 8950,
+    "previousPrice": 3000,
     "previousPriceDate": "2026-12-01",
-    "dropPercent": 45
+    "dropPercent": 0
    },
    "tags": [],
    "validation": {
@@ -84,65 +84,29 @@
   },
   {
    "rank": 3,
-   "productId": "7958974",
-   "productName": "신라면 120g",
-   "price": 4150,
-   "imageUrl": "https://img2c.coupangcdn.com/image/retail/images/149204461106639-a3213849-725f-414d-ac77-c07255d08ed9.jpg",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7958974&itemId=93553&vendorItemId=3000207618&traceid=V0-113-2d25f09476b2dcfc&pt=0&slot=20",
-   "category": "식품·간식",
+   "productId": "9069647899",
+   "productName": "키스해링 한예지 퍼플 물티슈 캡형",
+   "price": 1880,
+   "imageUrl": "https://ads-partners.coupang.com/image1/1bYwQB6HpeqRwBEw1ZVX18PeRevmymZXuy7g98jxSJgPdGBHGd1pR2CHBmBovvA_WbZTGb6Y6JqenWGMi5G58x49KetGcTcRgyxjuqNTr2i9_ElRHy2FTeDiPMqfao44dX5d8zFt72XJK_sX5ixMy9QKxlONTqknYwEcw21NmusNg1htXE1SPj5EoSkz5BJXOVAnk-9sQDp70arf4awBzeVKIXVeYd7mhrmsKaYxMwEHu4fLfshwPu-jgaTwoz4rXUKJjG3iJDCVhshGoCtpci7-ElMFAr_zbFPS1PIfGjmvteUrUVG0B8ufXTz1knT3LZIofyaThmnTBnZzM8KEbBQr_4aXnvfrQ5lbzgldI0OYlzpSsCG4bNTZ0jNnKGW3iHgGYabrD1Pyu_juRvTXa4bLtFPydRya0U3lkG9gc3o5MxqaQwqou7zrnzYCjD57oIQiW8oXBlePxBRCM6mtOmJmZpwkaIUyjS461hI2lYUtYaY44y7KXExqo2JKV7bnJmMZEPoHVJ9ImI5xCV2kJNeDRuhX3g55qce0t6d8aC9CgnmRbL6BcRe71xABNsHFB42NwGpXoyncg02huy4wtg==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9069647899&itemId=26361325081&vendorItemId=93338153569&traceid=V0-153-59f36a3a38db1331&requestid=20261202071649396264109414&token=31850C%7CMIXED&pt=0&slot=10",
+   "category": "생필품",
    "updatedAt": "2026-12-02T07:16:48+09:00",
-   "overallRank": 3,
-   "subCategory": "식품",
+   "overallRank": 8,
+   "subCategory": "물티슈",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_best_category",
-    "coupangRank": 20,
-    "keyword": null,
-    "joopjwiScore": 1.19
-   },
-   "price_history": {
-    "previousPrice": 7470,
-    "previousPriceDate": "2026-12-01",
-    "dropPercent": 44
-   },
-   "tags": [],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 4,
-   "productId": "8244112543",
-   "productName": "아이시스 무라벨 생수, 1L, 18개",
-   "price": 9840,
-   "imageUrl": "https://ads-partners.coupang.com/image1/IB-XJ_e5XunH7CZ3IFQP47w1N4GlKaUjhK8uXUZhSq_lkzZ6bAr_Nxj54BtoAYOyrenXXhS6Bbb8BncnOGIcs37G0_Cn-ZYJRQVg9zcJ_oKBq06ChiFI07bBqXHLxf0pix3thCsgDdbB-SG92FJ5oGo_wlGyStjp9MKYk4xSjeSnmI-xQF6IuioTpMelF--F6pEOZzkaWGT6QABapbOhxrjVwq3gtflXWnF73o8_QLfbxJAjnOFrL402JPts3YPVAjJjSpaEpzXnsA6DBRTHmFwpGtG-er5sUYtd6dpcNneXYLAd2xzUIs5h6OdY4M6UTUYxNOPX6R0s3q8oOLz2D29dse-OqzudDo6Y0YFD4C_9ZOiYtua5FchyUARPaLMCeGrfJeCjy52LUNm9P8Gn7e1WjJALc1kSTxS70wVCwghdi-Jec_wj13t_nsWo2HkJAajDmHRMtkAKYwKjqz8ZIbJhOB4ydc8vird9lqazolA6YHLSttXxjOR5DYzRqTWptBpT3ElxCbPrRFM5nsEa8OmmPXYSWJUGBtMQnXj3fQtTqn6SfAqQ9rKKDDzEknSJEVgG5vK28uIYfujbtjWCqPxr5GiPlZej2KMniWDMqdDkTfBb7AZ76sNnm0Pp3C2khS__354=",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8244112543&itemId=19381024462&vendorItemId=94198059849&traceid=V0-153-1b22707e26bd5dca&clickBeacon=e872e6d0-edd4-11f1-9f13-349c645d64ea%7E3&requestid=20261202071651363219385779&token=31850C%7CMIXED&pt=1&slot=4",
-   "category": "식품·간식",
-   "updatedAt": "2026-12-02T07:16:48+09:00",
-   "overallRank": 4,
-   "subCategory": "생수",
-   "shipping": {
-    "isRocket": false,
-    "isFreeShipping": true,
-    "shippingFee": null
-   },
-   "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 4,
-    "keyword": "생수",
-    "joopjwiScore": 1.17
+    "coupangRank": 10,
+    "keyword": "물티슈",
+    "joopjwiScore": 1.11
    },
    "price_history": {
-    "previousPrice": 7500,
-    "previousPriceDate": "2026-11-29",
+    "previousPrice": null,
+    "previousPriceDate": null,
     "dropPercent": 0
    },
    "tags": [
@@ -157,16 +121,16 @@
    }
   },
   {
-   "rank": 5,
-   "productId": "8791635642",
-   "productName": "편리홈 다용도 팬트리 속옷 양말 정리함, 화이트, 3개",
-   "price": 6800,
-   "imageUrl": "https://ads-partners.coupang.com/image1/-Q6rXXGzsMoD6Akc-VHZFOiRND-AeB6RoGTQ3YCluc17gobtBKpUYdKhQRg3WoGLdqvo3qVZvPv1tpJIYaL1KZwh6DFC_Wba2xZaSPTz-iqgy-IJCuzBOMyIR3l34ZjbWY9Ucz35ZbVLOVsQH8QSfsJgtGXT51nD5Pl50qxKOUZzD1tB5Exj-txAKC4yEC9ERzDgO3XiCc793CLRiwE5cciu0sjvtwER9L6edwINyVfshetjPBYVFfg7Aj-C8-M2J5oBsdsUS7YUebA3brWvA72k3ct09BGISHhnPoDqx_o-E_5voEJLOHDcU_rzZFbLXDAAZ175P0KftoEq4dA2F_fiZHXUDHk0xwoP9qFrc4QwVmThdUdx-ZFavmZZyeek4JwdLyrtZ38FFa-IN0TcsfLfvM97hH2jIoZurp3_0xWmvCifL5scJpAegykJSKfl_5-aJBu1j0m2GGIUn7ovoGJSO34vdelyz3KM9KfULTjqz7W6ygA2pWMk04-PCAvrllswAQlez8SilK7ir1K6hXiIngBRXzY=",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8791635642&itemId=25589334823&vendorItemId=95534074673&traceid=V0-153-dc6055bc16a89fbb&clickBeacon=eebe88f0-edd4-11f1-8ce1-ff964003409e%7E3&requestid=20261202071701819254654230&token=31850C%7CMIXED&pt=1&slot=2",
+   "rank": 4,
+   "productId": "9728613423",
+   "productName": "NUNUHANA 슬림형 다용도  이동식 틈새 트롤리",
+   "price": 8990,
+   "imageUrl": "https://ads-partners.coupang.com/image1/PrTJvNdzLugCkoqKPtWVwM_3CdgeV7R0wUg3xVds-d79OBOt61uz_ngLtZvMyXbZzLpR5J3KXBuWHXv2sUZ3F9lsVLwpJYWgH_bVqsbHaCtTzPXGw8-hyTHpQGtrs6dSdvIGLsxpTxwRRSKHsVRW7gXqBVJMcOoZIfrJjLKcrWzBZh8hCQR9IsevpnT-PCWA1sgQQ6z7yx3JJ-YAW1ivcLkk92vo0dpJjO6EOmBFol9NrO_-myfV1Q2to4xAl8ax8vf5fI_Rfbj6N83TA4Jnd5ucsoin-NcgTDT9XbNlobzUDUASiw2AoC86peOFdXT4MjVm_bsOiEC5Z-FJRLHqf5LUozO06z0Q_Eqw32EkWhf_1UqSSxpxuS4PIl0pP8j95aIGS6tgPe_EuWEkfhgmEzDMjmOvj2qmYpxI1d6RN-V20ptlZ2iyUGLrCEegGzDHuTDZKcKmZ52fTxQ4WpjCCoD1hFLIOALTMc3o6fDZhDOgIWpeHZfk-vkxF5BTenUz5BXoDcPWfvLzc9lkkj50W7aYNVNSIc1bNgBrGill97HNdOg=",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9728613423&itemId=29112780208&vendorItemId=96194864931&traceid=V0-153-6b08a732008115ad&requestid=20261202071704068012730210&token=31850C%7CMIXED&pt=0&slot=6",
    "category": "신기한템",
    "updatedAt": "2026-12-02T07:16:48+09:00",
-   "overallRank": 9,
-   "subCategory": "다용도 정리함",
+   "overallRank": 25,
+   "subCategory": "틈새 수납",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -174,18 +138,54 @@
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 2,
-    "keyword": "다용도 정리함",
-    "joopjwiScore": 1.1
+    "coupangRank": 6,
+    "keyword": "틈새 수납",
+    "joopjwiScore": 1.05
    },
    "price_history": {
-    "previousPrice": 6900,
-    "previousPriceDate": "2026-11-29",
-    "dropPercent": 1
+    "previousPrice": 8990,
+    "previousPriceDate": "2026-11-26",
+    "dropPercent": 0
    },
    "tags": [
     "궁금한 템"
    ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 5,
+   "productId": "5749856293",
+   "productName": "불스원 Rain OK 에탄올 3in1 발수코팅 워셔액",
+   "price": 4590,
+   "imageUrl": "https://image1.coupangcdn.com/image/retail/images/715492802850655-38ca9a7e-1e18-4134-b273-ee6812d126a8.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=5749856293&itemId=2819707999&vendorItemId=86481411167&traceid=V0-113-d5234fd64f1d71ef&pt=0&slot=37",
+   "category": "디지털·차량",
+   "updatedAt": "2026-12-02T07:16:48+09:00",
+   "overallRank": 72,
+   "subCategory": "자동차용품",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_best_category",
+    "coupangRank": 37,
+    "keyword": null,
+    "joopjwiScore": 0.94
+   },
+   "price_history": {
+    "previousPrice": 7900,
+    "previousPriceDate": "2026-12-01",
+    "dropPercent": 42
+   },
+   "tags": [],
    "validation": {
     "price": "ok",
     "affiliateUrl": "ok",
