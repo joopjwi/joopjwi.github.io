@@ -2,15 +2,24 @@ name: 줍쥐 스레드 게시
 
 on:
   schedule:
-    - cron: "17 23 * * *"  # 매일 한국시간 오전 8:17 (GitHub 예약 지연으로 조금 늦을 수 있음)
+    - cron: "17 0 * * *"   # 오전: 한국시간 9:17 (특가 데이터가 8시대에 만들어진 뒤) — 어제보다 확 떨어진 템
+    - cron: "17 9 * * *"   # 오후: 한국시간 18:17 — 최근 5일 중 최저가 템
   workflow_dispatch:
     inputs:
+      mode:
+        description: "am(가격 하락) / pm(5일 최저가) / custom(직접 쓴 글)"
+        type: choice
+        options: [am, pm, custom]
+        default: am
       dry_run:
         description: "테스트만 (게시하지 않고 토큰·문구만 확인)"
         type: boolean
         default: true
-      date:
-        description: "픽 날짜 (비우면 오늘)"
+      text:
+        description: "custom 본문"
+        required: false
+      reply:
+        description: "custom 셀프 댓글 (비우면 댓글 없음)"
         required: false
 
 permissions:
@@ -32,8 +41,10 @@ jobs:
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '17 0 * * *' && 'am' || 'pm') }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
-          PICK_DATE: ${{ inputs.date }}
+          TEXT: ${{ inputs.text }}
+          REPLY: ${{ inputs.reply }}
         run: python tools/threads/post.py
       - name: 게시 기록 저장
         if: inputs.dry_run != true
