@@ -9,6 +9,7 @@
 
 ## 음성 (ElevenLabs, 사용자 계정)
 - 목소리: SK - Friendly & Mid-High Pitch (`vn80HZNY7EsdYzoFRYZm`) 고정 — 2026-11-19 확정 (Su - Casual은 어색해서 제외)
+- 모델: ElevenLabs v3 (`eleven_v3`, stability 0.5 · similarity 0.8 · style 0.5 · speed 1.08) — 2026-12-02 사용자 선택 (기존 multilingual_v2보다 생동감)
 - 호흡·쉼은 0.2초로 커트, 공백 최대한 제거 (tts_eleven.py MAX_GAP=0.2)
 - 효과음·BGM도 ElevenLabs로 생성 (studio-audio 워크플로)
 
