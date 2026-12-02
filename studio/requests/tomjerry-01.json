@@ -1,0 +1,20 @@
+{
+ "id": "tomjerry-01",
+ "tts": {"voiceId": "vn80HZNY7EsdYzoFRYZm","model": "eleven_multilingual_v2","voiceSettings": {"stability": 0.4,"similarity_boost": 0.8,"style": 0.35,"use_speaker_boost": true,"speed": 1.08}},
+ "chunks": [
+  {"seg": "A", "spoken": "톰과 제리 실사판이 찍혔습니다."},
+  {"seg": "B", "spoken": "상자 터널 안에 쏙 숨은 제리, 그 주위를 어슬렁거리는 톰."},
+  {"seg": "C", "spoken": "슬금슬금 다가가 기회를 노리다가"},
+  {"seg": "D", "spoken": "몸을 날려 그대로 덮칩니다!"},
+  {"seg": "E", "spoken": "그런데 오히려 깜짝 놀라서 줄행랑."},
+  {"seg": "F", "spoken": "멀리서 한참 눈치를 보더니, 다시 살금살금 돌아와서"},
+  {"seg": "G", "spoken": "터널 속으로 앞발을 쑥. 절대 포기를 모릅니다."},
+  {"seg": "H", "spoken": "근데.. 여러분은 톰 편인가요, 제리 편인가요?"}
+ ],
+ "sfx": [
+  {"name": "tiptoe", "prompt": "cartoon sneaky tiptoe pizzicato steps", "seconds": 1.5},
+  {"name": "boing", "prompt": "cartoon jump boing pounce", "seconds": 0.8},
+  {"name": "zip", "prompt": "cartoon run away zip whoosh", "seconds": 0.8}
+ ],
+ "music": {"prompt": "classic cartoon chase style background music, playful orchestral pizzicato and clarinet, mischievous cat and mouse, sparse for voice-over, no vocals", "seconds": 35}
+}
