@@ -63,6 +63,16 @@ def main(req_path, out_dir):
         except urllib.error.HTTPError as e:
             status["voices"] = f"error {e.code}: {e.read().decode(errors='ignore')[:200]}"
 
+    # 크레딧·갱신일 확인
+    if spec.get("checkQuota"):
+        try:
+            req = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": KEY})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                sub = json.loads(r.read())
+            status["quota"] = {k: sub.get(k) for k in ("tier", "character_count", "character_limit", "next_character_count_reset_unix", "status")}
+        except urllib.error.HTTPError as e:
+            status["quota"] = f"error {e.code}: {e.read().decode(errors='ignore')[:200]}"
+
     # 외부 음원(예: Creative Claw로 만든 BGM) 내려받기
     for f in spec.get("fetch", []):
         try:
