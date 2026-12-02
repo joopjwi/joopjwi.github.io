@@ -22,7 +22,7 @@
   };
 
   window.shareItem = function(url, title){
-    var text = "이게 만원도 안 한다고? 🐭 줍쥐에서 발견한 가성비템!";
+    var text = "곳간에 쟁여둘 만하쥐? 🐭 줍쥐네 곳간에서 발견한 가성비템!";
     track("share", { item_url: url });
     if (navigator.share) {
       navigator.share({ title: title || "줍쥐", text: text, url: url }).catch(function(){});

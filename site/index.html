@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>줍쥐 · 이게 만원도 안 한다고? 1만원 이하 인기템 TOP 100</title>
-<meta name="description" content="싸다고 다 줍쥐 않쥐! 매일 아침 갱신되는 1만원 이하 가성비 인기템 TOP 100과 오늘의 줍쥐픽.">
+<title>줍쥐네 곳간 · 만원 이하 득템부터 5만원 쟁여템까지 TOP 100</title>
+<meta name="description" content="싸다고 다 줍쥐 않쥐! 먹거리·살림 특가를 매일 아침 곳간에 채워요. 만원 이하 득템, 할인율 TOP, 1~5만원 쟁여템.">
 <meta name="theme-color" content="#6625E8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="줍쥐">
-<meta property="og:title" content="줍쥐 · 이게 만원도 안 한다고?">
-<meta property="og:description" content="싸다고 다 줍쥐 않쥐! 매일 새롭게 발견하는 1만원 이하 가성비템 TOP 100">
+<meta property="og:title" content="줍쥐네 곳간 · 쟁여두면 든든하쥐">
+<meta property="og:description" content="싸다고 다 줍쥐 않쥐! 매일 채우는 먹거리·살림 특가 TOP 100">
 <meta property="og:image" content="https://joopjwi.github.io/assets/og.png">
 <meta property="og:url" content="https://joopjwi.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,9 +48,9 @@
   <div id="err"></div>
 
   <section class="hero home-only" aria-label="줍쥐 소개">
-    <h1>이게 만원도<br>안 한다고?</h1>
+    <h1>줍쥐네 곳간<br>오늘도 꽉 채웠쥐!</h1>
     <div class="sub">싸다고 다 줍쥐 않쥐!</div>
-    <div class="meta">매일 새롭게 발견하는 가성비템 TOP 100</div>
+    <div class="meta">만원 이하 득템부터 5만원 쟁여템까지, 먹거리·살림 TOP 100</div>
     <img class="char" src="assets/character.png" alt="" onerror="this.remove()">
   </section>
 
@@ -66,13 +66,13 @@
   </section>
 
   <section class="sec" id="top100">
-    <div class="sec-h"><div><h2 id="listTitle">오늘의 줍쥐 TOP 100</h2><p id="listSub">만원 이하 인기템, 싹 주워왔쥐!</p></div></div>
+    <div class="sec-h"><div><h2 id="listTitle">오늘의 줍쥐 TOP 100</h2><p id="listSub">먹거리·살림 특가, 싹 주워왔쥐!</p></div></div>
     <div class="toolbar">
       <div class="chips" id="priceChips"></div>
       <select class="sel" id="sort" aria-label="정렬">
         <option value="rank">줍쥐 인기순</option>
         <option value="low">낮은 가격순</option>
-        <option value="drop">가격 하락순</option>
+        <option value="off">할인율순</option>
         <option value="new">신규 등록순</option>
       </select>
     </div>
@@ -80,12 +80,12 @@
   </section>
 
   <section class="sec home-only" id="drops" hidden>
-    <div class="sec-h"><div><h2>가격 떨어졌쥐!</h2><p>어제 기록보다 실제로 가격이 내린 상품만 모았어요.</p></div></div>
+    <div class="sec-h"><div><h2>가격 떨어졌쥐!</h2><p>최근 30일 줍쥐 기록 최고가보다 실제로 내린 상품만 모았어요.</p></div></div>
     <div class="row" id="dropRow"></div>
   </section>
 
   <section class="sec home-only" id="newSec" hidden>
-    <div class="sec-h"><div><h2>새로 주웠쥐!</h2><p>오늘 처음 TOP 100에 들어온 상품이에요.</p></div></div>
+    <div class="sec-h"><div><h2>새로 들어왔쥐!</h2><p>오늘 처음 곳간 TOP 100에 들어온 상품이에요.</p></div></div>
     <div class="row" id="newRow"></div>
   </section>
 
@@ -109,6 +109,9 @@
     <button class="icon-btn" data-close aria-label="닫기" style="float:right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h3>줍쥐 메뉴</h3>
     <a href="#top100" data-close>오늘의 TOP 100</a>
+    <a href="#top" data-tab="만원 이하" data-close>만원 이하</a>
+    <a href="#top" data-tab="할인율 TOP" data-close>할인율 TOP</a>
+    <a href="#top" data-tab="쟁여템 1~5만원" data-close>쟁여템 1~5만원</a>
     <a href="#drops" data-close>가격 떨어졌쥐!</a>
     <a href="#archSec" data-close>지난 줍쥐픽</a>
     <a href="https://www.instagram.com/joopjwi/" target="_blank" rel="noopener">인스타그램 @joopjwi</a>
@@ -126,9 +129,9 @@
 
 <script src="assets/common.js"></script>
 <script>
-const TABS = ["전체 TOP 100","식품·간식","생필품","매일 쓰는 템","신기한템","오늘의 득템","주방·살림","청소·수납","디지털·차량","뷰티·패션","도서","문구·취미","반려동물"];
-const PRICE = [[0,"전체"],[3000,"3천원 이하"],[5000,"5천원 이하"],[10000,"1만원 이하"]];
-const DEAL_RULE = "가격이 내렸거나 3천원 이하인 인기템";
+const TABS = ["전체 TOP 100","만원 이하","할인율 TOP","쟁여템 1~5만원","곳간 먹거리","곳간 살림","계절템","신기한템","매일 쓰는 템"];
+const PRICE = [[0,"전체"],[5000,"5천원 이하"],[10000,"1만원 이하"],[30000,"3만원 이하"],[50000,"5만원 이하"]];
+const CHEAP = 10000;
 let D = null, ALL = [], BYID = {};
 let st = { tab:"전체 TOP 100", sort:"rank", maxp:0, q:"" };
 
@@ -137,7 +140,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const won = n => Number(n).toLocaleString("ko-KR") + "원";
 const hm = s => (s||"").slice(11,16);
 const ship = p => [p.rocket ? "로켓배송" : "", p.freeShip ? "무료배송" : ""].filter(Boolean).join(" · ");
-const isDeal = p => p.dropPct > 0 || p.allTimeLow || p.price <= 3000;
+const off = p => Math.max(p.offPct||0, p.dropPct||0);
+const refPrice = p => (p.offPct||0) >= (p.dropPct||0) ? p.highPrice : p.prevPrice;
 
 function move(p){
   if (p.isNew) return '<span class="mv new">NEW</span>';
@@ -147,10 +151,12 @@ function move(p){
 }
 function badges(p){
   let b = "";
+  if (p.price <= CHEAP) b += '<span class="bd cheap">만원 이하</span>';
   if (p.everyday) b += '<span class="bd">매일 쓰는 템</span>';
+  else if (p.seasonal) b += '<span class="bd">계절템</span>';
   else if (p.curious) b += '<span class="bd">궁금한 템</span>';
   if (p.allTimeLow) b += '<span class="bd low">기록상 최저가</span>';
-  if (p.dropPct > 0) b += `<span class="bd drop">▼ ${p.dropPct}%</span>`;
+  if (off(p) > 0) b += `<span class="bd drop">▼ ${off(p)}%</span>`;
   return `<div class="badges">${b}</div>`;
 }
 function card(p, place, bigRank){
@@ -162,7 +168,7 @@ function card(p, place, bigRank){
     </a>
     <a class="nm" href="${href}" data-detail="${p.id}">${esc(p.name)}</a>
     ${badges(p)}
-    <div class="price">${won(p.price)}${p.dropPct>0?`<s>${won(p.prevPrice)}</s>`:""}</div>
+    <div class="price">${won(p.price)}${off(p)>0&&refPrice(p)?`<s>${won(refPrice(p))}</s>`:""}</div>
     <div class="ship">${ship(p)}</div>
     <div class="checked">${hm(p.checkedAt)} 가격 확인</div>
     <div class="act"><a class="btn sm" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" data-go="${p.id}" data-place="${place}">자세히 보기</a></div>
@@ -171,7 +177,9 @@ function card(p, place, bigRank){
 
 function listRows(){
   let rows = ALL;
-  if (st.tab === "오늘의 득템") rows = rows.filter(isDeal);
+  if (st.tab === "만원 이하") rows = rows.filter(p => p.price <= CHEAP);
+  else if (st.tab === "할인율 TOP") rows = rows.filter(p => off(p) > 0);
+  else if (st.tab === "쟁여템 1~5만원") rows = rows.filter(p => p.price > CHEAP);
   else if (st.tab === "매일 쓰는 템") rows = rows.filter(p => p.everyday);
   else if (st.tab !== "전체 TOP 100") rows = rows.filter(p => p.group === st.tab);
   if (st.q){
@@ -181,7 +189,7 @@ function listRows(){
   if (st.maxp) rows = rows.filter(p => p.price <= st.maxp);
   const s = [...rows];
   if (st.sort === "low") s.sort((a,b) => a.price - b.price || a.rank - b.rank);
-  else if (st.sort === "drop") s.sort((a,b) => (b.dropPct||0) - (a.dropPct||0) || a.rank - b.rank);
+  else if (st.sort === "off" || (st.sort === "rank" && st.tab === "할인율 TOP")) s.sort((a,b) => off(b) - off(a) || a.rank - b.rank);
   else if (st.sort === "new") s.sort((a,b) => (b.firstSeen||"").localeCompare(a.firstSeen||"") || a.rank - b.rank);
   else s.sort((a,b) => a.rank - b.rank);
   return s;
@@ -194,8 +202,10 @@ function renderList(){
   $("#listTitle").textContent = st.q ? `“${st.q}” 검색 결과` : (home ? "오늘의 줍쥐 TOP 100" : st.tab);
   $("#listTitle").style.fontFamily = st.q ? "var(--sans)" : "";  // 검색어는 장식 폰트 서브셋에 없을 수 있음
   $("#listSub").textContent = st.q ? `${rows.length}개를 찾았쥐!` :
-    home ? "만원 이하 인기템, 싹 주워왔쥐!" :
-    st.tab === "오늘의 득템" ? `${DEAL_RULE} ${rows.length}개` :
+    home ? "먹거리·살림 특가, 싹 주워왔쥐!" :
+    st.tab === "만원 이하" ? `이게 만원도 안 한다고? ${rows.length}개` :
+    st.tab === "할인율 TOP" ? `최근 30일 줍쥐 기록 최고가보다 내린 순 ${rows.length}개` :
+    st.tab === "쟁여템 1~5만원" ? `묶음·대용량으로 쟁여두기 좋은 ${rows.length}개` :
     st.tab === "매일 쓰는 템" ? `물티슈·생수처럼 매일 쓰는 것만 ${rows.length}개` : `오늘 TOP 100 중 ${rows.length}개`;
   $("#grid").innerHTML = rows.length ? rows.map(p => card(p,"list")).join("")
     : `<div class="empty" style="grid-column:1/-1">${st.q ? "검색 결과가 없쥐… 다른 단어로 찾아볼까?" : "오늘은 이 조건에 맞는 상품이 없어요."}</div>`;
@@ -238,7 +248,7 @@ function renderHome(pick, past, reel){
     $("#top5Sec").hidden = false;
   }
   // 가격 하락 (실제 이전 기록이 있는 것만)
-  const drops = ALL.filter(p => p.dropPct > 0 && p.prevPrice).sort((a,b)=>b.dropPct-a.dropPct).slice(0,12);
+  const drops = ALL.filter(p => off(p) > 0 && refPrice(p)).sort((a,b)=>off(b)-off(a)).slice(0,12);
   if (drops.length){ $("#dropRow").innerHTML = drops.map(p=>card(p,"drops")).join(""); $("#drops").hidden = false; }
   // 신규 진입
   const fresh = ALL.filter(p => p.isNew).slice(0,12);

@@ -148,7 +148,7 @@ def product_page(pid, meta, live_map, hist, live, checked_at):
 {related(pid, meta['group'], live)}
 </main>"""
     title = f"{name} | 줍쥐"
-    return head(title, f"{name} - {won(p['price']) if p else ''} 줍쥐에서 발견한 1만원 이하 가성비템", url, meta["image"]) + body + foot()
+    return head(title, f"{name} - {won(p['price']) if p else ''} 줍쥐네 곳간에서 발견한 가성비템", url, meta["image"]) + body + foot()
 
 
 def pick_page(pk, live_map, live):

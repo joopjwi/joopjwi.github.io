@@ -1,10 +1,11 @@
-"""줍쥐(JOOPJWI) - 쿠팡파트너스 1만원 이하 인기템 TOP 100 자동 갱신.
+"""줍쥐네 곳간(JOOPJWI) - 쿠팡파트너스 먹거리·살림 특가 TOP 100 자동 갱신.
+만원 이하 득템 + 1~5만원 쟁여템. 릴스 TOP 5는 계속 1만원 이하에서만 고른다.
 
 GitHub Actions에서 매일 실행된다. 필요한 환경변수(Secrets):
   COUPANG_ACCESS_KEY, COUPANG_SECRET_KEY
 선택:
   COUPANG_SUB_ID (채널 구분용 subId, 기본값 joopjwi)
-  MAX_PRICE (기본 10000)
+  MAX_PRICE (기본 50000), CHEAP_PRICE (기본 10000, '만원 이하' 기준)
 
 만드는 파일 (site/data/):
   products.json  - 오늘의 TOP 100 (사이트가 읽음)
@@ -17,7 +18,8 @@ GitHub Actions에서 매일 실행된다. 필요한 환경변수(Secrets):
 순위 기준(사이트에도 안내):
   쿠팡 카테고리 베스트 순위(쿠팡 API 제공)를 점수로 바꾸고,
   어제보다 가격이 내린 상품에 하락률만큼 가산점(최대 0.3),
-  식품·간식/생필품에 소폭 가산점(0.08)을 더한 '줍쥐 인기순'.
+  곳간 먹거리에 소폭 가산점(0.08)을 더한 '줍쥐 인기순'.
+  TOP 100 중 최소 MIN_CHEAP개는 1만원 이하로 채운다.
   판매량·리뷰 수는 API가 주지 않으므로 쓰지 않는다.
 """
 import concurrent.futures as cf
@@ -37,63 +39,65 @@ DOMAIN = "https://api-gateway.coupang.com"
 BEST_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/bestcategories/{cid}"
 
 # 쿠팡파트너스 카테고리 ID -> (줍쥐 탭, 세부 분류)  [베스트 API 1회씩]
+# 테마 '줍쥐네 곳간': 먹거리 + 살림 + 계절템 + 신기한템. 디지털·뷰티·패션·도서·문구·반려동물은 뺐다.
+FOOD, HOME, SEASON, CURIOUS = "곳간 먹거리", "곳간 살림", "계절템", "신기한템"
 CATEGORIES = {
-    1012: ("식품·간식", "식품"),
-    1024: ("식품·간식", "건강식품"),
-    1014: ("생필품", "생활용품"),
-    1011: ("생필품", "출산·유아"),
-    1013: ("주방·살림", "주방용품"),
-    1015: ("청소·수납", "홈인테리어"),
-    1016: ("디지털·차량", "가전디지털"),
-    1018: ("디지털·차량", "자동차용품"),
-    1010: ("뷰티·패션", "뷰티"),
-    1001: ("뷰티·패션", "패션"),
-    1019: ("도서", "도서"),
-    1020: ("문구·취미", "완구·취미"),
-    1021: ("문구·취미", "문구·오피스"),
-    1017: ("문구·취미", "스포츠·레저"),
-    1029: ("반려동물", "반려동물"),
+    1012: (FOOD, "식품"),
+    1024: (FOOD, "건강식품"),
+    1014: (HOME, "생활용품"),
+    1011: (HOME, "출산·유아"),
+    1013: (HOME, "주방용품"),
+    1015: (HOME, "홈인테리어"),
 }
 
-# 키워드 검색 API (1회 최대 10개). 매일 쓰는 템은 고정+순환, 궁금한 템은 순환.
-EVERYDAY_FIXED = [("물티슈", "생필품"), ("생수", "식품·간식")]
+# 키워드 검색 API (1회 최대 10개, 시간당 호출 제한이 있어 하루 9회).
+# 매일 쓰는 템: 고정 2 + 순환 2 / 궁금한 템: 순환 3 / 계절템: 그달 키워드 순환 2
+EVERYDAY_FIXED = [("생수", FOOD), ("물티슈", HOME)]
 EVERYDAY_POOL = [
-    ("삼다수", "식품·간식"), ("화장지", "생필품"), ("키친타월", "주방·살림"), ("세탁세제", "청소·수납"),
-    ("칫솔", "생필품"), ("치약", "생필품"), ("쓰레기봉투", "생필품"), ("주방세제", "주방·살림"),
-    ("즉석밥", "식품·간식"), ("라면", "식품·간식"), ("샴푸", "뷰티·패션"), ("핸드크림", "뷰티·패션"),
-    ("건전지", "디지털·차량"), ("섬유유연제", "청소·수납"),
+    ("라면", FOOD), ("화장지", HOME), ("즉석밥", FOOD), ("세탁세제", HOME),
+    ("커피믹스", FOOD), ("키친타월", HOME), ("참치캔", FOOD), ("주방세제", HOME),
+    ("계란", FOOD), ("쓰레기봉투", HOME), ("견과류", FOOD), ("치약", HOME),
+    ("쌀", FOOD), ("섬유유연제", HOME), ("닭가슴살", FOOD), ("칫솔", HOME),
 ]
 CURIOUS_POOL = [
     "아이디어 상품", "자취 꿀템", "신기한 생활용품", "정리 꿀템", "주방 꿀템", "욕실 꿀템",
-    "차량 꿀템", "캠핑 꿀템", "사무실 꿀템", "겨울 꿀템", "다용도 정리함", "틈새 수납",
+    "다용도 정리함", "틈새 수납", "살림 꿀템", "청소 꿀템",
 ]
-EVERYDAY_PER_DAY, CURIOUS_PER_DAY = 2, 4   # 고정 2 + 순환 2 + 궁금 4 = 검색 8회
+SEASON_POOL = {  # 월 -> 계절 키워드
+    12: ["핫팩", "수면양말", "문풍지", "귤", "전기요", "방한 장갑"],
+    1: ["핫팩", "수면양말", "문풍지", "가습기", "떡국떡", "전기요"],
+    2: ["핫팩", "가습기", "수면양말", "정월대보름 견과", "새학기 준비물"],
+    3: ["새학기 준비물", "황사 마스크", "봄나물", "공기청정기 필터", "딸기"],
+    4: ["캠핑 꿀템", "황사 마스크", "피크닉", "제습제", "딸기"],
+    5: ["캠핑 꿀템", "피크닉", "어버이날 선물", "제습제", "모기"],
+    6: ["제습제", "모기", "선풍기", "장마 꿀템", "아이스팩"],
+    7: ["제습제", "모기", "휴대용 선풍기", "냉감", "수박"],
+    8: ["모기", "휴대용 선풍기", "냉감", "여름 간식", "아이스팩"],
+    9: ["추석 선물", "햇사과", "가을 캠핑", "환절기 담요", "제습제"],
+    10: ["환절기 담요", "가습기", "핼러윈", "고구마", "햅쌀"],
+    11: ["김장", "핫팩", "문풍지", "수면양말", "가습기", "귤"],
+}
+EVERYDAY_PER_DAY, CURIOUS_PER_DAY, SEASON_PER_DAY = 2, 3, 2
 SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
 
-# 생활용품 중 청소·수납 성격이 뚜렷한 상품은 청소·수납 탭으로 옮김 (상품명 기준)
-CLEAN_RE = re.compile(r"수납|정리함|정리대|청소|걸레|밀대|먼지|클리너|선반|바구니|후크|행거|옷걸이|제습|탈취|빗자루|물티슈 케이스|틈새")
-
-# 탭 순서 + 그룹별 기본 자리 수 (합계 100). '오늘의 득템'은 사이트에서 조건으로 묶는 탭이라 여기엔 없음.
+# 탭 순서 + 그룹별 기본 자리 수 (합계 100). '만원 이하'·'할인율 TOP'·'쟁여템'은 사이트에서 조건으로 묶는 탭.
 GROUP_QUOTA = {
-    "식품·간식": 15,
-    "생필품": 15,
-    "신기한템": 14,
-    "주방·살림": 10,
-    "청소·수납": 9,
-    "디지털·차량": 8,
-    "뷰티·패션": 9,
-    "도서": 8,
-    "문구·취미": 7,
-    "반려동물": 5,
+    FOOD: 40,
+    HOME: 33,
+    SEASON: 14,
+    CURIOUS: 13,
 }
 GROUP_ORDER = list(GROUP_QUOTA)
-GROUP_BONUS = {"식품·간식": 0.08, "생필품": 0.08}
-EVERYDAY_BONUS, CURIOUS_BONUS = 0.12, 0.10
+GROUP_BONUS = {FOOD: 0.08}
+EVERYDAY_BONUS, CURIOUS_BONUS, SEASON_BONUS = 0.12, 0.10, 0.10
 API_COOLDOWN_MIN = 65   # 직전 API 실행 후 이 시간 안에는 다시 호출하지 않음 (시간당 호출 제한 보호)
 MIN_PRODUCTS = 60       # 검증 통과 상품이 이보다 적으면 실패로 처리
-PICK_GROUPS = {"식품·간식", "생필품", "주방·살림", "청소·수납", "신기한템"}
+PICK_GROUPS = {FOOD, HOME, SEASON, CURIOUS}
 
-MAX_PRICE = int(os.environ.get("MAX_PRICE", "10000"))
+MAX_PRICE = int(os.environ.get("MAX_PRICE", "50000"))
+CHEAP_PRICE = int(os.environ.get("CHEAP_PRICE", "10000"))
+MIN_CHEAP = 50          # TOP 100 중 최소 이만큼은 1만원 이하 (만원 이하 탭 + 릴스 후보)
+OFF_WINDOW_DAYS = 30    # 할인율 = 최근 30일 줍쥐 기록 최고가 대비
 SUB_ID = os.environ.get("COUPANG_SUB_ID", "joopjwi")
 TOP_N = 100
 HISTORY_DAYS = 180
@@ -105,8 +109,9 @@ KST = timezone(timedelta(hours=9))
 
 RANKING_RULE = (
     "줍쥐 인기순은 쿠팡이 제공하는 카테고리별 베스트 순위와 키워드 검색 순위를 기본으로, "
-    "매일 쓰는 템(물티슈·생수 등)과 궁금한 꿀템, 어제보다 가격이 내린 상품, 식품·생필품에 가산점을 더해 "
-    "매일 아침 자동으로 정해요. 판매량이나 리뷰 수는 반영하지 않아요."
+    "매일 쓰는 템(생수·물티슈 등)과 계절템, 궁금한 꿀템, 가격이 내린 상품, 먹거리에 가산점을 더해 "
+    "매일 아침 자동으로 정해요. 할인율은 최근 30일 줍쥐 기록 중 최고가 대비 오늘 가격이에요. "
+    "판매량이나 리뷰 수는 반영하지 않아요."
 )
 
 
@@ -143,11 +148,13 @@ def fetch_search(keyword, access, secret):
     return items or []
 
 
-def todays_keywords(day_index):
-    """요일·날짜에 따라 순환. 매일 쓰는 템 고정 2 + 순환 2, 궁금한 템 4."""
+def todays_keywords(day_index, month):
+    """날짜에 따라 순환. 매일 쓰는 템 고정 2 + 순환 2, 궁금한 템 3, 계절템 2."""
     ev = [EVERYDAY_POOL[(day_index * EVERYDAY_PER_DAY + i) % len(EVERYDAY_POOL)] for i in range(EVERYDAY_PER_DAY)]
     cu = [CURIOUS_POOL[(day_index * CURIOUS_PER_DAY + i) % len(CURIOUS_POOL)] for i in range(CURIOUS_PER_DAY)]
-    return EVERYDAY_FIXED + ev, cu
+    pool = SEASON_POOL[month]
+    se = [pool[(day_index * SEASON_PER_DAY + i) % len(pool)] for i in range(SEASON_PER_DAY)]
+    return EVERYDAY_FIXED + ev, cu, se
 
 
 # ---------- 검증 ----------
@@ -187,12 +194,14 @@ def save_json(path, obj, indent=1):
 
 def score(p):
     s = 1 - (p["catRank"] - 1) / 100
-    s += min(p.get("dropPct", 0), 30) / 100
+    s += min(max(p.get("dropPct", 0), p.get("offPct", 0)), 30) / 100
     s += GROUP_BONUS.get(p["group"], 0)
     if p.get("everyday"):
         s += EVERYDAY_BONUS
     if p.get("curious"):
         s += CURIOUS_BONUS
+    if p.get("seasonal"):
+        s += SEASON_BONUS
     return round(s, 4)
 
 
@@ -205,7 +214,7 @@ def template_pick(p, today):
         points.append("로켓배송 상품")
     return {
         "date": today, "id": p["id"], "copySource": "template",
-        "title": "이게 만원도 안 한다고?",
+        "title": "이게 만원도 안 한다고?" if p["price"] <= CHEAP_PRICE else "곳간에 쟁여둘 만하쥐?",
         "story": f"오늘 줍쥐 TOP 100에서 고른 {p['group']} 상품이에요. "
                  f"쿠팡 {p['sub']} 카테고리 베스트 {p['catRank']}위에 올라 있어요.",
         "points": points[:3],
@@ -252,8 +261,6 @@ def main():
                 seen[pid].update(extra)
             return
         g = group
-        if group == "생필품" and CLEAN_RE.search(name):
-            g = "청소·수납"
         seen[pid] = {
             "id": pid, "name": name, "price": int(it["productPrice"]),
             "image": it.get("productImage", ""), "url": it["productUrl"],
@@ -263,7 +270,7 @@ def main():
         }
 
     day_index = (now.date() - datetime(2026, 1, 1).date()).days
-    everyday_kw, curious_kw = todays_keywords(day_index)
+    everyday_kw, curious_kw, season_kw = todays_keywords(day_index, now.month)
     for kw, group in everyday_kw:
         try:
             calls += 1
@@ -278,7 +285,16 @@ def main():
             calls += 1
             for i, it in enumerate(fetch_search(kw, access, secret), 1):
                 it.setdefault("rank", i)
-                add(it, "신기한템", kw, {"curious": True, "kw": kw})
+                add(it, CURIOUS, kw, {"curious": True, "kw": kw})
+        except Exception as e:
+            print("검색 실패:", kw, e)
+        time.sleep(1.5)
+    for kw in season_kw:
+        try:
+            calls += 1
+            for i, it in enumerate(fetch_search(kw, access, secret), 1):
+                it.setdefault("rank", i)
+                add(it, SEASON, kw, {"seasonal": True, "kw": kw})
         except Exception as e:
             print("검색 실패:", kw, e)
         time.sleep(1.5)
@@ -294,7 +310,7 @@ def main():
             add(it, group, sub)
         time.sleep(1)
     save_json(DATA / "api_state.json", {"lastApiRun": now.isoformat(), "calls": calls,
-                                         "keywords": [k for k, _ in everyday_kw] + curious_kw})
+                                         "keywords": [k for k, _ in everyday_kw] + curious_kw + season_kw})
     print(f"API 호출 {calls}회 / 수집: {len(seen)}개 (가격 {MAX_PRICE}원 이하)")
 
     # 2) 이미지 유효성 확인 (확인 자체가 대부분 실패하면 네트워크 문제로 보고 거르지 않음)
@@ -328,8 +344,17 @@ def main():
             p["dropPct"] = round((prev_price - p["price"]) / prev_price * 100) if prev_price > p["price"] else 0
             # 기록이 7일 이상 쌓였을 때만 '기록상 최저가' 표시
             p["allTimeLow"] = len(past) >= 6 and p["price"] < min(past.values())
+            # 할인율: 최근 30일 기록 최고가 대비 (기록이 있을 때만, 70% 초과는 옵션 변경 등 오류 가능성으로 제외)
+            win_from = (now - timedelta(days=OFF_WINDOW_DAYS)).strftime("%Y-%m-%d")
+            recent = [v for d, v in past.items() if d >= win_from]
+            high = max(recent) if recent else 0
+            off = round((high - p["price"]) / high * 100) if high > p["price"] else 0
+            if 0 < off <= 70:
+                p["highPrice"], p["offPct"] = high, off
+            else:
+                p["offPct"] = 0
         else:
-            p["dropPct"], p["allTimeLow"] = 0, False
+            p["dropPct"], p["allTimeLow"], p["offPct"] = 0, False, 0
         p["days"] = len(h)
         p["score"] = score(p)
 
@@ -341,6 +366,22 @@ def main():
         ids = {p["id"] for p in picked}
         rest = sorted([p for p in seen.values() if p["id"] not in ids], key=lambda x: -x["score"])
         picked += rest[:TOP_N - len(picked)]
+    # 만원 이하 최소 자리 보장: 부족하면 점수 낮은 1만원 초과 상품을 같은 탭 1만원 이하 상품으로 교체
+    ids = {p["id"] for p in picked}
+    spare = {g: [p for p in by_group[g] if p["price"] <= CHEAP_PRICE and p["id"] not in ids] for g in GROUP_ORDER}
+    spare_any = sorted([p for p in seen.values() if p["price"] <= CHEAP_PRICE and p["id"] not in ids],
+                       key=lambda x: -x["score"])
+    for out_p in sorted([p for p in picked if p["price"] > CHEAP_PRICE], key=lambda x: x["score"]):
+        if sum(p["price"] <= CHEAP_PRICE for p in picked) >= MIN_CHEAP:
+            break
+        pool = spare.get(out_p["group"]) or spare_any
+        cand = next((c for c in pool if c["id"] not in ids), None)
+        if not cand:
+            cand = next((c for c in spare_any if c["id"] not in ids), None)
+        if not cand:
+            break
+        picked[picked.index(out_p)] = cand
+        ids.discard(out_p["id"]); ids.add(cand["id"])
     ranked = sorted(picked, key=lambda x: -x["score"])
     has_prev = bool(prev_rank)
     for i, p in enumerate(ranked, 1):
@@ -359,9 +400,9 @@ def main():
             top5 = []
     top5_source = "curated" if top5 else "auto"
     if not top5:
-        # 자동 선정: 같은 탭 최대 2개, 매일 쓰는 템 최대 2개, 궁금한 템은 1개 이상 (있으면)
+        # 자동 선정: 1만원 이하만(릴스 '만원도 안 하는' 컨셉), 같은 탭 최대 2개, 매일 쓰는 템 최대 2개, 궁금한 템 1개 이상
         ev = 0
-        for p in ranked:
+        for p in [x for x in ranked if x["price"] <= CHEAP_PRICE]:
             if per_group.get(p["group"], 0) >= 2 or (p.get("everyday") and ev >= 2):
                 continue
             top5.append(p)
@@ -370,7 +411,7 @@ def main():
             if len(top5) == 5:
                 break
         if not any(p.get("curious") for p in top5):
-            cur = next((p for p in ranked if p.get("curious") and p not in top5), None)
+            cur = next((p for p in ranked if p.get("curious") and p["price"] <= CHEAP_PRICE and p not in top5), None)
             if cur:
                 top5[-1] = cur
     top5_ids = [p["id"] for p in top5]
@@ -405,7 +446,8 @@ def main():
     ranks = {d: v for d, v in ranks.items() if d >= cutoff_hist}
 
     out = {
-        "brand": "줍쥐", "checkedAt": checked_at, "date": today, "maxPrice": MAX_PRICE,
+        "brand": "줍쥐", "theme": "줍쥐네 곳간", "checkedAt": checked_at, "date": today,
+        "maxPrice": MAX_PRICE, "cheapPrice": CHEAP_PRICE,
         "groups": GROUP_ORDER, "rankingRule": RANKING_RULE,
         "top5": top5_ids, "top5Selection": top5_source, "products": ranked,
     }
@@ -463,10 +505,13 @@ def api_item(p, rank, updated_iso):
             "previousPrice": p.get("prevPrice"),
             "previousPriceDate": p.get("prevPriceDate"),
             "dropPercent": p.get("dropPct", 0),
+            "recentHighPrice": p.get("highPrice"),
+            "offPercent": p.get("offPct", 0),
         },
-        "tags": [t for t, on in (("매일 쓰는 템", p.get("everyday")), ("궁금한 템", p.get("curious"))) if on],
+        "tags": [t for t, on in (("매일 쓰는 템", p.get("everyday")), ("궁금한 템", p.get("curious")),
+                                 ("계절템", p.get("seasonal")), ("만원 이하", p["price"] <= CHEAP_PRICE)) if on],
         "validation": {
-            "price": "ok",                      # 1~10,000원 정수 확인
+            "price": "ok",                      # 1~MAX_PRICE원 정수 확인
             "affiliateUrl": "ok",               # link.coupang.com 제휴 링크 확인
             "image": p.get("imageCheck", "unchecked"),
             "imageReuseRights": "unverified",   # 판매자 이미지 재사용 권한은 API로 확인 불가

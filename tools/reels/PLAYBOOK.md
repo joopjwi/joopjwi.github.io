@@ -22,7 +22,7 @@
 
 ## 1. 상품 5개 고르기 (가장 중요)
 - `tools/reels/LEARNINGS.md` 의 "현재 적용 중인 원칙"을 먼저 읽고 따른다.
-- `python3 tools/reels/candidates.py /home/claude/media site/data/reels/index.json <오늘>` 로 후보를 본다. 최근 6일 릴스 상품은 자동 제외됨.
+- `python3 tools/reels/candidates.py /home/claude/media site/data/reels/index.json <오늘>` 로 후보를 본다. 최근 6일 릴스 상품과 1만원 초과 상품은 자동 제외됨 (사이트는 12/2부터 5만원까지 확대, 릴스는 만원 이하 유지).
 - **상위 순위 5개가 아니라 바이럴될 만한 5개**를 고른다.
   - 사람들이 "이게 뭐지?" 궁금해할 물건 2~3개 + 매일 쓰는 생필품(물티슈·생수·휴지 등) 1~2개
   - 같은 탭(카테고리)에서 2개 넘게 고르지 않는다. 계절·날씨·시기(예: 수능, 김장, 장마)에 맞는 물건 우선.
