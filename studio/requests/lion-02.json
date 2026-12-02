@@ -1,0 +1,64 @@
+{
+ "id": "lion-02",
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2",
+  "voiceSettings": {
+   "stability": 0.4,
+   "similarity_boost": 0.8,
+   "style": 0.35,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ },
+ "chunks": [
+  {
+   "seg": "A",
+   "spoken": "바람 한 번에 화보가 되는 사자."
+  },
+  {
+   "seg": "B",
+   "spoken": "노을빛을 받은 갈기가 바람에 휘날리고"
+  },
+  {
+   "seg": "C",
+   "spoken": "고개를 들어 크게 울부짖는 모습은 그야말로 백수의 왕."
+  },
+  {
+   "seg": "D",
+   "spoken": "사자 갈기는 단순한 머리털이 아닙니다."
+  },
+  {
+   "seg": "E",
+   "spoken": "갈기가 크고 진할수록 건강하다는 신호라, 암사자들에게 더 인기가 많다고 알려져 있는데요."
+  },
+  {
+   "seg": "F",
+   "spoken": "안개 낀 아침, 우뚝 서 있는 이 사자도 마찬가지."
+  },
+  {
+   "seg": "G",
+   "spoken": "묵직한 갈기를 늘어뜨리고 한 번 울부짖으니, 주변이 순식간에 조용해집니다."
+  },
+  {
+   "seg": "H",
+   "spoken": "근데.. 여러분은 어떤 사자가 더 멋있나요?"
+  }
+ ],
+ "sfx": [
+  {
+   "name": "wind",
+   "prompt": "strong wind gust blowing, short",
+   "seconds": 2.5
+  },
+  {
+   "name": "roar",
+   "prompt": "distant lion roar echo, cinematic",
+   "seconds": 2.5
+  }
+ ],
+ "music": {
+  "prompt": "majestic emotional cinematic background music, warm strings and french horn, golden sunset savanna, sparse for voice-over, no vocals",
+  "seconds": 45
+ }
+}

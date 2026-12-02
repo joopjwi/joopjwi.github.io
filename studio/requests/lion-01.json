@@ -1,0 +1,68 @@
+{
+ "id": "lion-01",
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2",
+  "voiceSettings": {
+   "stability": 0.4,
+   "similarity_boost": 0.8,
+   "style": 0.35,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ },
+ "chunks": [
+  {
+   "seg": "A",
+   "spoken": "사자가 입을 쩍 벌리면 어떤 모습일까요?"
+  },
+  {
+   "seg": "B",
+   "spoken": "얌전히 앞발을 모으고 엎드린 수사자."
+  },
+  {
+   "seg": "C",
+   "spoken": "표정만 보면 순한 고양이 같은데요."
+  },
+  {
+   "seg": "D",
+   "spoken": "갑자기 입을 쩍. 하품 한 번에 날카로운 송곳니가 그대로 드러납니다."
+  },
+  {
+   "seg": "E",
+   "spoken": "사자 송곳니는 사람 손가락만 한 크기라고 알려져 있는데요."
+  },
+  {
+   "seg": "F",
+   "spoken": "이번엔 철장 앞의 또 다른 수사자."
+  },
+  {
+   "seg": "G",
+   "spoken": "입을 벌린 채 낮게 으르렁거리는데, 화면 너머로도 숨이 턱 막힙니다."
+  },
+  {
+   "seg": "H",
+   "spoken": "하품만 해도 이 정도인데, 진짜 화나면 어떨까요?"
+  },
+  {
+   "seg": "I",
+   "spoken": "근데.. 여러분은 이 사자 앞에서 몇 초 버틸 수 있나요?"
+  }
+ ],
+ "sfx": [
+  {
+   "name": "growl",
+   "prompt": "deep lion low growl, short",
+   "seconds": 2.0
+  },
+  {
+   "name": "hit",
+   "prompt": "cinematic deep boom impact",
+   "seconds": 1.2
+  }
+ ],
+ "music": {
+  "prompt": "epic cinematic african wildlife background music, deep drums and low strings, powerful majestic tension, sparse for voice-over, no vocals",
+  "seconds": 45
+ }
+}
