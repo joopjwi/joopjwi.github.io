@@ -7,39 +7,40 @@
  "maxPrice": 50000,
  "currency": "KRW",
  "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 updatedAt 기준이며 쿠팡에서 바뀔 수 있음. 이미지 저작권은 판매자에게 있음.",
- "selection": "auto",
+ "selection": "curated",
  "count": 5,
  "items": [
   {
    "rank": 1,
-   "productId": "2233944989",
-   "productName": "국내산 알배기",
-   "price": 1870,
-   "imageUrl": "https://image14.coupangcdn.com/image/retail/images/6843631065462347-75b36d8f-5b10-4b8e-a674-cd6e481ce214.png",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=2233944989&itemId=3812413037&vendorItemId=71797311591&traceid=V0-113-c08de07eceb715c2&pt=0&slot=4",
-   "category": "곳간 먹거리",
+   "productId": "8461412821",
+   "productName": "코멧 홈 스테인리스 편리한 행주 걸이 건조대",
+   "price": 3040,
+   "imageUrl": "https://ads-partners.coupang.com/image1/KO2kN1gG_cAiTid6KDo8pzNwDeGpWe1PQYM2oI4FMxxgcG6gm1v7S_0IYhBTfOzVU62wfEwte5DXddxNubeW4cpUKUBafgSEKIEYEMbF5y_tk_iyGaGoWQ-i-wHnbrIYt_Vq13Gd4fkX_nhB41uMHOoOSMGp2kNVFSNv9lWzuMGi17DS83XaHo9EjB0MJPyNpYgD7PWCZHuClu3Ci7GxV8BMg1_2DA4uuXPVQcq6aivKrjaFvMIjPMmCty2Vcnz9GbD7Q949GePysnrnDjM2P8h1WDSH3faIbK1dcVX_QmEMmC8kZ7JipMMwPMX8EW1QJ0O5jxmNQuchHJMMSCEQVB3wfizcqsV06wUKn3BuuqpMhHTZEh4zrRvWQz1Ez8oiknQbZ0ZimjvJHIsBr_Ik8DRDX9Y0nGFhl_QKlN_gQfJyQ5jLa44Cp0g_Sx2OlrWtvcLkK7pEVDxDUxYqvPSIx4NptIgjeWcwH33OqasDum7c9FABV7ryzVuZyIVPsqpLvq4v8IP0h6sOsKyW_R-hPw==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8461412821&itemId=24477911737&vendorItemId=91491377550&traceid=V0-153-ad3ac9c3f2e593de&requestid=20261203072214650289321611&token=31850C%7CGM&pt=0&slot=2",
+   "category": "신기한템",
    "updatedAt": "2026-12-03T07:22:03+09:00",
-   "overallRank": 1,
-   "subCategory": "식품",
+   "overallRank": 45,
+   "subCategory": "청소 꿀템",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_best_category",
-    "coupangRank": 4,
-    "keyword": null,
-    "joopjwiScore": 1.35
+    "source": "coupang_keyword_search",
+    "coupangRank": 2,
+    "keyword": "청소 꿀템",
+    "joopjwiScore": 1.09
    },
    "price_history": {
-    "previousPrice": 2580,
-    "previousPriceDate": "2026-12-02",
-    "dropPercent": 28,
-    "recentHighPrice": 5000,
-    "offPercent": 63
+    "previousPrice": null,
+    "previousPriceDate": null,
+    "dropPercent": 0,
+    "recentHighPrice": null,
+    "offPercent": 0
    },
    "tags": [
+    "궁금한 템",
     "만원 이하"
    ],
    "validation": {
@@ -93,15 +94,15 @@
   },
   {
    "rank": 3,
-   "productId": "9574088691",
-   "productName": "빅카우 물빠짐 오리 비누 받침대",
-   "price": 3900,
-   "imageUrl": "https://ads-partners.coupang.com/image1/-comx_H6jh1FGMzn-cl_4lMv9mi7R-7aHfCBEuemu3NG6j10jXC10VVDI5_5DpmFjk-k8AuMNYRwLTIsKL0Ug8_zwdIdPWjNHO5-2vv7ytGKfm2MQf28rrYd1z_21l9mKvinZZWfjHFkNdlRy_8_P66YIru85pw-EHMpkkaXkZ5Z_Yim4gaVDqkrrV2pCy9xcGg-emDqnTeu5NzHKwpGMPsS55l8HhJNat2NXpT6Lw85zzC2OwNZr3cfGDfrCOZmq3Ijq6ksINjbbNYT7cSxp7RLYBsYxAldAMewEBYOeISu_IbeV4Yz4FgL4Wy_JP8gxXmJBQ8B5LZ9BKy1F5pST8JIJelbFYE_mr_DWZF_AmDD3FqEaAvAk2O0aMKAERkTTmzV1SzUVFiu2xxVs_bpX9Qd5_hVNjSKXWaR72rG4n4C1Z4jhiwYTq5BrDy-04sz_pypngqAgmrVmHlZnUkbLh1cbHI0Ay3eOjUKSo5D01fXQ3tca6KSbz3vukYV_FKnemDhzwg21HracvlnLTz5fDQwxej1ZyXDhuDhmz_Dd_M=",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9574088691&itemId=28577441105&vendorItemId=95509164313&traceid=V0-153-dc199ad49cec6b19&requestid=20261203072216625172085570&token=31850C%7CGM&pt=0&slot=7",
-   "category": "신기한템",
+   "productId": "8423368282",
+   "productName": "컴리비 데일리 수면양말 5종 세트",
+   "price": 5400,
+   "imageUrl": "https://ads-partners.coupang.com/image1/P97J6HaBgffP1X8-P-9FxqkW0dn5m_rD587S6kB_pFiTZl8NbU2nVCtTW3mDrSkzp1l3mjTQuTxa_VASVhMr924fVg1viBfPypPSRy7XKt89DOBpbPFyMeis4pHfuTbDqiCuVKDLqdXDA1kTPs2QdnWwWK3J_LF-nuYI9xkf_rKQXLo36gIHiY60kO7Yv8_L2byh9jBJsKOKaUN0F_dZYWzK34hJx2rwG72QUBVxWLj1BoPXKN-1QYAOacVGkAs-szQVCzEMTD8_1LF38rWiKm_K9K1HWm5VVD0MYSJbi4I3YAatDneADP_Ef2GpM_FW41DsiLUaf8fSklCOiTWxogz2M8ZM-xNuIDsu4iuITqXJVA7fnq0-qQ8frvTOUWOgWaU975QCrDYf-kGqiDHM77upwzTm95TIYZ8cVGCFWEyMoK8YCW9HJ22y9qI2uIFvORLgMp7CkUnnXBabu8MCggGsDExelIiWmYNARjShYlH0lBb_ix1VNm49kJH5o6BJfwuD73-WNmWWrKt57PwKb6X392q8YYtpRxrxyhP1biFmsdgVidN52MKM1g==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8423368282&itemId=24366303822&vendorItemId=91381574749&traceid=V0-153-2cbfacc61e2775dd&requestid=20261203072220936206509761&token=31850C%7CGM&pt=0&slot=4",
+   "category": "계절템",
    "updatedAt": "2026-12-03T07:22:03+09:00",
-   "overallRank": 3,
-   "subCategory": "아이디어 상품",
+   "overallRank": 22,
+   "subCategory": "수면양말",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -109,19 +110,19 @@
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 7,
-    "keyword": "아이디어 상품",
-    "joopjwiScore": 1.34
+    "coupangRank": 4,
+    "keyword": "수면양말",
+    "joopjwiScore": 1.14
    },
    "price_history": {
-    "previousPrice": 5900,
-    "previousPriceDate": "2026-11-27",
-    "dropPercent": 34,
-    "recentHighPrice": 5900,
-    "offPercent": 34
+    "previousPrice": 5400,
+    "previousPriceDate": "2026-12-02",
+    "dropPercent": 0,
+    "recentHighPrice": 5800,
+    "offPercent": 7
    },
    "tags": [
-    "궁금한 템",
+    "계절템",
     "만원 이하"
    ],
    "validation": {
@@ -134,34 +135,35 @@
   },
   {
    "rank": 4,
-   "productId": "2233944921",
-   "productName": "국내산 백오이",
-   "price": 3300,
-   "imageUrl": "https://image10.coupangcdn.com/image/retail/images/7220705008763344-8e1e5f5b-cc82-4027-bd50-23deda6a92b9.jpg",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=2233944921&itemId=12311272628&vendorItemId=79581434699&traceid=V0-113-c6e3f57a4f6a376e&pt=0&slot=6",
-   "category": "곳간 먹거리",
+   "productId": "7751139469",
+   "productName": "잘풀리는집 3겹 클래식 화장지",
+   "price": 7500,
+   "imageUrl": "https://ads-partners.coupang.com/image1/fZlAHWbUeWu8adftfSaQFo7EH-HkFVpqmUeb1rvsk3Wo9RfSscuOADWGX_lHXynRR4DS1l_0zAlZNfjqwYv3Z9jzbVLxpWiMfByCDd4wCAPTRG3HpodgjsNPqwjr4STt-yb5TcDBr7vfCXoMHivF-Jnzr-WD2GbS9KOeYgHakLXukhHS7iHoLY5DQclaUSsl20aFcpzEAgFv-IC-h4rdPu6NRknV9WRRin4YneKpGnyIYaHy0BGtGNhQ5_M5YbCWliejvkwMuLVL8gU77msjqYoPQ_8Cr8FJanN8m3kiMS8CjZ5bLRyOc2ZqFJO6t4OCSNOb5UMEn59H6xJq7I9SWCQgYYhwgw9Z8aP4AfpkiuP5RvMy8a4ERNZX3k6x7VXtGsBqhyEKg6qZBvHz9jVtANmvOQU1UbZm50528zuhCLRpg1X0xZwpjN439MQ7VPANuCUQBod_IIb8HOP1B2nQrLHXEhbfUkqzF298Z0kmMNsM-ddQV921hQYCzlEq-xF4ZOlDD1c2e_E65cRxxWfrXpDYRRO_pZ0EwIjhF2Cirqcp3BPF37mtKDNJBZA5CNNM39Ga1d1IQAfJMyEGGVM1C1ZOLrPnTjf46QvIZv4BTnjnkN_JvG6xARo=",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7751139469&itemId=19469131918&vendorItemId=80228918932&traceid=V0-153-a9a59779038196fb&requestid=20261203072210548144430639&token=31850C%7CMIXED&pt=0&slot=9",
+   "category": "곳간 살림",
    "updatedAt": "2026-12-03T07:22:03+09:00",
-   "overallRank": 4,
-   "subCategory": "식품",
+   "overallRank": 68,
+   "subCategory": "화장지",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_best_category",
-    "coupangRank": 6,
-    "keyword": null,
-    "joopjwiScore": 1.33
+    "source": "coupang_keyword_search",
+    "coupangRank": 9,
+    "keyword": "화장지",
+    "joopjwiScore": 1.04
    },
    "price_history": {
-    "previousPrice": 2990,
-    "previousPriceDate": "2026-12-02",
+    "previousPrice": null,
+    "previousPriceDate": null,
     "dropPercent": 0,
-    "recentHighPrice": 5990,
-    "offPercent": 45
+    "recentHighPrice": null,
+    "offPercent": 0
    },
    "tags": [
+    "매일 쓰는 템",
     "만원 이하"
    ],
    "validation": {
@@ -174,15 +176,15 @@
   },
   {
    "rank": 5,
-   "productId": "9320256369",
-   "productName": "블루나 본 퓨어 저자극 물티슈 캡형",
-   "price": 7080,
-   "imageUrl": "https://image5.coupangcdn.com/image/retail/images/2147625288740083-e84f1ec9-b27b-44a7-80f3-505294b79453.jpg",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9320256369&itemId=27623848954&vendorItemId=94586776590&traceid=V0-113-f229860d401386f6&pt=0&slot=3",
-   "category": "곳간 살림",
+   "productId": "2233944989",
+   "productName": "국내산 알배기",
+   "price": 1870,
+   "imageUrl": "https://image14.coupangcdn.com/image/retail/images/6843631065462347-75b36d8f-5b10-4b8e-a674-cd6e481ce214.png",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=2233944989&itemId=3812413037&vendorItemId=71797311591&traceid=V0-113-c08de07eceb715c2&pt=0&slot=4",
+   "category": "곳간 먹거리",
    "updatedAt": "2026-12-03T07:22:03+09:00",
-   "overallRank": 18,
-   "subCategory": "출산·유아",
+   "overallRank": 1,
+   "subCategory": "식품",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -190,16 +192,16 @@
    },
    "popularity": {
     "source": "coupang_best_category",
-    "coupangRank": 3,
+    "coupangRank": 4,
     "keyword": null,
-    "joopjwiScore": 1.15
+    "joopjwiScore": 1.35
    },
    "price_history": {
-    "previousPrice": 7080,
+    "previousPrice": 2580,
     "previousPriceDate": "2026-12-02",
-    "dropPercent": 0,
-    "recentHighPrice": 8500,
-    "offPercent": 17
+    "dropPercent": 28,
+    "recentHighPrice": 5000,
+    "offPercent": 63
    },
    "tags": [
     "만원 이하"

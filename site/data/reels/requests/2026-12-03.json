@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-03",
+ "dateLabel": "12월 3일 (목)",
+ "dataCheckedAt": "2026-12-03 07:22",
+ "items": [
+  {
+   "id": "8461412821",
+   "short": "행주 걸이",
+   "script": "1번! 행주는 걸어서 말려야죠! 스테인리스 행주 걸이 건조대 3,040원!"
+  },
+  {
+   "id": "48172",
+   "short": "치약",
+   "script": "2번! 치약은 쟁여두면 든든하죠! 페리오 뉴 후레쉬 알파 치약 9,900원 하던 게 오늘 3,870원!"
+  },
+  {
+   "id": "8423368282",
+   "short": "수면양말",
+   "script": "3번! 발 시린 겨울밤엔 이거죠! 컴리비 데일리 수면양말 5종 세트 5,400원! 가격 바뀌기 전에 저장!"
+  },
+  {
+   "id": "7751139469",
+   "short": "화장지",
+   "script": "4번! 휴지는 떨어지면 큰일이죠! 잘풀리는집 3겹 클래식 화장지 7,500원!"
+  },
+  {
+   "id": "2233944989",
+   "short": "알배기",
+   "script": "5번! 장보기도 같이 챙기면! 국내산 알배기 2,580원 하던 게 오늘 1,870원!"
+  }
+ ],
+ "chunks": [
+  {
+   "scene": "intro",
+   "display": "축축한 행주 둘 데 없는 주방,",
+   "spoken": "축축한 행주 둘 데 없는 주방,"
+  },
+  {
+   "scene": "intro",
+   "display": "3,040원으로 해결한다고?",
+   "spoken": "삼천사십원으로 해결한다고?"
+  },
+  {
+   "scene": 1,
+   "display": "1번!",
+   "spoken": "일번!"
+  },
+  {
+   "scene": 1,
+   "display": "행주는 걸어서 말려야죠!",
+   "spoken": "행주는 걸어서 말려야죠!"
+  },
+  {
+   "scene": 1,
+   "display": "스테인리스 행주 걸이 건조대",
+   "spoken": "스테인리스 행주 걸이 건조대"
+  },
+  {
+   "scene": 1,
+   "display": "3,040원!",
+   "spoken": "삼천사십원!"
+  },
+  {
+   "scene": 2,
+   "display": "2번!",
+   "spoken": "이번!"
+  },
+  {
+   "scene": 2,
+   "display": "치약은 쟁여두면 든든하죠!",
+   "spoken": "치약은 쟁여두면 든든하죠!"
+  },
+  {
+   "scene": 2,
+   "display": "페리오 뉴 후레쉬 알파 치약",
+   "spoken": "페리오 뉴 후레쉬 알파 치약"
+  },
+  {
+   "scene": 2,
+   "display": "9,900원 하던 게",
+   "spoken": "구천구백원 하던 게"
+  },
+  {
+   "scene": 2,
+   "display": "오늘 3,870원!",
+   "spoken": "오늘 삼천팔백칠십원!"
+  },
+  {
+   "scene": 3,
+   "display": "3번!",
+   "spoken": "삼번!"
+  },
+  {
+   "scene": 3,
+   "display": "발 시린 겨울밤엔 이거죠!",
+   "spoken": "발 시린 겨울밤엔 이거죠!"
+  },
+  {
+   "scene": 3,
+   "display": "컴리비 데일리",
+   "spoken": "컴리비 데일리"
+  },
+  {
+   "scene": 3,
+   "display": "수면양말 5종 세트",
+   "spoken": "수면양말 오종 세트"
+  },
+  {
+   "scene": 3,
+   "display": "5,400원!",
+   "spoken": "오천사백원!"
+  },
+  {
+   "scene": 3,
+   "display": "가격 바뀌기 전에 저장!",
+   "spoken": "가격 바뀌기 전에 저장!"
+  },
+  {
+   "scene": 4,
+   "display": "4번!",
+   "spoken": "사번!"
+  },
+  {
+   "scene": 4,
+   "display": "휴지는 떨어지면 큰일이죠!",
+   "spoken": "휴지는 떨어지면 큰일이죠!"
+  },
+  {
+   "scene": 4,
+   "display": "잘풀리는집 3겹 클래식 화장지",
+   "spoken": "잘풀리는집 세 겹 클래식 화장지"
+  },
+  {
+   "scene": 4,
+   "display": "7,500원!",
+   "spoken": "칠천오백원!"
+  },
+  {
+   "scene": 5,
+   "display": "5번!",
+   "spoken": "오번!"
+  },
+  {
+   "scene": 5,
+   "display": "장보기도 같이 챙기면!",
+   "spoken": "장보기도 같이 챙기면!"
+  },
+  {
+   "scene": 5,
+   "display": "국내산 알배기",
+   "spoken": "국내산 알배기"
+  },
+  {
+   "scene": 5,
+   "display": "2,580원 하던 게",
+   "spoken": "이천오백팔십원 하던 게"
+  },
+  {
+   "scene": 5,
+   "display": "오늘 1,870원!",
+   "spoken": "오늘 천팔백칠십원!"
+  },
+  {
+   "scene": "outro",
+   "display": "가격은 바뀔 수 있으니까,",
+   "spoken": "가격은 바뀔 수 있으니까,"
+  },
+  {
+   "scene": "outro",
+   "display": "프로필 링크에서",
+   "spoken": "프로필 링크에서"
+  },
+  {
+   "scene": "outro",
+   "display": "번호로 바로 줍쥐!",
+   "spoken": "번호로 바로 줍쥐!"
+  }
+ ],
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2",
+  "voiceSettings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ }
+}
