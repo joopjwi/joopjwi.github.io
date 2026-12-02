@@ -1,0 +1,60 @@
+{
+ "id": "dumb-03",
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2",
+  "voiceSettings": {
+   "stability": 0.4,
+   "similarity_boost": 0.8,
+   "style": 0.35,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ },
+ "chunks": [
+  {
+   "seg": "A",
+   "spoken": "덤 앤 더머 실사판, 공 하나 때문에 시작된 대작전."
+  },
+  {
+   "seg": "B",
+   "spoken": "공을 줍다가 그만 수로에 빠뜨리고, 공은 물살을 타고 떠내려갑니다."
+  },
+  {
+   "seg": "C",
+   "spoken": "그런데 앞쪽 나무다리에서는 이미 친구가 거꾸로 매달려 대기 중."
+  },
+  {
+   "seg": "D",
+   "spoken": "공이 다가오자 발로 정확하게 캐치!"
+  },
+  {
+   "seg": "E",
+   "spoken": "공은 잡았는데.. 이제 올라오는 게 문제입니다."
+  },
+  {
+   "seg": "F",
+   "spoken": "다른 친구가 건너와서 다리를 꽉 붙잡아 보지만"
+  },
+  {
+   "seg": "G",
+   "spoken": "끌어올리기는커녕 버티는 것도 힘들어 보이는데요."
+  },
+  {
+   "seg": "H",
+   "spoken": "각도를 바꿔 봐도 여전히 거꾸로 매달린 채 그대로."
+  },
+  {
+   "seg": "I",
+   "spoken": "버둥버둥, 물에 닿을락 말락."
+  },
+  {
+   "seg": "J",
+   "spoken": "친구는 점점 지쳐가고, 시간은 계속 흐릅니다."
+  },
+  {
+   "seg": "K",
+   "spoken": "근데.. 여러분이라면 공을 포기하나요? 아니면 친구를 빠뜨리나요?"
+  }
+ ]
+}
