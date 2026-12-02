@@ -1,0 +1,39 @@
+name: 줍쥐 스레드 댓글 답글
+
+# fetch: 내 글의 새 댓글을 inbox.json 으로 저장 → 김신혜(예약 작업)가 answers.json 작성·push → send 가 자동 실행
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [fetch, send]
+        default: fetch
+  push:
+    branches: [main]
+    paths: ["site/data/threads/answers.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: joopjwi-threads-replies
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 댓글 ${{ inputs.action || 'send' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          ACTION: ${{ inputs.action || 'send' }}
+        run: python3 tools/threads/replies.py
+      - name: 저장
+        run: |
+          git config user.name "joopjwi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/threads
+          git diff --cached --quiet || git commit -m "줍쥐 스레드 댓글 ${{ inputs.action || 'send' }} $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
