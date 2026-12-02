@@ -2,13 +2,15 @@
 
   am  오전: 어제보다 가격이 확 떨어진 템 1개
   pm  오후: 최근 5일 중 최저가 템 1개
+  talk1/talk2  링크 없는 일상 글 (site/data/threads/<날짜>-talk1.txt, 없으면 건너뜀)
   custom  직접 쓴 글 1개 (TEXT, 선택: REPLY)
 
 상품은 특가 단톡용 데이터(site/data/deals/latest.json, deals.py가 매일 아침 생성)에서
 식품·생활용품·겨울템·주방·전자기기 위주로 고르고, 유아·반려동물 같은 좁은 타깃 템과
 최근 5일 안에 올린 상품은 뺀다.
 
-글 문구: site/data/threads/<날짜>-<am|pm>.txt 가 있으면 그대로, 없으면 기본 스레드 말투 문구.
+글 문구: site/data/threads/<날짜>-<am|pm>.json ({"productId", "text"}, 매일 아침 AI가 작성)이
+있으면 그 상품·글로, 없으면 규칙으로 고른 상품 + 기본 스레드 말투 문구.
 본문에 글, 셀프 댓글에 대가성 문구 + 쿠팡파트너스 링크.
 
 환경변수: THREADS_TOKEN, THREADS_USER_ID, MODE(am|pm|custom), DRY_RUN=1, TEXT, REPLY
@@ -16,6 +18,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -119,6 +122,16 @@ def main():
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
     mode = os.environ.get("MODE") or ("am" if now.hour < 14 else "pm")
+    target = os.environ.get("TARGET")  # "HH:MM" 한국시간까지 기다렸다가 게시
+    if target and not dry:
+        h, m = map(int, target.split(":"))
+        wait = (now.replace(hour=h, minute=m, second=0) - now).total_seconds()
+        if wait > 0:
+            print(f"{target}까지 {int(wait // 60)}분 대기")
+            time.sleep(wait)
+            now = datetime.now(KST)
+    if not dry:  # 그사이 올라온 AI 문구·게시 기록 반영 (중복 게시 방지)
+        subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT)
 
     me = call("GET", "/v1.0/me", {"fields": "id,username", "access_token": token})
     print(f"토큰 정상: @{me.get('username')}  모드: {mode}")
@@ -134,20 +147,31 @@ def main():
     if mode == "custom":
         text = os.environ["TEXT"].strip()
         reply = os.environ.get("REPLY", "").strip()
+    elif mode.startswith("talk"):
+        f = OUT / f"{today}-{mode}.txt"
+        if not f.exists():
+            print(f"{f.name} 없음 - 건너뜀")
+            return
+        text, reply = f.read_text(encoding="utf-8").strip(), ""
     else:
         deals = json.loads((DATA / "deals" / "latest.json").read_text(encoding="utf-8"))
         if deals.get("date") != today:
             raise SystemExit(f"오늘 특가 데이터가 아직 없음 (latest = {deals.get('date')})")
         used = recent_ids(log, today)
-        product = (pick_drop if mode == "am" else pick_low)(deals, used)
-        if not product:
-            print("조건에 맞는 상품이 없어 오늘은 건너뜀")
-            return
-        seed = int(today.replace("-", ""))
-        custom = OUT / f"{today}-{mode}.txt"
-        if custom.exists():
-            text = custom.read_text(encoding="utf-8").strip()
+        plan_path = OUT / f"{today}-{mode}.json"
+        plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else None
+        pool = {p["id"]: p for p in deals.get("drops", []) + deals.get("lows", [])}
+        if plan and str(plan.get("productId")) in pool and str(plan["productId"]) not in used:
+            product, text = pool[str(plan["productId"])], plan["text"].strip()
+            print("AI 문구 사용")
         else:
+            if plan:
+                print("AI 계획의 상품을 못 찾거나 최근에 올린 상품이라 기본 규칙 사용")
+            product = (pick_drop if mode == "am" else pick_low)(deals, used)
+            if not product:
+                print("조건에 맞는 상품이 없어 오늘은 건너뜀")
+                return
+            seed = int(today.replace("-", ""))
             text = text_drop(product, seed) if mode == "am" else text_low(product, seed)
         reply = (f"{DISCLOSURE}\n\n👉 {product['name']}\n{won(product['price'])} "
                  f"({deals['checkedAt'][11:]} 기준, 가격은 바뀔 수 있어요)\n{product['url']}")

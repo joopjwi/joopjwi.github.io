@@ -1,20 +1,25 @@
 name: 줍쥐 스레드 게시
 
+# 하루 4개: 09:17 가격 하락 템 → 12:37 일상 글 → 18:17 5일 최저가 템 → 21:47 일상 글
+# GitHub 예약 실행은 몇 시간씩 늦을 때가 있어서, 특가 데이터가 만들어지면(update.yml의 deals 작업)
+# mode=day로 이 워크플로를 한 번 시작하고, 각 작업이 정해진 시각까지 기다렸다가 올린다.
+# 아래 cron은 그 연결이 실패했을 때를 위한 안전장치 (이미 올렸으면 건너뜀).
+
 on:
   schedule:
-    - cron: "17 0 * * *"   # 오전: 한국시간 9:17 (특가 데이터가 8시대에 만들어진 뒤) — 어제보다 확 떨어진 템
-    - cron: "17 9 * * *"   # 오후: 한국시간 18:17 — 최근 5일 중 최저가 템
+    - cron: "7 1 * * *"    # 10:07 오전 글 안전장치
+    - cron: "7 10 * * *"   # 19:07 오후 글 안전장치
   workflow_dispatch:
     inputs:
       mode:
-        description: "am(가격 하락) / pm(5일 최저가) / custom(직접 쓴 글)"
+        description: "day(하루 4개 예약) / am / pm / talk1 / talk2 / custom"
         type: choice
-        options: [am, pm, custom]
-        default: am
+        options: [day, am, pm, talk1, talk2, custom]
+        default: day
       dry_run:
         description: "테스트만 (게시하지 않고 토큰·문구만 확인)"
         type: boolean
-        default: true
+        default: false
       text:
         description: "custom 본문"
         required: false
@@ -25,33 +30,67 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: joopjwi-threads
-  cancel-in-progress: false
+env:
+  THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+  THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
 
 jobs:
-  post:
+  single:
+    if: github.event_name == 'schedule' || inputs.mode != 'day'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - name: 스레드 게시
         env:
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '17 0 * * *' && 'am' || 'pm') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '7 1 * * *' && 'am' || 'pm') }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
           TEXT: ${{ inputs.text }}
           REPLY: ${{ inputs.reply }}
-        run: python tools/threads/post.py
-      - name: 게시 기록 저장
-        if: inputs.dry_run != true
-        run: |
-          git config user.name "joopjwi-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add site/data/threads
-          git diff --cached --quiet || git commit -m "줍쥐 스레드 게시 $(TZ=Asia/Seoul date +%F)"
-          git pull --rebase origin main
-          git push
+        run: tools/threads/run.sh
+
+  am:
+    concurrency: { group: threads-am }
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 09:17 가격 하락 템
+        env: { MODE: am, TARGET: "09:17" }
+        run: tools/threads/run.sh
+
+  talk1:
+    concurrency: { group: threads-talk1 }
+    needs: am
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 12:37 일상 글
+        env: { MODE: talk1, TARGET: "12:37" }
+        run: tools/threads/run.sh
+
+  pm:
+    concurrency: { group: threads-pm }
+    needs: talk1
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 18:17 5일 최저가 템
+        env: { MODE: pm, TARGET: "18:17" }
+        run: tools/threads/run.sh
+
+  talk2:
+    concurrency: { group: threads-talk2 }
+    needs: pm
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 21:47 일상 글
+        env: { MODE: talk2, TARGET: "21:47" }
+        run: tools/threads/run.sh
