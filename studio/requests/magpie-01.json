@@ -1,0 +1,22 @@
+{
+ "id": "magpie-01",
+ "tts": {"voiceId": "vn80HZNY7EsdYzoFRYZm","model": "eleven_multilingual_v2","voiceSettings": {"stability": 0.4,"similarity_boost": 0.8,"style": 0.35,"use_speaker_boost": true,"speed": 1.08}},
+ "chunks": [
+  {"seg": "A", "spoken": "편의점 앞 과자 매대에 수상한 손님이 나타났습니다."},
+  {"seg": "B", "spoken": "바로 까치. 과자 봉지를 부리로 콕콕 쪼아보더니"},
+  {"seg": "C", "spoken": "이것저것 고르는 모습이 마치 진짜 손님 같은데요."},
+  {"seg": "D", "spoken": "신기해서 계속 찍고 있었는데, 갑자기 봉지 하나를 덥석 물더니"},
+  {"seg": "E", "spoken": "그대로 날아서 도망가 버립니다."},
+  {"seg": "F", "spoken": "따라가 보니 건너편 가게 지붕 위."},
+  {"seg": "G", "spoken": "훔쳐 온 과자를 발로 꾹 누르고, 여유롭게 뜯어 먹기 시작합니다."},
+  {"seg": "H", "spoken": "하필 골라 간 게 고구마 과자라니, 입맛도 참 고급이네요."},
+  {"seg": "I", "spoken": "근데.. 이 까치, 과자값은 누가 내야 할까요?"}
+ ],
+ "sfx": [
+  {"name": "peck", "prompt": "bird beak pecking on plastic snack bag, short", "seconds": 1.0},
+  {"name": "whoosh", "prompt": "bird wings flapping fast whoosh takeoff", "seconds": 1.0},
+  {"name": "rustle", "prompt": "snack bag crinkling rustle", "seconds": 1.2},
+  {"name": "ding", "prompt": "cash register cha-ching sound", "seconds": 1.0}
+ ],
+ "music": {"prompt": "sneaky playful comedic background music, pizzicato strings and bassoon, mischievous heist mood, sparse for voice-over, no vocals", "seconds": 45}
+}
