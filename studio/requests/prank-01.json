@@ -1,0 +1,77 @@
+{
+ "id": "prank-01",
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_v3",
+  "voiceSettings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8,
+   "style": 0.5,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ },
+ "chunks": [
+  {
+   "seg": "A",
+   "spoken": "쇼핑하다가 갑자기 머리에 뭔가 툭."
+  },
+  {
+   "seg": "B",
+   "spoken": "뒤를 돌아봐도 아무도 없고, 보이는 건 마네킹뿐."
+  },
+  {
+   "seg": "C",
+   "spoken": "머리를 감싸 쥐고 두리번두리번, 이 표정 좀 보세요."
+  },
+  {
+   "seg": "D",
+   "spoken": "이번엔 할아버지 차례. 툭 맞자마자 주변을 쓱 둘러보는데"
+  },
+  {
+   "seg": "E",
+   "spoken": "범인은 못 찾고 괜히 웃음만 터집니다."
+  },
+  {
+   "seg": "F",
+   "spoken": "다른 손님은 떨어진 공을 주워서 진열대에 얌전히 올려놓고"
+  },
+  {
+   "seg": "G",
+   "spoken": "검은 옷 청년은 바닥에 떨어진 걸 주워 들고 어리둥절."
+  },
+  {
+   "seg": "H",
+   "spoken": "소년은 날아온 공을 줍더니 직접 범인 찾기에 나섭니다."
+  },
+  {
+   "seg": "I",
+   "spoken": "마지막 손님은 얼굴을 감싸 쥐고 그대로 얼음."
+  },
+  {
+   "seg": "J",
+   "spoken": "근데.. 여러분은 범인이 어디 숨어 있는지 찾았나요?"
+  }
+ ],
+ "sfx": [
+  {
+   "name": "bonk",
+   "prompt": "cartoon bonk soft ball hitting head",
+   "seconds": 0.6
+  },
+  {
+   "name": "huh",
+   "prompt": "comedic question confused sound effect short",
+   "seconds": 1.0
+  },
+  {
+   "name": "tiptoe",
+   "prompt": "cartoon sneaky tiptoe pizzicato steps",
+   "seconds": 1.5
+  }
+ ],
+ "music": {
+  "prompt": "playful sneaky prank comedy background music, pizzicato strings and light percussion, mischievous hidden camera vibe, sparse for voice-over, no vocals",
+  "seconds": 45
+ }
+}
