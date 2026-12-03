@@ -1,0 +1,64 @@
+{
+ "id": "fox-01",
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_v3",
+  "voiceSettings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8,
+   "style": 0.5,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ },
+ "chunks": [
+  {
+   "seg": "A",
+   "spoken": "도로 한가운데 멈춰 선 엄마 여우."
+  },
+  {
+   "seg": "B",
+   "spoken": "그 옆엔 새끼 여우가 축 늘어진 채 엎드려 있는데요."
+  },
+  {
+   "seg": "C",
+   "spoken": "지쳐 보이는 모습에, 한 남자가 조심스럽게 다가가"
+  },
+  {
+   "seg": "D",
+   "spoken": "그릇에 물을 따라 슬쩍 내밀어 줍니다."
+  },
+  {
+   "seg": "E",
+   "spoken": "엄마 여우가 먼저 할짝할짝, 곧이어 새끼도 일어나서 물을 마시고"
+  },
+  {
+   "seg": "F",
+   "spoken": "한 그릇을 더 받아 마시더니, 조금 기운을 차린 듯합니다."
+  },
+  {
+   "seg": "G",
+   "spoken": "그리고 엄마를 따라 풀숲으로 총총."
+  },
+  {
+   "seg": "H",
+   "spoken": "근데.. 여러분이라면 이 여우에게 다가갈 수 있나요?"
+  }
+ ],
+ "sfx": [
+  {
+   "name": "pour",
+   "prompt": "pouring water from plastic bottle into metal bowl",
+   "seconds": 1.5
+  },
+  {
+   "name": "lap",
+   "prompt": "small animal lapping water from bowl",
+   "seconds": 2.0
+  }
+ ],
+ "music": {
+  "prompt": "warm gentle heartwarming background music, soft acoustic guitar and light piano, tender nature moment, sparse for voice-over, no vocals",
+  "seconds": 40
+ }
+}
