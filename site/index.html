@@ -50,7 +50,7 @@
   <section class="hero home-only" aria-label="줍쥐 소개">
     <h1>줍쥐네 곳간<br>오늘도 꽉 채웠쥐!</h1>
     <div class="sub">싸다고 다 줍쥐 않쥐!</div>
-    <div class="meta">만원 이하 득템부터 5만원 쟁여템까지, 먹거리·살림 TOP 100</div>
+    <div class="meta">만원 이하 득템부터 5만원 쟁여템까지<br>먹거리·살림 TOP 100</div>
     <img class="char" src="assets/character.png" alt="" onerror="this.remove()">
   </section>
 
@@ -143,36 +143,20 @@ const ship = p => [p.rocket ? "로켓배송" : "", p.freeShip ? "무료배송" :
 const off = p => Math.max(p.offPct||0, p.dropPct||0);
 const refPrice = p => (p.offPct||0) >= (p.dropPct||0) ? p.highPrice : p.prevPrice;
 
-function move(p){
-  if (p.isNew) return '<span class="mv new">NEW</span>';
-  if (p.prevRank && p.prevRank > p.rank) return `<span class="mv up">▲${p.prevRank - p.rank}</span>`;
-  if (p.prevRank && p.prevRank < p.rank) return `<span class="mv down">▼${p.rank - p.prevRank}</span>`;
-  return "";
-}
-function badges(p){
-  let b = "";
-  if (p.price <= CHEAP) b += '<span class="bd cheap">만원 이하</span>';
-  if (p.everyday) b += '<span class="bd">매일 쓰는 템</span>';
-  else if (p.seasonal) b += '<span class="bd">계절템</span>';
-  else if (p.curious) b += '<span class="bd">궁금한 템</span>';
-  if (p.allTimeLow) b += '<span class="bd low">기록상 최저가</span>';
-  if (off(p) > 0) b += `<span class="bd drop">▼ ${off(p)}%</span>`;
-  return `<div class="badges">${b}</div>`;
-}
 function card(p, place, bigRank){
-  const href = `p/${p.id}.html`;
-  return `<div class="card">
-    <a class="ph" href="${href}" data-detail="${p.id}">
-      <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
-      <span class="rank ${bigRank?"big":""}">${p.rank}</span>${move(p)}
-    </a>
-    <a class="nm" href="${href}" data-detail="${p.id}">${esc(p.name)}</a>
-    ${badges(p)}
-    <div class="price">${won(p.price)}${off(p)>0&&refPrice(p)?`<s>${won(refPrice(p))}</s>`:""}</div>
-    <div class="ship">${ship(p)}</div>
-    <div class="checked">${hm(p.checkedAt)} 가격 확인</div>
-    <div class="act"><a class="btn sm" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" data-go="${p.id}" data-place="${place}">자세히 보기</a></div>
-  </div>`;
+  const o = off(p), ref = o > 0 ? refPrice(p) : 0;
+  const tags = [
+    p.allTimeLow ? '<span class="tag low">최저가 기록</span>' : "",
+    p.rocket ? '<span class="tag rk">로켓</span>' : "",
+    p.price <= CHEAP ? '<span class="tag cheap">만원 이하</span>' : "",
+  ].join("");
+  return `<a class="card" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" data-go="${p.id}" data-place="${place}">
+    <div class="ph"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async"><span class="rank ${bigRank?"big":""}">${p.rank}</span></div>
+    <div class="nm">${esc(p.name)}</div>
+    <div class="was">${ref ? won(ref) : ""}</div>
+    <div class="pr">${o > 0 ? `<b class="off">${o}%</b>` : ""}<b class="won">${won(p.price)}</b></div>
+    <div class="meta">${tags}</div>
+  </a>`;
 }
 
 function listRows(){
@@ -202,12 +186,13 @@ function renderList(){
   $("#listTitle").textContent = st.q ? `“${st.q}” 검색 결과` : (home ? "오늘의 줍쥐 TOP 100" : st.tab);
   $("#listTitle").style.fontFamily = st.q ? "var(--sans)" : "";  // 검색어는 장식 폰트 서브셋에 없을 수 있음
   $("#listSub").textContent = st.q ? `${rows.length}개를 찾았쥐!` :
-    home ? "먹거리·살림 특가, 싹 주워왔쥐!" :
+    home ? `먹거리·살림 특가 · ${hm(D.checkedAt)} 가격 확인` :
     st.tab === "만원 이하" ? `이게 만원도 안 한다고? ${rows.length}개` :
     st.tab === "할인율 TOP" ? `최근 30일 줍쥐 기록 최고가보다 내린 순 ${rows.length}개` :
     st.tab === "쟁여템 1~5만원" ? `묶음·대용량으로 쟁여두기 좋은 ${rows.length}개` :
     st.tab === "매일 쓰는 템" ? `물티슈·생수처럼 매일 쓰는 것만 ${rows.length}개` : `오늘 TOP 100 중 ${rows.length}개`;
-  $("#grid").innerHTML = rows.length ? rows.map(p => card(p,"list")).join("")
+  if (!home && !st.q) $("#listSub").textContent += ` · ${hm(D.checkedAt)} 가격 확인`;
+  $("#grid").innerHTML = rows.length ? rows.map((p,i) => card(home ? p : {...p, rank:i+1},"list")).join("")
     : `<div class="empty" style="grid-column:1/-1">${st.q ? "검색 결과가 없쥐… 다른 단어로 찾아볼까?" : "오늘은 이 조건에 맞는 상품이 없어요."}</div>`;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.t === st.tab));
   document.querySelectorAll("#priceChips .chip").forEach(c => c.classList.toggle("on", +c.dataset.p === st.maxp));
@@ -233,8 +218,8 @@ function renderHome(pick, past, reel){
         ${ship(live||pick)?`<div class="ship">${ship(live||pick)}</div>`:""}
         <div class="checked">${esc(checked)} 가격 확인</div>
         <div class="ctas">
-          <a class="btn" href="pick/${pick.date}.html">오늘 이건 줍쥐!</a>
-          <a class="btn lime" href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener" data-go="${pick.id}" data-place="pick">자세히 보기</a>
+          <a class="btn" href="pick/${pick.date}.html">픽 이유 보기</a>
+          <a class="btn lime" href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener" data-go="${pick.id}" data-place="pick">쿠팡에서 보기</a>
         </div>
       </div></article>`;
     $("#pickSec").hidden = false;
@@ -257,7 +242,7 @@ function renderHome(pick, past, reel){
   const groups = (D.groups||[]).map(g => [g, ALL.filter(p=>p.group===g)]).filter(([,r])=>r.length).sort((a,b)=>b[1].length-a[1].length);
   $("#catRecs").innerHTML = groups.map(([g,r]) => `<section class="sec">
     <div class="sec-h"><div><h2>${esc(g)}</h2><p>오늘 ${r.length}개 주웠쥐</p></div><button class="more" data-tab="${esc(g)}">전체보기 ›</button></div>
-    <div class="row">${r.slice(0,8).map(p=>card(p,"cat")).join("")}</div></section>`).join("");
+    <div class="row">${r.slice(0,9).map(p=>card(p,"cat")).join("")}</div></section>`).join("");
   // 지난 줍쥐픽
   if (past.length){
     $("#arch").innerHTML = past.map(x => `<a class="arch" href="pick/${x.date}.html">
