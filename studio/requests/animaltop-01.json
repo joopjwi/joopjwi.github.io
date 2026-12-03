@@ -1,0 +1,86 @@
+{
+ "id": "animaltop-01",
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_v3",
+  "voiceSettings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8,
+   "style": 0.5,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ },
+ "chunks": [
+  {
+   "seg": "A",
+   "spoken": "카메라에 찍힌 예상 못한 동물 순간, 5위."
+  },
+  {
+   "seg": "B",
+   "spoken": "호박을 통째로 꿀꺽하려는 펠리컨. 입이 이렇게까지 벌어진다고?"
+  },
+  {
+   "seg": "C",
+   "spoken": "4위. 막대기 끝 고기를 노리는 악어."
+  },
+  {
+   "seg": "D",
+   "spoken": "한입에 덥석 물더니 그대로 끌고 가 버립니다."
+  },
+  {
+   "seg": "E",
+   "spoken": "3위. 배 위에서 물속으로 손을 쭉 뻗었는데"
+  },
+  {
+   "seg": "F",
+   "spoken": "갑자기 커다란 물고기가 물보라를 일으키며 튀어 오릅니다."
+  },
+  {
+   "seg": "G",
+   "spoken": "2위. 차 창문으로 불쑥 들어온 커다란 새 얼굴."
+  },
+  {
+   "seg": "H",
+   "spoken": "옆자리 아이는 그대로 얼어붙었는데, 새는 간식에만 관심이 있는 듯합니다."
+  },
+  {
+   "seg": "I",
+   "spoken": "그리고 1위. 배 위에서 바다로 풍덩 뛰어든 강아지."
+  },
+  {
+   "seg": "J",
+   "spoken": "바닥까지 헤엄쳐 내려가더니, 바닷가재를 물고 올라옵니다!"
+  },
+  {
+   "seg": "K",
+   "spoken": "근데.. 여러분은 몇 위가 제일 놀라웠나요?"
+  }
+ ],
+ "sfx": [
+  {
+   "name": "gulp",
+   "prompt": "cartoon big gulp swallow",
+   "seconds": 0.8
+  },
+  {
+   "name": "snap",
+   "prompt": "crocodile jaw snap bite",
+   "seconds": 0.8
+  },
+  {
+   "name": "splash",
+   "prompt": "big water splash from fish jumping",
+   "seconds": 1.2
+  },
+  {
+   "name": "drum",
+   "prompt": "short drum roll then cymbal for ranking reveal",
+   "seconds": 1.5
+  }
+ ],
+ "music": {
+  "prompt": "upbeat adventurous wildlife countdown background music, energetic percussion and playful brass, sparse for voice-over, no vocals",
+  "seconds": 60
+ }
+}
