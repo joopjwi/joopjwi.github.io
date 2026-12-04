@@ -47,6 +47,10 @@
 <main class="wrap">
   <div id="err"></div>
 
+  <section class="sec home-only" id="featSec" hidden>
+    <div class="sec-h"><div><span class="kicker" id="featKicker">릴스 속 그 상품</span><h2 style="font-family:var(--sans);font-weight:900">영상에 나온 그 템, 여기 있쥐!</h2></div></div>
+    <div id="feat"></div>
+  </section>
   <section class="hero home-only" aria-label="줍쥐 소개">
     <h1>줍쥐네 곳간<br>오늘도 꽉 채웠쥐!</h1>
     <div class="sub">싸다고 다 줍쥐 않쥐!</div>
@@ -200,6 +204,23 @@ function renderList(){
   save();
 }
 
+function renderFeatured(list){
+  // 릴스 속 상품: from~until(한국 날짜) 사이에만 맨 위에 노출
+  const today = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+  const live = (list||[]).filter(f => (!f.from || f.from <= today) && (!f.until || today <= f.until));
+  if (!live.length) return;
+  $("#feat").innerHTML = live.map(f => `<article class="pick">
+      <a class="ph" href="${esc(f.url)}" target="_blank" rel="sponsored nofollow noopener" data-go="${esc(f.id)}" data-place="featured"><img src="${esc(f.image)}" alt="${esc(f.name)}"></a>
+      <div class="body">
+        <h3 style="margin-top:0">${esc(f.title)}</h3>
+        <p class="story" style="margin-bottom:8px">${esc(f.story)}</p>
+        <div class="pname">${esc(f.name)}</div>
+        ${f.price ? `<div class="price">${won(f.price)}</div><div class="checked">${esc(f.priceAt||"")} 기준 · 가격은 쿠팡에서 확인해 주세요</div>` : ""}
+        <div class="ctas"><a class="btn lime" href="${esc(f.url)}" target="_blank" rel="sponsored nofollow noopener" data-go="${esc(f.id)}" data-place="featured">쿠팡에서 보기</a></div>
+      </div></article>`).join("");
+  $("#featSec").hidden = false;
+}
+
 function renderHome(pick, past, reel){
   // 오늘 이건 줍쥐!
   if (pick){
@@ -301,6 +322,7 @@ async function main(){
       past = (await Promise.all(olds.map(x => fetch(`data/picks/${x.date}.json`).then(r=>r.ok?r.json():x).catch(()=>x)))).filter(Boolean);
     }
   }catch(e){}
+  try{ renderFeatured(await fetch("data/featured.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[])); }catch(e){}
   renderHome(pick, past, reel);
   renderList();
   requestAnimationFrame(() => window.initClamp && initClamp());
