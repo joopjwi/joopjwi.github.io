@@ -1,0 +1,11 @@
+{
+ "id": "magpie-01",
+ "tts": "ok",
+ "sfx": {
+  "peck": "ok",
+  "whoosh": "ok",
+  "rustle": "ok",
+  "ding": "ok"
+ },
+ "music": "ok"
+}

@@ -1,0 +1,9 @@
+{
+ "rawDuration": 35.43,
+ "duration": 29.78,
+ "cuts": 16,
+ "words": 67,
+ "expectedWords": 67,
+ "voiceId": "vn80HZNY7EsdYzoFRYZm",
+ "model": "eleven_multilingual_v2"
+}

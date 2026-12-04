@@ -1,0 +1,9 @@
+{
+ "id": "lion-01",
+ "tts": "ok",
+ "sfx": {
+  "growl": "ok",
+  "hit": "ok"
+ },
+ "music": "ok"
+}
