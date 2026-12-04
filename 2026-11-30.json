@@ -1,0 +1,16 @@
+{
+ "date": "2026-11-30",
+ "status": "ok",
+ "duration": 41.0,
+ "tts": {
+  "rawDuration": 49.64,
+  "duration": 40.32,
+  "cuts": 25,
+  "words": 76,
+  "expectedWords": 76,
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2"
+ },
+ "video": "https://joopjwi.github.io/reels/2026-11-30.mp4",
+ "cover": "https://joopjwi.github.io/reels/2026-11-30.jpg"
+}
