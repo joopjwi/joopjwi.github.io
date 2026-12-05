@@ -9,6 +9,8 @@ on:
   schedule:
     - cron: "7 1 * * *"    # 10:07 오전 글 안전장치
     - cron: "7 10 * * *"   # 19:07 오후 글 안전장치
+    - cron: "7 4 * * *"    # 13:07 일상 글1 안전장치 (특가 데이터 없어도 일상 글은 올림)
+    - cron: "17 13 * * *"  # 22:17 일상 글2 안전장치
   workflow_dispatch:
     inputs:
       mode:
@@ -42,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 스레드 게시
         env:
-          MODE: ${{ inputs.mode || (github.event.schedule == '7 1 * * *' && 'am' || 'pm') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '7 1 * * *' && 'am') || (github.event.schedule == '7 10 * * *' && 'pm') || (github.event.schedule == '7 4 * * *' && 'talk1') || 'talk2' }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
           TEXT: ${{ inputs.text }}
           REPLY: ${{ inputs.reply }}

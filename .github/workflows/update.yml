@@ -191,7 +191,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add site/data/deals site/data/api_state.json site/deals
           git diff --cached --quiet || git commit -m "줍쥐 특가 단톡 $(TZ=Asia/Seoul date +%F)"
-          git pull --rebase origin main
+          # api_state.json 은 TOP 100 작업과 동시에 바뀌어 충돌이 남 → 특가 작업 쪽(나중 호출) 내용 유지
+          git pull --rebase -X theirs origin main
           git push
       - name: 단톡 메시지 페이지 배포
         env:
