@@ -1,0 +1,180 @@
+{
+ "date": "2026-12-07",
+ "dateLabel": "12월 7일 (월)",
+ "dataCheckedAt": "2026-12-07 06:28",
+ "items": [
+  {
+   "id": "339594868",
+   "short": "스펀지 문풍지",
+   "script": "1번! 창문 틈 찬바람 그만! 외풍차단 스펀지 문풍지 1+1 4,900원!"
+  },
+  {
+   "id": "7871935346",
+   "short": "크린장갑",
+   "script": "2번! 요리할 땐 장갑 한 장! 크린랩 플러스 크린장갑 13,400원 하던 게 오늘 7,900원!"
+  },
+  {
+   "id": "9753847565",
+   "short": "트리 냄비받침",
+   "script": "3번! 연말 식탁 분위기 업! 트리 모양 냄비 받침대 4,900원!"
+  },
+  {
+   "id": "9085072640",
+   "short": "서귀포 귤",
+   "script": "4번! 겨울엔 역시 귤이죠! 서귀포 고당도 조생귤 9,860원!"
+  },
+  {
+   "id": "130180788",
+   "short": "서울우유",
+   "script": "5번! 매일 마시는 우유도! 서울우유 목장의 신선함 3,560원 하던 게 오늘 2,570원!"
+  }
+ ],
+ "chunks": [
+  {
+   "scene": "intro",
+   "display": "창문 틈 새는 외풍,",
+   "spoken": "창문 틈 새는 외풍,"
+  },
+  {
+   "scene": "intro",
+   "display": "4,900원 1+1로 막는다고?",
+   "spoken": "사천구백원 원플러스원으로 막는다고?"
+  },
+  {
+   "scene": 1,
+   "display": "1번!",
+   "spoken": "일번!"
+  },
+  {
+   "scene": 1,
+   "display": "창문 틈 찬바람 그만!",
+   "spoken": "창문 틈 찬바람 그만!"
+  },
+  {
+   "scene": 1,
+   "display": "외풍차단 스펀지 문풍지 1+1",
+   "spoken": "외풍차단 스펀지 문풍지 원플러스원"
+  },
+  {
+   "scene": 1,
+   "display": "4,900원!",
+   "spoken": "사천구백원!"
+  },
+  {
+   "scene": 2,
+   "display": "2번!",
+   "spoken": "이번!"
+  },
+  {
+   "scene": 2,
+   "display": "요리할 땐 장갑 한 장!",
+   "spoken": "요리할 땐 장갑 한 장!"
+  },
+  {
+   "scene": 2,
+   "display": "크린랩 플러스 크린장갑",
+   "spoken": "크린랩 플러스 크린장갑"
+  },
+  {
+   "scene": 2,
+   "display": "13,400원 하던 게",
+   "spoken": "만삼천사백원 하던 게"
+  },
+  {
+   "scene": 2,
+   "display": "오늘 7,900원!",
+   "spoken": "오늘 칠천구백원!"
+  },
+  {
+   "scene": 3,
+   "display": "3번!",
+   "spoken": "삼번!"
+  },
+  {
+   "scene": 3,
+   "display": "연말 식탁 분위기 업!",
+   "spoken": "연말 식탁 분위기 업!"
+  },
+  {
+   "scene": 3,
+   "display": "트리 모양 냄비 받침대",
+   "spoken": "트리 모양 냄비 받침대"
+  },
+  {
+   "scene": 3,
+   "display": "4,900원!",
+   "spoken": "사천구백원!"
+  },
+  {
+   "scene": 4,
+   "display": "4번!",
+   "spoken": "사번!"
+  },
+  {
+   "scene": 4,
+   "display": "겨울엔 역시 귤이죠!",
+   "spoken": "겨울엔 역시 귤이죠!"
+  },
+  {
+   "scene": 4,
+   "display": "서귀포 고당도 조생귤",
+   "spoken": "서귀포 고당도 조생귤"
+  },
+  {
+   "scene": 4,
+   "display": "9,860원!",
+   "spoken": "구천팔백육십원!"
+  },
+  {
+   "scene": 5,
+   "display": "5번!",
+   "spoken": "오번!"
+  },
+  {
+   "scene": 5,
+   "display": "매일 마시는 우유도!",
+   "spoken": "매일 마시는 우유도!"
+  },
+  {
+   "scene": 5,
+   "display": "서울우유 목장의 신선함",
+   "spoken": "서울우유 목장의 신선함"
+  },
+  {
+   "scene": 5,
+   "display": "3,560원 하던 게",
+   "spoken": "삼천오백육십원 하던 게"
+  },
+  {
+   "scene": 5,
+   "display": "오늘 2,570원!",
+   "spoken": "오늘 이천오백칠십원!"
+  },
+  {
+   "scene": "outro",
+   "display": "가격은 바뀔 수 있으니까,",
+   "spoken": "가격은 바뀔 수 있으니까,"
+  },
+  {
+   "scene": "outro",
+   "display": "프로필 링크에서",
+   "spoken": "프로필 링크에서"
+  },
+  {
+   "scene": "outro",
+   "display": "번호로 바로 줍쥐!",
+   "spoken": "번호로 바로 줍쥐!"
+  }
+ ],
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2",
+  "voiceSettings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ }
+}
