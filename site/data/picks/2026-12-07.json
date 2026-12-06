@@ -1,13 +1,16 @@
 {
  "date": "2026-12-07",
  "id": "9287063502",
- "copySource": "template",
- "title": "이게 만원도 안 한다고?",
- "story": "오늘 줍쥐 TOP 100에서 고른 계절템 상품이에요. 쿠팡 문풍지 카테고리 베스트 5위에 올라 있어요.",
+ "copySource": "ai",
+ "title": "창문 꼭 닫았는데도 틈새로 찬바람이 솔솔?",
+ "problem": "12월 들어 창문과 문을 꼭 닫아도 틈새로 찬바람이 새어 들어와요. 난방을 틀어도 방이 금방 식는 느낌이 들죠.",
+ "story": "외풍 막을 때 가볍게 써 보기 좋은 실리콘 문풍지 테이프예요. 반투명이라 붙여도 눈에 잘 띄지 않고, 폭 45mm에 길이 5m라 바람 드는 틈 몇 군데에 나눠 쓰기 좋아요. 쿠팡 문풍지 카테고리 베스트 5위에 올라 있는 상품이에요.",
  "points": [
-  "쿠팡 문풍지 베스트 5위",
-  "로켓배송 상품"
+  "실리콘 소재 반투명 테이프",
+  "폭 45mm x 길이 5m",
+  "쿠팡 문풍지 베스트 5위"
  ],
+ "usage": "붙일 틈의 폭과 길이를 먼저 재 보고 고르면 좋아요. 붙일 수 있는 표면 종류 등 자세한 사용법은 쿠팡 상품 페이지에서 확인해 주세요.",
  "name": "주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프 반투명 45mm x 5m",
  "price": 3000,
  "image": "https://ads-partners.coupang.com/image1/oG-LqqQ_y-t4O-_moOaCqaNWR95Sh5In81bC4bK5e83vPlCph4pGZNi5Fjz2NvZbFzNtEyNo_HbhMAN2tAWFe8xMV5kMiX4uCmZmjXLcQCIhL55k-MpfOLVX-W9_1gc9tzrrUvnsP4Y-yKqcH9h9KKOrIX1cwhiyaO-MOsEtOoUFhOWgkFblcT-9Po5FP4R7h4TwL74F2wAayC4O-rMc9-YBIkbdhux2mHcRc66L_zul-6g05driEQnfL5tZId1B-O1-izPa922CWkTuc1zwBymK2ZGKha0V66IEyxNRLYIm_zR8ae4DLFay7ZCLo2qO8rO3TMjOtyjEUkklchPg77JUC3NGDglRDBN8LuO4azLzL4APIZ-ZGNIFHDxuosimfbEQw1TacNEcrP0JUvpA8QXqvAUTBOQH1UD6uO68dWXNhM9wJ7I8Y_52GtwCHb_hb9L2K2XJSGkbRP2Z4vp8Orlkh4wECLf8Gy53iBDqI_1ecRyiiSAMqDZO0YY38YNY_DO81AfNzJ8sm2KdJ4AebnkS3AE=",
