@@ -7,174 +7,11 @@
  "maxPrice": 50000,
  "currency": "KRW",
  "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 updatedAt 기준이며 쿠팡에서 바뀔 수 있음. 이미지 저작권은 판매자에게 있음.",
- "selection": "auto",
+ "selection": "curated",
  "count": 5,
  "items": [
   {
    "rank": 1,
-   "productId": "8010806804",
-   "productName": "풀무원 퓨어 무라벨 생수, 2L, 12개",
-   "price": 6900,
-   "imageUrl": "https://ads-partners.coupang.com/image1/Z2y93ovW7VuxKn-vZxauAvMLqlY3HP4GG3plVkDbu52ssTSJnT_78E1n_SjaStYMrb038ga6t3RvoMovVh3j5vuP700P_WDk9vieElmnQjwYOkd4ozoNuu2q8BO6C1192xPGW2O8C1r2MWet9lJk4eDXiSlU5OJvFlMMQtTXGPiNiI2MIRDjBnGft-ZvhC4_757LIc-SNPdKezM-N2woYECugMCQoUMNpnflWcAh4IohvV16hOairquraiPL2HZedTarx0Lu9QCjso1ZTuaEwxOg9D1AnCQwtYijl2wuQOr-Q7qPgiGoifAt8KxeLWMcebVi9r1Uo7rKyFKoIrZa611yE752Ui-rTXR2k3ng5259r9KaHOIqxIsBhibjtgT72liXoczGE98naKhfp1txYleD-8xZ7_axdGvpnK1Ib9XLTYR4zfYVRW52wjxvBk2Dr_2m_cpmxbxDy15C1-FtPTw43K2ePBX2jL7M5Pw8C88ezlnoEad6_bmNrh5W83jdHP6ojw0hyAYaBoUHvXQu_1PRQvPGAo3T532wnlsbi2cuB0icyrPyj0L96t-vynDrpRll",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8010806804&itemId=27311078171&vendorItemId=86494112156&traceid=V0-153-813b314348313aea&clickBeacon=cde85070-f419-11f1-b669-db95afc1667b%7E3&requestid=20261210064509077277381549&token=31850C%7CMIXED&pt=1&slot=2",
-   "category": "곳간 먹거리",
-   "updatedAt": "2026-12-10T06:45:08+09:00",
-   "overallRank": 1,
-   "subCategory": "생수",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 2,
-    "keyword": "생수",
-    "joopjwiScore": 1.49
-   },
-   "price_history": {
-    "previousPrice": 6900,
-    "previousPriceDate": "2026-12-09",
-    "dropPercent": 0,
-    "recentHighPrice": 13800,
-    "offPercent": 50
-   },
-   "tags": [
-    "매일 쓰는 템",
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 2,
-   "productId": "9287063502",
-   "productName": "주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프 반투명 45mm x 5m",
-   "price": 3000,
-   "imageUrl": "https://ads-partners.coupang.com/image1/cRQgIBQGjyKtUzNocf38bi5fdR5pVrPkELai2oUV0oiidJp2c_rP8tx8h6yvud1EqT01m7m7JfOUY7f3xIpp-16mS-oqUVU2Cyzxfp0wssaiFqTGozDyWMT034JFSMPd0ctnKqLZSgixl3vyc8_lSoB4yu5s7Rsy9b-mjeaI6Ekpxku-rqfRY7ZU7iSo55ZBB7jYjM8utPdXFNi7y4hxgwp5qzmSgekIWQFvYc7bAKRFY7MiPlR7dQKEWKGmLByuLfzwCJkMYvNrdzxwf7rwQXr4r4yfKdDG35i4CSgPb3nL6vWQIDNhNAPVrZ5aodtACaHKNiiqt9RWHtMC-q87cyM6CiGrGJsIp0rfns-y_SxkS5mESaniJdpYV7_lOLp-XrHdGGp_6BRGPTLxL_7iGr2iBg2mfQdGlSXaHSfDexrMG05c-KLinGweO2eRlr50YfTDWIcvr4RuG6pOHFAxGMAgL1IWZisYtkDh-SZGsjg-RALYzn-u2omgxe-AbQERG4PMRC-S9mgJEsb3DTTRRsz3y7NCBk8D9hkZ-xmkp7wq1mXjUWw41cfO6MbkHnksE43Lf1tQS9iIjVl_aB_jaQ==",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9287063502&itemId=27501525383&vendorItemId=94466585855&traceid=V0-153-5d39e0eb8bc3a7e0&requestid=20261210064523033023288690&token=31850C%7CMIXED&pt=0&slot=4",
-   "category": "계절템",
-   "updatedAt": "2026-12-10T06:45:08+09:00",
-   "overallRank": 2,
-   "subCategory": "문풍지",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 4,
-    "keyword": "문풍지",
-    "joopjwiScore": 1.37
-   },
-   "price_history": {
-    "previousPrice": 3000,
-    "previousPriceDate": "2026-12-09",
-    "dropPercent": 0,
-    "recentHighPrice": 5500,
-    "offPercent": 45
-   },
-   "tags": [
-    "계절템",
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 3,
-   "productId": "2233944989",
-   "productName": "국내산 알배기",
-   "price": 2580,
-   "imageUrl": "https://image8.coupangcdn.com/image/retail/images/6843631065462347-75b36d8f-5b10-4b8e-a674-cd6e481ce214.png",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=2233944989&itemId=3812413037&vendorItemId=71797311591&traceid=V0-113-c08de07eceb715c2&pt=0&slot=3",
-   "category": "곳간 먹거리",
-   "updatedAt": "2026-12-10T06:45:08+09:00",
-   "overallRank": 3,
-   "subCategory": "식품",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_best_category",
-    "coupangRank": 3,
-    "keyword": null,
-    "joopjwiScore": 1.36
-   },
-   "price_history": {
-    "previousPrice": 2490,
-    "previousPriceDate": "2026-12-09",
-    "dropPercent": 0,
-    "recentHighPrice": 5000,
-    "offPercent": 48
-   },
-   "tags": [
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 4,
-   "productId": "48172",
-   "productName": "페리오 뉴 후레쉬 알파 치약",
-   "price": 3870,
-   "imageUrl": "https://ads-partners.coupang.com/image1/UZxhB4GMieyIIscVUZJhGlkhEFzilylZp38eKzI9VoSFV6_htnYWY141Naby7LUC4LTXAH83C9Uw-av_PK0T0TWqSsNidzEmTituTfPGmZrPaaJBa2avHOsaZ0irae1aIG9m0ujXz8NuWS9YpqGz8FbTjgNfw2u_LNINxYFnRsMeK7J1lrVFBfFUMl-AMO27F0cfb_6ctaxuRAdSpVQroyNM0rtkQEbzn8LHCBjfmbQpUCBs8R1HEgNVsuBix1hqci_uRCva9r14rY3BZ6FzQUnbKdbwXkMnKn0zriMtyGT4b96o4hT9n6Ua5O3430H0RP6ElBycpAjFPb08quBW9-H5CeOb9A4Jw20I5ieaAPofuETjj5qTRQDARz7b-ljEHy9SvvdgGMWmVj3NIwX9M5Eufb5xCNZv2Z1GjxvVvLqLC_p6dXdBumoISmIByAoJquzQQZ2Cd3OibsccRxemeunQnVJuz3Y8urEeK27p2IcQkpc-lptAMUZkEzOTwwXZEckvnA1ZBBxXnFmAFPw=",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=48172&itemId=18432641720&vendorItemId=88352838400&traceid=V0-153-affe53097c8bfdd9&requestid=20261210064517146277384065&token=31850C%7CMIXED&pt=0&slot=8",
-   "category": "신기한템",
-   "updatedAt": "2026-12-10T06:45:08+09:00",
-   "overallRank": 4,
-   "subCategory": "청소 꿀템",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 8,
-    "keyword": "청소 꿀템",
-    "joopjwiScore": 1.33
-   },
-   "price_history": {
-    "previousPrice": 9900,
-    "previousPriceDate": "2026-12-08",
-    "dropPercent": 61,
-    "recentHighPrice": 9900,
-    "offPercent": 61
-   },
-   "tags": [
-    "궁금한 템",
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 5,
    "productId": "6643638905",
    "productName": "코멧 홈 어깨 뿔 방지 논슬립 옷걸이",
    "price": 7790,
@@ -204,6 +41,169 @@
    },
    "tags": [
     "궁금한 템",
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 2,
+   "productId": "6101620244",
+   "productName": "코멧 니트릴장갑 블랙",
+   "price": 6990,
+   "imageUrl": "https://image13.coupangcdn.com/image/retail/images/161592600503392-a969138f-4787-4ad9-b464-c6989169ad3e.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=6101620244&itemId=10727056036&vendorItemId=78007682144&traceid=V0-113-4efe4f2ad6ec7fbc&pt=0&slot=16",
+   "category": "곳간 살림",
+   "updatedAt": "2026-12-10T06:45:08+09:00",
+   "overallRank": 23,
+   "subCategory": "주방용품",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_best_category",
+    "coupangRank": 16,
+    "keyword": null,
+    "joopjwiScore": 1.15
+   },
+   "price_history": {
+    "previousPrice": 13990,
+    "previousPriceDate": "2026-12-09",
+    "dropPercent": 50,
+    "recentHighPrice": 13990,
+    "offPercent": 50
+   },
+   "tags": [
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 3,
+   "productId": "9613953479",
+   "productName": "[무타공 자석착! 비울 땐 원터치!] 브로미 자석고정 음식물 거름망, 1개, 클리어그레이",
+   "price": 6000,
+   "imageUrl": "https://ads-partners.coupang.com/image1/XfHW9jiyZpHjytKxXc0B64MWSMkDWU2EoR1QmidcW9riH-AyitqA3I9F5FOonqeohWIe4jZxgdQdhZAvxZdTNcTmBG4qKRUyHVZvhGILaCImwCZhRSC06lNwzT34UtLtNU-j3A16WBt2xjbiSQMBUyPcZVrBwgAK5nnVKaOAprJLNyl9nwiNTwGu1yJAFzVUQO07TqkRH2dpopRkWn5gYTxdSBjLLOhnO1NP634igeXcIxLk-8KPUL6z3n4EZK_7AA3kTU1vKHBFMCbuavmyNCNO6tt69B4viAo4pWoLrXNIHFNNMR0OS4XNoxu7-5U70cBXSW97orAz0tIwXKn-LDgluio2uzxryodNesq_L_zzMI9pnqjgXOEEnTh5-a7L20cu2YOuDDdtLsNfGN-Tfp4xrVA_c-zL-Yk-OqYX3sWjbtqGh9KAh6kE4bPBccGoyyEVoqEch9YgVkPiqtbw9arAYXIQbJmLSmCZg8Fa-NMaSD6mCIvf-EGDgQdCZZEOKo3E5aGVoIVA0TovddsKe-jyrYUblAIpWA==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9613953479&itemId=28704862319&vendorItemId=95645837360&traceid=V0-153-5874aba96ab9154a&clickBeacon=d3f0cf10-f419-11f1-92db-79a6bc01f220%7E3&requestid=20261210064519206023287488&token=31850C%7CMIXED&pt=1&slot=1",
+   "category": "신기한템",
+   "updatedAt": "2026-12-10T06:45:08+09:00",
+   "overallRank": 40,
+   "subCategory": "아이디어 상품",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_keyword_search",
+    "coupangRank": 1,
+    "keyword": "아이디어 상품",
+    "joopjwiScore": 1.1
+   },
+   "price_history": {
+    "previousPrice": 5900,
+    "previousPriceDate": "2026-12-07",
+    "dropPercent": 0,
+    "recentHighPrice": null,
+    "offPercent": 0
+   },
+   "tags": [
+    "궁금한 템",
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 4,
+   "productId": "8636591346",
+   "productName": "석수 무라벨, 1L, 12개",
+   "price": 5200,
+   "imageUrl": "https://ads-partners.coupang.com/image1/_2UP47xBRGfzs_6J_y7Ahs20yT_Hg3EXJcIHExAjU2AQ0Qp-o4xl7NhxZSsL-pTvEk-T2fJIgkusYkSQ2DBXuO4SgRbClvgWGSHedZPF6dHdQmE5gZWpPm3MTUOQxhg-HM_mrMmGpgWqxdp41llikz3XcUbP_3a9xkw8_07cpIPJwUeisou5OttR-Pnwzpb32wnvFvr9woH9g9ziif9tkF6DjbY3gRsIBYLtD78MWmBilaYHLYsfKQAfllcXZ-ofCMH1w3houzkLz-ZsrrPK2i_bB4dV5o-NG6glIL2BUNiRVcGdm2gtfLi_hJCU7D5ZWe4g0DkXAnae7lDb_LQbZaBmJMZiOUbvOgO2dksu2UoeF8tPAa9GN0qm8XfJWaxKldkkrccjp8C3Z6tQR6chr_Swq_F7Esqo4hC1-0HK1fgtVsYi8KzPvTtfJ6i1EzlvzlMA5j_DZ26R_Hwyg8SkdprkR3GGnPKi1fexP9pGi583PgAC3Qb86G3jDD4WEM5JifaCrn95Daz5mRaHRl-uVasQKiBJOdSOiggy9Rgu4AsEdrXMZIb2lNv5AW88xAlH9NTkj18=",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8636591346&itemId=27955621477&vendorItemId=94913772901&traceid=V0-153-3e41891f4010d8de&clickBeacon=cde85070-f419-11f1-9150-5de1ca6472ae%7E3&requestid=20261210064509077277381549&token=31850C%7CMIXED&pt=1&slot=6",
+   "category": "곳간 먹거리",
+   "updatedAt": "2026-12-10T06:45:08+09:00",
+   "overallRank": 22,
+   "subCategory": "생수",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_keyword_search",
+    "coupangRank": 6,
+    "keyword": "생수",
+    "joopjwiScore": 1.15
+   },
+   "price_history": {
+    "previousPrice": null,
+    "previousPriceDate": null,
+    "dropPercent": 0,
+    "recentHighPrice": null,
+    "offPercent": 0
+   },
+   "tags": [
+    "매일 쓰는 템",
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 5,
+   "productId": "9320256369",
+   "productName": "블루나 본 퓨어 저자극 물티슈 캡형",
+   "price": 7080,
+   "imageUrl": "https://ads-partners.coupang.com/image1/Hc_Nl6dJFlwOq3AgHbiVumooNF8-M5plt5ycnTI6tMJIvGMhNjC6kB1110_EcmtxyQJHVY7__cLdGFPakH3NEH0RZyGEgDwpxTtlnV2dQ-F-nJ0DdOsoCN9Ir2i0yDi4FxqIYm4F17kYxefg1lM6vPlda6gEh5FMVjS3IJSI8p5hQDA0vEipTWTIBfR8WNSu7hD1q5RmJlc8zimq56GJ2CknaNiK0tmtgy7MIO78QXhap3fd_RCvUfn0HTYSnkrMS_z78kb0QzImWt0d6WC4v7tl1C4gpt63zl2Uo0IARVAwk19tX7K_cwTrlHZ7tpO5rx5Giew6I1MOEy0gSVsSzcUAAj4TIO_O3UaYKkLkwcdNmcvNH4zJUrw1G_EH50zAarSG-dSAny28AQ4SWFzqFTsRAFOqJJNxppz0j7adDh-AgWYo_zswbo3EfBwcftgMC2VYJcMpxUOGtA8fg88IR0Zlqvlo3L-Vf99u8XwfnBa1zQUFIytvoYsKmfrj3nQsnGf_aRlJYAlQMSEO_Z56Bww9FSqfucZ2q4BtO_91W2j9HQf5YRySLxlRjNZOf5r-s20L25tQhE6kzNKstum2RQ==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9320256369&itemId=27623848954&vendorItemId=94586776590&traceid=V0-153-f229860d401386f6&requestid=20261210064511270139214159&token=31850C%7CMIXED&pt=0&slot=10",
+   "category": "곳간 살림",
+   "updatedAt": "2026-12-10T06:45:08+09:00",
+   "overallRank": 14,
+   "subCategory": "물티슈",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_keyword_search",
+    "coupangRank": 10,
+    "keyword": "물티슈",
+    "joopjwiScore": 1.2
+   },
+   "price_history": {
+    "previousPrice": 7860,
+    "previousPriceDate": "2026-12-09",
+    "dropPercent": 10,
+    "recentHighPrice": 8500,
+    "offPercent": 17
+   },
+   "tags": [
+    "매일 쓰는 템",
     "만원 이하"
    ],
    "validation": {
