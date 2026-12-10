@@ -20,7 +20,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#17171b,#f2f2f4);--sub:light-dark(#6b6b75,#a0a0aa);--line:light-dark(#ececf0,#2a2a30);--card:light-dark(#f6f6f8,#1c1c20);--acc:#ffc21a;--acc2:light-dark(#fff6d6,#3a3010);--onacc:#17171b;--acct:light-dark(#9a6a00,#ffd35a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,14px)}
 h2{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em}
@@ -67,6 +67,7 @@ h2{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em}
 .A .thumb{aspect-ratio:4/3;border-radius:16px}
 .A h1{font-size:clamp(26px,3.6vw,40px);line-height:1.12;letter-spacing:-.035em;margin:10px 0 10px;text-wrap:balance}
 .A p{margin:0 0 18px;color:var(--sub);font-size:17px}
+.pn{font-size:14px;color:var(--sub);margin:-8px 0 6px}
 .price{font-size:22px;font-weight:800;white-space:nowrap}
 .buy{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;background:var(--acc);color:var(--onacc);font-weight:800;font-size:17px;margin-top:14px;max-width:340px}
 .A:hover .buy{filter:brightness(1.06)}
@@ -148,7 +149,7 @@ const rel = 'target="_blank" rel="sponsored noopener nofollow"';
 const card = (p, rank, stat) => `
   <a class="card" href="${esc(safe(p.link))}" ${rel}>
     <div class="thumb">${pic(p)}<span class="no">#${esc(p.no)}</span>${rank ? `<span class="rk">${rank}</span>` : ""}</div>
-    <div class="nm">${esc(p.name)}</div>
+    <div class="nm">${esc(p.title || p.name)}</div>
     <div class="meta"><span class="price">${won(p.price)}</span>${stat ? `<span>${stat}</span>` : ""}</div>
   </a>`;
 
@@ -169,8 +170,9 @@ const render = list => {
   <a class="A" href="${esc(safe(a.link))}" ${rel}>
     <div class="thumb">${pic(a)}<span class="no">#${esc(a.no)}</span></div>
     <div>
-      <h1>${esc(a.name)}</h1>
+      <h1>${esc(a.title || a.name)}</h1>
       <p>${esc(a.hook)}</p>
+      <div class="pn">${esc(a.name)}</div>
       <div class="price">${won(a.price)}</div>
       <span class="buy">상품확인하기 →</span>
     </div>
@@ -207,7 +209,7 @@ const run = () => {
   $("secS").hidden = !on;
   if (!on) return;
   const num = t.replace(/^#|번$/g, "");
-  const hit = all.filter(p => String(p.no) === num || (p.name + " " + p.hook).toLowerCase().includes(t));
+  const hit = all.filter(p => String(p.no) === num || ((p.title || "") + " " + p.name + " " + p.hook).toLowerCase().includes(t));
   $("sT").textContent = `'${q.value.trim()}' 검색 결과 ${hit.length}개`;
   $("S").innerHTML = hit.length ? hit.map(p => card(p, 0, "")).join("") : `<div class="empty" style="grid-column:1/-1">그건 아직 없네예. 영상 번호로도 찾아보이소.</div>`;
 };
