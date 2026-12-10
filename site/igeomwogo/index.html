@@ -35,7 +35,7 @@ h2{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em}
 <body>
 
 <style>
-.notice{background:#1c1622;color:#e9e4ef;font-size:12.5px;line-height:1.4;text-align:center;padding:8px 14px}
+.notice{background:var(--bg);color:light-dark(#bdbdc4,#5a5a62);font-size:min(11px,calc((100vw - 16px) / 41));letter-spacing:-.02em;line-height:1.3;text-align:center;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:64px}
 .logo{font-weight:800;font-size:18px;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:6px}
