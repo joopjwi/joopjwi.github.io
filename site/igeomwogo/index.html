@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이거뭐고?</title>
+<meta name="description" content="릴스에서 보고 '이거 뭐고?' 했던 그 상품, 영상 번호로 바로 찾아보세요.">
+<meta property="og:title" content="이거뭐고? | 릴스 속 그 상품">
+<meta property="og:description" content="릴스에서 보고 '이거 뭐고?' 했던 그 상품, 영상 번호로 바로 찾아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joopjwi.github.io/igeomwogo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H11l-7 5 1-6a5 5 0 0 1-4-5V8a5 5 0 0 1 5-5z' fill='%23ffc21a'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='900' text-anchor='middle' font-family='Arial' fill='%2317171b'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 빠르고 가벼운 쇼핑 허브, 릴스 보다 넘어온 사람이 3초 안에 찾게
+   IDEA: 릴스 피드의 정지 화면들이 진열대에 꽂혀 있는 모습
+   PICTURE: 맨 위 새 릴스 상품 카드가 첫 화면의 주인공
+   COLOUR and TYPE: 흰 바탕, 먹색 글자, 코랄 강조 하나 / Pretendard 800·500
+   LAYOUT: 검색 → A(가로 큰 카드) → B(3칸) → 목록(모바일 2칸, PC 4칸) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#17171b,#f2f2f4);--sub:light-dark(#6b6b75,#a0a0aa);--line:light-dark(#ececf0,#2a2a30);--card:light-dark(#f6f6f8,#1c1c20);--acc:#ffc21a;--acc2:light-dark(#fff6d6,#3a3010);--onacc:#17171b;--acct:light-dark(#9a6a00,#ffd35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,14px)}
+h2{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em}
+.thumb{position:relative;overflow:hidden;border-radius:14px;background:var(--card);aspect-ratio:1}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,6vw,56px);font-weight:800;color:#fff}
+.no{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.logo i{position:relative;width:28px;height:25px;border-radius:9px 9px 9px 3px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:900 17px/1 Pretendard,sans-serif;font-style:normal;transform:rotate(-6deg)}
+.logo i::after{content:"";position:absolute;left:2px;bottom:-5px;border-top:7px solid var(--acc);border-right:7px solid transparent}
+.search{flex:1;position:relative}
+.search input{width:100%;height:44px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 40px 0 42px}
+.search svg{position:absolute;left:13px;top:12px;width:20px;height:20px;stroke:var(--sub)}
+.search button{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;color:var(--sub);font-size:20px;cursor:pointer;display:none;border-radius:10px}
+.search.has button{display:block}
+@media(max-width:600px){.top .wrap{flex-wrap:wrap;height:auto;padding-block:10px;gap:8px}.search{flex-basis:100%}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" id="home"><i aria-hidden="true">?</i>이거뭐고?</a>
+  <form class="search" id="sf" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="영상 번호나 이름으로 찾기 (예: 7)" autocomplete="off" aria-label="상품 검색">
+    <button type="button" id="clr" aria-label="검색어 지우기">×</button>
+  </form>
+</div></header>
+
+<style>
+.hero{padding:22px 0 8px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--acct);background:var(--acc2);padding:4px 10px;border-radius:99px}
+.tag b{width:7px;height:7px;border-radius:50%;background:var(--acct);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+.A{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:12px;background:var(--card);border-radius:22px;padding:clamp(12px,2vw,20px)}
+.A .thumb{aspect-ratio:4/3;border-radius:16px}
+.A h1{font-size:clamp(26px,3.6vw,40px);line-height:1.12;letter-spacing:-.035em;margin:10px 0 10px;text-wrap:balance}
+.A p{margin:0 0 18px;color:var(--sub);font-size:17px}
+.price{font-size:22px;font-weight:800;white-space:nowrap}
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;background:var(--acc);color:var(--onacc);font-weight:800;font-size:17px;margin-top:14px;max-width:340px}
+.A:hover .buy{filter:brightness(1.06)}
+@media(max-width:600px){.A{grid-template-columns:1fr}.buy{max-width:none}}
+</style>
+<main class="wrap" id="main">
+<section class="hero" id="secA" aria-label="새로 올라온 영상의 상품">
+  <span class="tag"><b></b>방금 올라온 릴스 속 그거</span>
+  <div id="A"></div>
+</section>
+
+<style>
+.sec{padding:30px 0 6px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hd small{color:var(--sub);font-size:13px}
+.B{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px)}
+.card{display:block}
+.card .nm{font-weight:700;font-size:15px;line-height:1.35;margin:8px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:13px;color:var(--sub)}
+.card .meta .price{font-size:15px;color:var(--ink)}
+.card:hover .thumb img,.card:hover .ph{transform:scale(1.04)}
+.thumb img,.ph{transition:transform .3s}
+.rk{position:absolute;right:8px;bottom:8px;background:var(--acc);color:var(--onacc);font-weight:800;font-size:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+@media(max-width:600px){.B .nm{font-size:13px}.B .meta{font-size:12px}.B .meta .price{font-size:13px}}
+.L{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+@media(max-width:760px){.L{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}}
+.mys{cursor:default;opacity:.85}
+.mys .q{background:repeating-linear-gradient(135deg,var(--card) 0 14px,var(--line) 14px 28px);color:var(--sub);font-size:clamp(34px,7vw,60px)}
+.mys:hover .ph{transform:none}
+.mys .nm{color:var(--sub)}
+.empty{padding:48px 0;text-align:center;color:var(--sub)}
+.sample{font-size:12px;color:var(--sub);margin:10px 0 0}
+</style>
+<section class="sec" id="secB" aria-label="조회수 높은 상품">
+  <div class="hd"><h2>요즘 제일 많이 본 거</h2><small>릴스 조회수 순</small></div>
+  <div class="B" id="B"></div>
+</section>
+
+<section class="sec" id="secC">
+  <div class="hd"><h2 id="cT">친구한테 많이 보낸 거</h2><small id="cS">릴스 공유수 순</small></div>
+  <div class="L" id="C"></div>
+</section>
+
+<section class="sec" id="secS" hidden>
+  <div class="hd"><h2 id="sT">검색 결과</h2><small>최신 영상 순</small></div>
+  <div class="L" id="S"></div>
+</section>
+</main>
+
+<style>
+footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--sub)}
+footer p{margin:0 0 6px}
+</style>
+<footer><div class="wrap">
+  <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>가격은 영상 업로드 시점 기준이며, 쿠팡에서 바뀔 수 있어요.</p>
+</div></footer>
+
+<script>
+{
+/* ===== 상품 데이터: 새 릴스를 올리면 여기에 한 줄 추가 =====
+   no: 영상 번호(릴스 캡션에 "7번 상품" 식으로 안내)
+   date: 업로드일, views/shares: 릴스 조회수·공유수(모르면 0)
+   img: 상품 이미지 주소(없으면 색 카드로 표시) */
+let PRODUCTS = [];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const won = n => n ? n.toLocaleString("ko-KR") + "원" : "";
+const cnt = n => n >= 10000 ? (Math.round(n / 1000) / 10).toString().replace(/\.0$/, "") + "만" : n >= 1000 ? (Math.round(n / 100) / 10).toString().replace(/\.0$/, "") + "천" : String(n || 0);
+const safe = u => /^https:\/\//.test(u || "") ? u : "#";
+const HUES = ["#ff4458","#ff8a3d","#1fae7a","#3d7bff","#8a5cf6","#e8457f","#14a3b8","#f2b400"];
+const ph = p => `<div class="ph" style="background:linear-gradient(140deg,${HUES[p.no % HUES.length]},${HUES[(p.no + 3) % HUES.length]})">${esc((p.name || "?").slice(0, 1))}</div>`;
+const pic = p => p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : ph(p);
+const rel = 'target="_blank" rel="sponsored noopener nofollow"';
+
+const card = (p, rank, stat) => `
+  <a class="card" href="${esc(safe(p.link))}" ${rel}>
+    <div class="thumb">${pic(p)}<span class="no">#${esc(p.no)}</span>${rank ? `<span class="rk">${rank}</span>` : ""}</div>
+    <div class="nm">${esc(p.name)}</div>
+    <div class="meta"><span class="price">${won(p.price)}</span>${stat ? `<span>${stat}</span>` : ""}</div>
+  </a>`;
+
+const byNew = (a, b) => b.date.localeCompare(a.date) || b.no - a.no;
+const mys = (n, txt) => Array.from({length: Math.max(0, n)}, () => `
+  <div class="card mys" aria-disabled="true">
+    <div class="thumb"><div class="ph q">?</div></div>
+    <div class="nm">${txt}</div>
+    <div class="meta"><span>곧 공개</span></div>
+  </div>`).join("");
+let all = [];
+
+const render = list => {
+  all = list.slice().sort(byNew);
+  /* A: 가장 최근 업로드 */
+  const a = all[0];
+  $("A").innerHTML = a ? `
+  <a class="A" href="${esc(safe(a.link))}" ${rel}>
+    <div class="thumb">${pic(a)}<span class="no">#${esc(a.no)}</span></div>
+    <div>
+      <h1>${esc(a.name)}</h1>
+      <p>${esc(a.hook)}</p>
+      <div class="price">${won(a.price)}</div>
+      <span class="buy">상품확인하기 →</span>
+    </div>
+  </a>` : `
+  <div class="A mys" aria-disabled="true">
+    <div class="thumb"><div class="ph q">?</div></div>
+    <div><h1>첫 영상, 곧 올라와예</h1><p>릴스에서 '이거 뭐고?' 싶던 그거, 여기서 바로 찾을 수 있어요.</p></div>
+  </div>`;
+
+  /* B: A를 뺀 나머지 중 조회수 상위 3개 (조회수 정보가 없으면 최신순), 빈자리는 ? 카드 */
+  const rest = all.slice(1);
+  const hasViews = rest.some(p => p.views > 0);
+  const B = rest.slice().sort((x, y) => hasViews ? (y.views || 0) - (x.views || 0) || byNew(x, y) : byNew(x, y)).slice(0, 3);
+  $("B").innerHTML = B.map((p, i) => card(p, i + 1, p.views ? "조회 " + cnt(p.views) : "")).join("") + mys(3 - B.length, "다음 영상에서 공개");
+
+  /* 그 아래: 공유수 순 (공유수 정보가 없으면 예전 상품이 아래로 밀리는 최신순) */
+  const used = new Set([a, ...B]);
+  const C0 = rest.filter(p => !used.has(p));
+  const hasShares = C0.some(p => p.shares > 0);
+  const C = C0.sort((x, y) => hasShares ? (y.shares || 0) - (x.shares || 0) || byNew(x, y) : byNew(x, y));
+  $("cT").textContent = !C.length ? "곧 올라올 거" : hasShares ? "친구한테 많이 보낸 거" : "지난 영상 속 그거";
+  $("cS").textContent = !C.length ? "새 영상이 나오면 여기에 쌓여요" : hasShares ? "릴스 공유수 순" : "최신 영상 순";
+  $("C").innerHTML = C.length ? C.map(p => card(p, 0, p.shares ? "공유 " + cnt(p.shares) : "")).join("") : mys(4, "어떤 상품일까요?");
+  run();
+};
+
+/* 검색: 상품명·한줄소개·영상번호 */
+const sf = $("sf"), q = $("q");
+const run = () => {
+  const t = q.value.trim().toLowerCase();
+  sf.classList.toggle("has", !!t);
+  const on = !!t;
+  ["secA", "secB", "secC"].forEach(id => $(id).hidden = on);
+  $("secS").hidden = !on;
+  if (!on) return;
+  const num = t.replace(/^#|번$/g, "");
+  const hit = all.filter(p => String(p.no) === num || (p.name + " " + p.hook).toLowerCase().includes(t));
+  $("sT").textContent = `'${q.value.trim()}' 검색 결과 ${hit.length}개`;
+  $("S").innerHTML = hit.length ? hit.map(p => card(p, 0, "")).join("") : `<div class="empty" style="grid-column:1/-1">그건 아직 없네예. 영상 번호로도 찾아보이소.</div>`;
+};
+q.addEventListener("input", run);
+sf.addEventListener("submit", e => { e.preventDefault(); q.blur(); });
+$("clr").addEventListener("click", () => { q.value = ""; run(); q.focus(); });
+$("home").addEventListener("click", e => { e.preventDefault(); q.value = ""; run(); scrollTo({top: 0, behavior: "smooth"}); });
+
+render([]);
+fetch("products.json?v=" + Date.now()).then(r => r.json()).then(d => { PRODUCTS = Array.isArray(d) ? d : (d.products || []); render(PRODUCTS); }).catch(() => {});
+}
+</script>
+</body>
+</html>
