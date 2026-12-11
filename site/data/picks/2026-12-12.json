@@ -1,14 +1,16 @@
 {
  "date": "2026-12-12",
  "id": "8607929952",
- "copySource": "template",
- "title": "곳간에 쟁여둘 만하쥐?",
- "story": "오늘 줍쥐 TOP 100에서 고른 곳간 살림 상품이에요. 쿠팡 물티슈 카테고리 베스트 5위에 올라 있어요.",
+ "copySource": "ai",
+ "title": "물티슈 뽑으려는데 마지막 한 장이 바싹 말라 있을 때?",
+ "problem": "급하게 닦으려고 물티슈를 꺼냈는데 뚜껑이 덜 닫혀 겉장이 말라 있으면 괜히 한 장을 버리게 돼요. 다 쓰고 나서야 여분이 없다는 걸 알게 되는 것도 흔한 일이고요.",
+ "story": "캡형 뚜껑이 달린 시치미 쓱 데일리 물티슈예요. 상품명 기준 100개입이 10개 묶음이라 집 곳곳에 하나씩 두고 쓰기 좋아요. 지금 쿠팡 물티슈 카테고리 베스트 5위에 올라 있고, 어제보다 12% 내린 가격이에요.",
  "points": [
-  "쿠팡 물티슈 베스트 5위",
-  "어제보다 12% 내린 가격",
-  "로켓배송 상품"
+  "캡형이라 여닫기 간편",
+  "100개입 10개 묶음",
+  "어제보다 12% 내린 가격"
  ],
+ "usage": "거실, 주방, 차 안처럼 자주 손 닦는 곳에 하나씩 나눠 두면 편해요. 원단 두께나 성분은 쿠팡 상품 페이지에서 확인해 주세요.",
  "name": "시치미 쓱 데일리 물티슈 캡형, 50g, 100개입, 10개",
  "price": 10500,
  "image": "https://ads-partners.coupang.com/image1/b35TxN4xgpJ7O1msb3JbKfrANh1yCA9XskNAPq9KTPVQiZc6PvyCn9wJVOCtb-5ygr2TFUul0LTSee1SseHzy2PfL3cz1ogSEBydaZuAPS4Vs4ek5jHTVH9mcVOEwAbOpjErEPjZgDM7Zbb4XAX_RdGq3d8fxrGEefbBx0XQbwxvs-0IBaV_IOy0_WfKkm9OMR-mOq2rWI5fLAnrlzHwsj44VNRPLtYu4EIQFotab7Ju05fxX1N7BWt9SHm3uK7RsUbqTNZIyFNf-1Yzg58G3NeP6TRpbavjvqvO79esxVNdKd71e6a8Wh2f8kcAZ70cuJ_KxrbrFQj_SBpfrrZ0AAW0n4y5hKH0Ccf2PGJLAxB-mE_X-gU1d4RiLfOnMFHXXMej81G8Ab41F6CmO4Vc5hUJPweYdkSdSWQyFv-UhgaEezTK-ENsXKrH_bydtsJJKRXM7cc3uCSjJjnrMuosgkS-aNTMsPf3cquygl2YgkQTwsmSRBq3tg-cLvXWcY95Y2A80pdZLuBMAmWMdFTG_yYF_pD5zkMHNBQT1QiyCSabaSVqvRFba2NUJGmLkCtJfv_RyvuB",
