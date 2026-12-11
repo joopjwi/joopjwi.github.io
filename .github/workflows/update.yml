@@ -198,7 +198,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run update.yml -R ${{ github.repository }} -f build_only=true
-      - name: 오늘 스레드 글 4개 예약 시작 (threads.yml)
+      - name: 오늘 스레드 글 7개 예약 시작 (threads.yml)
         if: steps.deals.outcome == 'success' && inputs.deals_only != true
         env:
           GH_TOKEN: ${{ github.token }}

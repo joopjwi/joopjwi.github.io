@@ -1,0 +1,38 @@
+name: 줍쥐 스레드 글 전체 삭제
+
+# 대표 지시(2026-12-12)로 만든 1회용 작업. 수동 실행만 가능.
+# dry_run 으로 먼저 개수를 확인하고, 실제 삭제는 되돌릴 수 없다.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "개수만 확인 (삭제 안 함)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: joopjwi-threads-replies
+  cancel-in-progress: false
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 삭제
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
+        run: python3 tools/threads/delete.py
+      - name: 기록 저장
+        if: ${{ always() && inputs.dry_run != true }}
+        run: |
+          git config user.name "joopjwi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/threads
+          git diff --cached --quiet || git commit -m "줍쥐 스레드 글 삭제 기록 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

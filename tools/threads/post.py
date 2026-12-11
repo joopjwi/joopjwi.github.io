@@ -1,23 +1,17 @@
-"""줍쥐 스레드 자동 게시 (하루 2개)
+"""줍쥐 스레드 자동 게시 (2026-12-12 대표 지시로 개편: 하루 7개)
 
-  am  오전: 어제보다 가격이 확 떨어진 템 1개
-  pm  오후: 최근 5일 중 최저가 템 1개
-  talk1/talk2  링크 없는 일상 글 (site/data/threads/<날짜>-talk1.txt, 없으면 건너뜀)
+  s1~s7   site/data/threads/<날짜>-s<N>.json 을 정해진 시각에 게시 (파일 없으면 건너뜀)
+          {"text": "본문", "productId": "선택", "linkDelay": 30~60 (선택, 분)}
+          productId 가 있으면 본문을 먼저 올리고 linkDelay 분 뒤에(기본 30~60분 무작위)
+          셀프 댓글로 대가성 문구 + 쿠팡파트너스 링크를 단다.
+          문구 파일이 없으면 아무것도 올리지 않는다 (자동으로 상품을 고르지 않음).
   custom  직접 쓴 글 1개 (TEXT, 선택: REPLY)
 
-상품은 특가 단톡용 데이터(site/data/deals/latest.json, deals.py가 매일 아침 생성)에서
-식품·생활용품·겨울템·주방·전자기기 위주로 고르고, 유아·반려동물 같은 좁은 타깃 템과
-최근 5일 안에 올린 상품은 뺀다.
-
-글 문구: site/data/threads/<날짜>-<am|pm>.json ({"productId", "text"}, 매일 아침 AI가 작성)이
-있으면 그 상품·글로, 없으면 규칙으로 고른 상품 + 기본 스레드 말투 문구.
-본문에 글, 셀프 댓글에 대가성 문구 + 쿠팡파트너스 링크.
-
-환경변수: THREADS_TOKEN, THREADS_USER_ID, MODE(am|pm|custom), DRY_RUN=1, TEXT, REPLY
+환경변수: THREADS_TOKEN, THREADS_USER_ID, MODE(s1~s7|custom), DRY_RUN=1, TEXT, REPLY
 """
 import json
 import os
-import re
+import random
 import subprocess
 import sys
 import time
@@ -32,11 +26,11 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "site" / "data"
 OUT = DATA / "threads"
 API = "https://graph.threads.net"
+# 한국시간 게시 시각 (주제 성격: s1 출근길 / s2 오전 / s3 점심 / s4 오후 / s5 퇴근길 / s6 저녁 / s7 밤)
+SLOTS = {"s1": "08:37", "s2": "10:53", "s3": "12:41", "s4": "15:17", "s5": "18:23", "s6": "20:47", "s7": "22:39"}
+LATE_MIN = 150  # 예약 실행이 이만큼 늦으면 몰아서 올리지 않고 건너뜀
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
-GROUP_BONUS = {"겨울템": 10, "전자기기": 10, "생활용품": 8, "주방·살림": 8, "식품": 5}
-NICHE_RE = re.compile(r"턱받이|유아|아기|베이비|어린이|키즈|신생아|기저귀|젖병|반려|강아지|고양이|펫|애견|애묘|미용가위")
-REPEAT_DAYS = 5
 
 
 def call(method, path, params):
@@ -54,52 +48,6 @@ def call(method, path, params):
 
 def won(n):
     return f"{n:,}원"
-
-
-def recent_ids(log, today):
-    cut = (datetime.fromisoformat(today) - timedelta(days=REPEAT_DAYS)).strftime("%Y-%m-%d")
-    return {v.get("productId") for k, v in log.items() if k[:10] >= cut and v.get("productId")}
-
-
-def ok(p, used):
-    return p["group"] in GROUP_BONUS and not NICHE_RE.search(p["name"]) and p["id"] not in used
-
-
-def pick_drop(deals, used):
-    c = [p for p in deals.get("drops", []) if ok(p, used)]
-    return max(c, key=lambda p: p["dropPct"] + GROUP_BONUS[p["group"]], default=None)
-
-
-def pick_low(deals, used):
-    c = [p for p in deals.get("lows", []) if ok(p, used)]
-
-    def score(p):
-        top = max(p["days"].values())
-        gap = (top - p["price"]) / top * 100 if top else 0
-        return (len(p["days"]) >= 5, gap + GROUP_BONUS[p["group"]])
-    return max(c, key=score, default=None)
-
-
-def text_drop(p, seed):
-    n, a, b, pct = p["name"], won(p["prev"]), won(p["price"]), p["dropPct"]
-    v = [
-        f"{n} 어제 {a}이었는데 오늘 {b} 됨..\n하루 만에 {pct}% 떨어짐\n필요한 사람 빨리 줍줍해 (링크 댓글)",
-        f"아니 {n} 어제보다 {pct}% 내려감ㅋㅋ\n{a} → {b}\n이런 건 오래 안 가니까 필요하면 지금 담아둬 (링크 댓글)",
-        f"오늘 쿠팡 가격 체크하다가 발견\n{n}\n어제 {a} → 오늘 {b} ({pct}%↓)\n쟁여둘 사람 ㄱㄱ (링크 댓글)",
-    ]
-    return v[seed % len(v)]
-
-
-def text_low(p, seed):
-    n, b, days = p["name"], won(p["price"]), len(p["days"])
-    top = max(p["days"].values())
-    before = f"며칠 전엔 {won(top)}이었음\n" if top > p["price"] else ""
-    v = [
-        f"{n} 지금 최근 {days}일 중에 제일 쌈\n오늘 {b}\n{before}살 거면 오늘이 타이밍임 (링크 댓글)",
-        f"매일 가격 기록해보니까 {n} 오늘이 {days}일 중 최저가더라\n{b}\n{before}필요했던 사람 지금 사 (링크 댓글)",
-        f"가격 {days}일째 지켜보는 중인데 {n} 오늘 최저 찍음\n{b}\n{before}떨어졌을 때 줍줍해 (링크 댓글)",
-    ]
-    return v[seed % len(v)]
 
 
 def publish(uid, token, params):
@@ -121,11 +69,14 @@ def main():
     dry = os.environ.get("DRY_RUN") == "1"
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
-    mode = os.environ.get("MODE") or ("am" if now.hour < 14 else "pm")
-    target = os.environ.get("TARGET")  # "HH:MM" 한국시간까지 기다렸다가 게시
+    mode = os.environ["MODE"]
+    target = SLOTS.get(mode)  # 이 시각(한국시간)까지 기다렸다가 게시
     if target and not dry:
         h, m = map(int, target.split(":"))
         wait = (now.replace(hour=h, minute=m, second=0) - now).total_seconds()
+        if wait < -LATE_MIN * 60:
+            print(f"{target}보다 {int(-wait // 60)}분 늦어서 건너뜀")
+            return
         if wait > 0:
             print(f"{target}까지 {int(wait // 60)}분 대기")
             time.sleep(wait)
@@ -143,38 +94,30 @@ def main():
         print(f"{key} 이미 게시함: {log[key]}")
         return
 
-    product = None
+    product, delay = None, 0
     if mode == "custom":
         text = os.environ["TEXT"].strip()
         reply = os.environ.get("REPLY", "").strip()
-    elif mode.startswith("talk"):
-        f = OUT / f"{today}-{mode}.txt"
-        if not f.exists():
-            print(f"{f.name} 없음 - 건너뜀")
-            return
-        text, reply = f.read_text(encoding="utf-8").strip(), ""
     else:
-        deals = json.loads((DATA / "deals" / "latest.json").read_text(encoding="utf-8"))
-        if deals.get("date") != today:
-            raise SystemExit(f"오늘 특가 데이터가 아직 없음 (latest = {deals.get('date')})")
-        used = recent_ids(log, today)
         plan_path = OUT / f"{today}-{mode}.json"
-        plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else None
-        pool = {p["id"]: p for p in deals.get("drops", []) + deals.get("lows", [])}
-        if plan and str(plan.get("productId")) in pool and str(plan["productId"]) not in used:
-            product, text = pool[str(plan["productId"])], plan["text"].strip()
-            print("AI 문구 사용")
-        else:
-            if plan:
-                print("AI 계획의 상품을 못 찾거나 최근에 올린 상품이라 기본 규칙 사용")
-            product = (pick_drop if mode == "am" else pick_low)(deals, used)
+        if not plan_path.exists():
+            print(f"{plan_path.name} 없음 - 건너뜀")
+            return
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        text, reply = plan["text"].strip(), ""
+        pid = str(plan.get("productId") or "").strip()
+        if pid:
+            deals = json.loads((DATA / "deals" / "latest.json").read_text(encoding="utf-8"))
+            pool = {p["id"]: p for k in ("drops", "lows", "allDrops", "allLows")
+                    if isinstance(deals.get(k), list) for p in deals[k] if isinstance(p, dict)}
+            product = pool.get(pid) if deals.get("date") == today else None
             if not product:
-                print("조건에 맞는 상품이 없어 오늘은 건너뜀")
-                return
-            seed = int(today.replace("-", ""))
-            text = text_drop(product, seed) if mode == "am" else text_low(product, seed)
-        reply = (f"{DISCLOSURE}\n\n👉 {product['name']}\n{won(product['price'])} "
-                 f"({deals['checkedAt'][11:]} 기준, 가격은 바뀔 수 있어요)\n{product['url']}")
+                print(f"상품 {pid} 을 오늘 데이터에서 못 찾아서 링크 없이 본문만 올림")
+            else:
+                reply = (f"{DISCLOSURE}\n\n👉 {product['name']}\n{won(product['price'])} "
+                         f"({deals['checkedAt'][11:]} 기준, 가격은 바뀔 수 있어요)\n{product['url']}")
+                delay = int(plan.get("linkDelay") or random.randint(30, 60))
+                delay = max(30, min(60, delay))
 
     print("── 본문 ──\n" + text)
     if reply:
@@ -189,7 +132,10 @@ def main():
     print("본문 게시:", post_id)
     reply_id = None
     if reply:
-        time.sleep(5)
+        wait = delay * 60 if product else 5
+        if product:
+            print(f"링크 댓글은 {delay}분 뒤에")
+        time.sleep(wait)
         reply_id = publish(uid, token, {"media_type": "TEXT", "text": reply, "reply_to_id": post_id})
         print("댓글 게시:", reply_id)
     link = call("GET", f"/v1.0/{post_id}", {"fields": "permalink", "access_token": token}).get("permalink")

@@ -1,22 +1,26 @@
 name: 줍쥐 스레드 게시
 
-# 하루 4개: 09:17 가격 하락 템 → 12:37 일상 글 → 18:17 5일 최저가 템 → 21:47 일상 글
-# GitHub 예약 실행은 몇 시간씩 늦을 때가 있어서, 특가 데이터가 만들어지면(update.yml의 deals 작업)
-# mode=day로 이 워크플로를 한 번 시작하고, 각 작업이 정해진 시각까지 기다렸다가 올린다.
-# 아래 cron은 그 연결이 실패했을 때를 위한 안전장치 (이미 올렸으면 건너뜀).
+# 2026-12-12 개편: 하루 7개 (08:37 10:53 12:41 15:17 18:23 20:47 22:39, 시각표는 tools/threads/post.py SLOTS)
+# 문구 파일 site/data/threads/<날짜>-s<N>.json 이 있을 때만 올린다 (자동으로 상품을 고르지 않음).
+# productId 가 있는 글만 30~60분 뒤 셀프 댓글로 대가성 문구 + 링크.
+# 특가 데이터가 만들어지면(update.yml) mode=day 로 한 번 시작하고, 각 작업이 정해진 시각까지 기다렸다 올린다.
+# 아래 cron은 그 연결이 실패했을 때를 위한 안전장치 (같은 시각 작업과 concurrency 를 공유하고, 이미 올렸으면 건너뜀).
 
 on:
   schedule:
-    - cron: "7 1 * * *"    # 10:07 오전 글 안전장치
-    - cron: "7 10 * * *"   # 19:07 오후 글 안전장치
-    - cron: "7 4 * * *"    # 13:07 일상 글1 안전장치 (특가 데이터 없어도 일상 글은 올림)
-    - cron: "17 13 * * *"  # 22:17 일상 글2 안전장치
+    - cron: "17 0 * * *"   # s1 08:37 안전장치
+    - cron: "33 2 * * *"   # s2 10:53 안전장치
+    - cron: "21 4 * * *"   # s3 12:41 안전장치
+    - cron: "57 6 * * *"   # s4 15:17 안전장치
+    - cron: "3 10 * * *"   # s5 18:23 안전장치
+    - cron: "27 12 * * *"   # s6 20:47 안전장치
+    - cron: "19 14 * * *"   # s7 22:39 안전장치
   workflow_dispatch:
     inputs:
       mode:
-        description: "day(하루 4개 예약) / am / pm / talk1 / talk2 / custom"
+        description: "day(하루 7개 예약) / s1~s7 / custom"
         type: choice
-        options: [day, am, pm, talk1, talk2, custom]
+        options: [day, s1, s2, s3, s4, s5, s6, s7, custom]
         default: day
       dry_run:
         description: "테스트만 (게시하지 않고 토큰·문구만 확인)"
@@ -39,60 +43,98 @@ env:
 jobs:
   single:
     if: github.event_name == 'schedule' || inputs.mode != 'day'
+    concurrency: { group: "threads-${{ inputs.mode || (github.event.schedule == '17 0 * * *' && 's1') || (github.event.schedule == '33 2 * * *' && 's2') || (github.event.schedule == '21 4 * * *' && 's3') || (github.event.schedule == '57 6 * * *' && 's4') || (github.event.schedule == '3 10 * * *' && 's5') || (github.event.schedule == '27 12 * * *' && 's6') || (github.event.schedule == '19 14 * * *' && 's7') || 'x' }}" }
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: 스레드 게시
         env:
-          MODE: ${{ inputs.mode || (github.event.schedule == '7 1 * * *' && 'am') || (github.event.schedule == '7 10 * * *' && 'pm') || (github.event.schedule == '7 4 * * *' && 'talk1') || 'talk2' }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '17 0 * * *' && 's1') || (github.event.schedule == '33 2 * * *' && 's2') || (github.event.schedule == '21 4 * * *' && 's3') || (github.event.schedule == '57 6 * * *' && 's4') || (github.event.schedule == '3 10 * * *' && 's5') || (github.event.schedule == '27 12 * * *' && 's6') || (github.event.schedule == '19 14 * * *' && 's7') || 'none' }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
           TEXT: ${{ inputs.text }}
           REPLY: ${{ inputs.reply }}
         run: tools/threads/run.sh
 
-  am:
-    concurrency: { group: threads-am }
+  s1:
+    concurrency: { group: threads-s1 }
     if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: 09:17 가격 하락 템
-        env: { MODE: am, TARGET: "09:17" }
+      - name: 08:37 게시
+        env: { MODE: s1 }
         run: tools/threads/run.sh
 
-  talk1:
-    concurrency: { group: threads-talk1 }
-    needs: am
+  s2:
+    concurrency: { group: threads-s2 }
+    needs: s1
     if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: 12:37 일상 글
-        env: { MODE: talk1, TARGET: "12:37" }
+      - name: 10:53 게시
+        env: { MODE: s2 }
         run: tools/threads/run.sh
 
-  pm:
-    concurrency: { group: threads-pm }
-    needs: talk1
+  s3:
+    concurrency: { group: threads-s3 }
+    needs: s2
     if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: 18:17 5일 최저가 템
-        env: { MODE: pm, TARGET: "18:17" }
+      - name: 12:41 게시
+        env: { MODE: s3 }
         run: tools/threads/run.sh
 
-  talk2:
-    concurrency: { group: threads-talk2 }
-    needs: pm
+  s4:
+    concurrency: { group: threads-s4 }
+    needs: s3
     if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: 21:47 일상 글
-        env: { MODE: talk2, TARGET: "21:47" }
+      - name: 15:17 게시
+        env: { MODE: s4 }
+        run: tools/threads/run.sh
+
+  s5:
+    concurrency: { group: threads-s5 }
+    needs: s4
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 18:23 게시
+        env: { MODE: s5 }
+        run: tools/threads/run.sh
+
+  s6:
+    concurrency: { group: threads-s6 }
+    needs: s5
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 20:47 게시
+        env: { MODE: s6 }
+        run: tools/threads/run.sh
+
+  s7:
+    concurrency: { group: threads-s7 }
+    needs: s6
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.mode == 'day' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 22:39 게시
+        env: { MODE: s7 }
         run: tools/threads/run.sh

@@ -35,7 +35,7 @@ def fetch(token, me):
     cut = (datetime.now(P.KST) - timedelta(days=DAYS)).strftime("%Y-%m-%d")
     inbox = []
     for key, v in posted.items():
-        if key[:10] < cut or not v.get("post"):
+        if key[:10] < cut or not v.get("post") or v.get("deleted"):
             continue
         post = P.call("GET", f"/v1.0/{v['post']}", {"fields": "text", "access_token": token})
         r = P.call("GET", f"/v1.0/{v['post']}/conversation",
