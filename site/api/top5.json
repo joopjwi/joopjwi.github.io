@@ -7,92 +7,11 @@
  "maxPrice": 50000,
  "currency": "KRW",
  "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 updatedAt 기준이며 쿠팡에서 바뀔 수 있음. 이미지 저작권은 판매자에게 있음.",
- "selection": "auto",
+ "selection": "curated",
  "count": 5,
  "items": [
   {
    "rank": 1,
-   "productId": "8010806804",
-   "productName": "풀무원 퓨어 무라벨 생수, 2L, 12개",
-   "price": 6900,
-   "imageUrl": "https://ads-partners.coupang.com/image1/yh1pN0glXtpj_z0Yyg2ICamCiJVL4qiQdbAvRmYudNhdgyKCvgwlf4QVe5cb3AQANzM7czN-MMmOIrkHTll8Z4lsIs4r_hDYkoWgRJKchXLzti5ANRBTVjuiAZ9vTb-589jz5mcfqcEkk1HICtLD2FeRU5U6fNzzb2Vqp6UGqVEsPlX0_IxKUNgYEh-uYm4oRkWwkr9sNeHKJi620XNSTQNjIfxKGfBDxcznCNuOnWC3Z7jzSENCQLFiLCK-3OzQeMNde4kHtOcJC_c2LbtQb1IO01ru6h1uplNC0yI2y5UYrta7uEbzSMn47vlTFc89ppU8k8QhOrad1ltNsPzs507vH2kxia2QsTKd2z9pIiqeO1bBXMFuperhYKZ3ImSwPpi4-m2k2DlAJ5mZWQSKyfspPD5c9LSCLFB9yBEHOodgk1G8oq0l-ulSW1FfW59CeOyWuhnNwRdUyAMyUaVwJASSWh_nQZUwoY-WLuniNBbXvf4gx3QGK756WaYiVj1137JkdV5kGw==",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8010806804&itemId=27311078171&vendorItemId=86494112156&traceid=V0-153-813b314348313aea&clickBeacon=ed8057a0-f5ab-11f1-9db6-48d2c938ead4%7E3&requestid=20261212064339773123780371&token=31850C%7CMIXED&pt=1&slot=2",
-   "category": "곳간 먹거리",
-   "updatedAt": "2026-12-12T06:43:39+09:00",
-   "overallRank": 1,
-   "subCategory": "생수",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 2,
-    "keyword": "생수",
-    "joopjwiScore": 1.49
-   },
-   "price_history": {
-    "previousPrice": 6900,
-    "previousPriceDate": "2026-12-11",
-    "dropPercent": 0,
-    "recentHighPrice": 13800,
-    "offPercent": 50
-   },
-   "tags": [
-    "매일 쓰는 템",
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 2,
-   "productId": "7708594893",
-   "productName": "설향 딸기 대과",
-   "price": 9240,
-   "imageUrl": "https://img4c.coupangcdn.com/image/retail/images/63269731477129-2102c7f3-df7d-4026-a5d1-59bbdfc6bd78.jpg",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7708594893&itemId=20657657272&vendorItemId=79445011579&traceid=V0-113-84dc2a4dbabb1dc9&pt=0&slot=1",
-   "category": "곳간 먹거리",
-   "updatedAt": "2026-12-12T06:43:39+09:00",
-   "overallRank": 2,
-   "subCategory": "식품",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_best_category",
-    "coupangRank": 1,
-    "keyword": null,
-    "joopjwiScore": 1.38
-   },
-   "price_history": {
-    "previousPrice": 9240,
-    "previousPriceDate": "2026-12-11",
-    "dropPercent": 0,
-    "recentHighPrice": 13330,
-    "offPercent": 31
-   },
-   "tags": [
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 3,
    "productId": "9042301904",
    "productName": "마이핫 핫팩 160G 대용량 손난로 보온대 포켓용",
    "price": 8250,
@@ -133,16 +52,56 @@
    }
   },
   {
-   "rank": 4,
-   "productId": "9320256369",
-   "productName": "블루나 본 퓨어 저자극 물티슈 캡형",
-   "price": 7080,
-   "imageUrl": "https://ads-partners.coupang.com/image1/FmnIY7qHegcAGP1ZFnWqgQz7HxLVmeuNL9J2DeZ71YwZPs9O6gYOEnMAlWe47eUVYHXbptUsdw8c9wWzzZv5UDzAysucQXTRT79YdqRbLVkqIBJcd8jTcQtNNgNxOTeur_IfTeupNRCXMt-0cijuV1eD-4IfGsPuSjc2FPNDfuygH1Dsnb7SJ-qze2q5Iy7ZOFodH61WwJt-WL64P4bNtd2sEOiiZJq2Zbo0duEVI-LdEFzMXp_QI0Xuk49BA4JTGR_xzkLC1xCaloT0oxZ9jGSl0kg8LEk8xNZODfg8c-lTe_ybuN1TgJ40HjIXfS8Yc7YMA4n56-uRbLvmGIqIjcK5q9glIH64hH2WBOxQR0nOeW5yi4xjvQU7lbl5Pink2K16g2wRaAAvrXxvVdTSGmEzLLQwHVVL6Gl4vBUjKKOB-3LjCZJSC9K-2M-EW1o7iXmE1RasAZnV051T62n3JOkm-cFod-hUV8ouObhgU_TS-3a54AnQsGK9iwVdoSl2FFH4ws8ZjoHPTA6NNgiACY9d_HR7GZBP0LTw0NjJtg_e5xYiNq_7n7uRupGhcxuHYcFonaqxpaGL9Z_JV4zfow==",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9320256369&itemId=27623848954&vendorItemId=94586776590&traceid=V0-153-f229860d401386f6&requestid=20261212064341746077027245&token=31850C%7CMIXED&pt=0&slot=10",
+   "rank": 2,
+   "productId": "8304729560",
+   "productName": "코멧 키친 잘라쓰는 종이호일",
+   "price": 4990,
+   "imageUrl": "https://img4c.coupangcdn.com/image/retail/images/895620324571919-24f9ac44-9dfc-4ec3-b687-593b0a67fb5e.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8304729560&itemId=23958478288&vendorItemId=90979979724&traceid=V0-113-4fdc122230146cbc&pt=0&slot=16",
    "category": "곳간 살림",
    "updatedAt": "2026-12-12T06:43:39+09:00",
-   "overallRank": 13,
-   "subCategory": "물티슈",
+   "overallRank": 32,
+   "subCategory": "주방용품",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_best_category",
+    "coupangRank": 16,
+    "keyword": null,
+    "joopjwiScore": 1.14
+   },
+   "price_history": {
+    "previousPrice": 6990,
+    "previousPriceDate": "2026-12-07",
+    "dropPercent": 29,
+    "recentHighPrice": 6990,
+    "offPercent": 29
+   },
+   "tags": [
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 3,
+   "productId": "7890648514",
+   "productName": "레토 무타공 알루미늄 일자형 욕실 선반, 화이트, 1개",
+   "price": 6600,
+   "imageUrl": "https://ads-partners.coupang.com/image1/qNTNuJqTVOmdrVp8qLspYuBQjYxVA68yW0wM-OK3pwElwTFTO1Ie_SsPxuxeP5c0uGR2PFWlM_hEmtqd_eqz4ptbrtTPxdMH42nomWv49LFJWVrrRrPfjeAPiwxQvvxZv_1WujCR4nCb9N6os9fjyUsc3sXwb4fPoKpbJJbpw41mrjWSSviOoz8R6niCxlrX9cZcBuduj-MI-S_dfDNM0SGGThdCTATxxeAVBpe9VfAeDHJHaxACoYZFraFY_uNRhqUbYscDDUhuCvswFsfCPLfvXgukZpgxTk7X00Jl4w_pSeWnKnvAyJou5T6U9DocqBrJC-FYgZNXpSGzGnbk1l9dVcD0X_wHnq_NLXAPu5dbUNhVrbnZhV-VipUhYj7vbzTIkpWVVvN_f9TdV_qCzzRtTVE5XzsmwV_jgVGj56WEjSnNJ1v8fWmWvGd4N0gx1BVgCe_eN-uv6lCgrE3nSKOzHcXYJMXso2Q6z30bffbVf7O-NINhiCsEp0PAWhT9gGL6TjkDPKI=",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7890648514&itemId=21603101661&vendorItemId=88654594313&traceid=V0-153-fce64be6c27ff5f1&clickBeacon=f20c6f70-f5ab-11f1-b56e-3178ad1f14c1%7E3&requestid=20261212064347365077425830&token=31850C%7CMIXED&pt=1&slot=3",
+   "category": "신기한템",
+   "updatedAt": "2026-12-12T06:43:39+09:00",
+   "overallRank": 57,
+   "subCategory": "욕실 꿀템",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -150,16 +109,57 @@
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 10,
-    "keyword": "물티슈",
-    "joopjwiScore": 1.2
+    "coupangRank": 3,
+    "keyword": "욕실 꿀템",
+    "joopjwiScore": 1.08
    },
    "price_history": {
-    "previousPrice": 7080,
-    "previousPriceDate": "2026-12-11",
+    "previousPrice": null,
+    "previousPriceDate": null,
     "dropPercent": 0,
-    "recentHighPrice": 8500,
-    "offPercent": 17
+    "recentHighPrice": null,
+    "offPercent": 0
+   },
+   "tags": [
+    "궁금한 템",
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 4,
+   "productId": "9116096390",
+   "productName": "리퀴드 실내건조 중성 세탁 액체세제",
+   "price": 7940,
+   "imageUrl": "https://ads-partners.coupang.com/image1/mibgH1dcRoPFv2RLmuOGLRxFnGjOdWRi82XpBjPpHkIShGuE5ZysIguI_3rxuzcqk_kEQCZfV-5aBVoUeFryR3y0l7Z-W6fohzMy4i-v7zSW84sak46SDjsyQ2eEUqvYmPoju_egr0QQFe71dBebj9gJRG4T9nRN9KSpsgmHZqa5hHYIAk5WlDJcVtaLR8E8CZfT-YiEaCXHudxUmaHxgQCHn83aq9LMzohw-4fJU3l7YmtgLON-PgxE_ubP8aOePqhkpCHjsC60XDAPVzI16LJ5dCf8z9t-EKsrqmLMyygo0E1v-sMY3po4aCefkYDuVFUPz9Vks9psfxg5NZaxoaRAB-aWLT9pxXLGY9YFEJ-Dfbl5UNm7pZ981hLG17UZncr9-QH0LcYtde9Yjjz10cN4N2pkh_DucgsEaiwSiw5hjUStLEWcP_aI86ntCoYsWVdcLwyOJnKG6EiMQAjDLFKNrllo2nD661mc81kMB7fIbCmh_UvYRT2SVpYEL-WVSs9a17J_fPFtpCcEmpLctm9l",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9116096390&itemId=26812913660&vendorItemId=96164302071&traceid=V0-153-0ce4c660698c2aa2&requestid=20261212064345501077028225&token=31850C%7CMIXED&pt=0&slot=9",
+   "category": "곳간 살림",
+   "updatedAt": "2026-12-12T06:43:39+09:00",
+   "overallRank": 81,
+   "subCategory": "세탁세제",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_keyword_search",
+    "coupangRank": 9,
+    "keyword": "세탁세제",
+    "joopjwiScore": 1.04
+   },
+   "price_history": {
+    "previousPrice": 7940,
+    "previousPriceDate": "2026-12-04",
+    "dropPercent": 0,
+    "recentHighPrice": null,
+    "offPercent": 0
    },
    "tags": [
     "매일 쓰는 템",
@@ -175,35 +175,34 @@
   },
   {
    "rank": 5,
-   "productId": "9174369730",
-   "productName": "존글로벌 다용도 보관함, 4개, 투명",
-   "price": 7990,
-   "imageUrl": "https://ads-partners.coupang.com/image1/aF4PL_2Oe9opri4YaLXgZ8Cr7sFzQQ0Jpbta7m4CgoKZLcJ5WMTLGANpwTQMaVRVTzYbvtKwq9NB1lIPkUQWVUObVVmcV_dcwtYvF2ZcB2xmkem0PATxTsS08ImeDMZ7nYKXNIoprrjP5YZ1arGY6pxP-L54xHZ4pp3-Ycv9OmmUYW2jsF-HPgTzLTmkLQ8LdF3_L9SzEPTkfa8NhofNl1NxdAoG8oEJakum18ZNQVOMsrcvrMUUZW8VW3BVHH2qdr2Gsnzh9WCv5qsGhUSjyeIGPihh6IRfpM45_CXZc-rRlBq2lZobg0uteiYKKRiC6j4W61o0WZtjq2DwldQnuvn_XR_AR_C06uu9Cluzjd52hmawCl-FnagCVMY-l8bMa7nKo9aNCWPEDG3QoYnX-_VAonIYR-PtX9m3JyVItV9vG1cheW6SSvy8ad56AbutPQvLWGFSrNKpPD8rIAyL9p9HEZd-mRbDMZJ-s2VLpGxDOoSS78Tw9cpGKK7-IzGmdXkO3fXu6g==",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9174369730&itemId=27631955826&vendorItemId=94044785569&traceid=V0-153-2bcadb510196d7ad&clickBeacon=f341e230-f5ab-11f1-b3a6-85060bc8d032%7E3&requestid=20261212064349315130446774&token=31850C%7CMIXED&pt=1&slot=6",
-   "category": "신기한템",
+   "productId": "4618503633",
+   "productName": "국내산 무",
+   "price": 1290,
+   "imageUrl": "https://static.coupangcdn.com/image/retail/images/1482132093671966-acb44d46-3b28-4e28-925c-292da96e7ce1.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=4618503633&itemId=5720086446&vendorItemId=73018834165&traceid=V0-113-af0f9a73d6065309&pt=0&slot=4",
+   "category": "곳간 먹거리",
    "updatedAt": "2026-12-12T06:43:39+09:00",
-   "overallRank": 33,
-   "subCategory": "다용도 정리함",
+   "overallRank": 7,
+   "subCategory": "식품",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 6,
-    "keyword": "다용도 정리함",
-    "joopjwiScore": 1.14
+    "source": "coupang_best_category",
+    "coupangRank": 4,
+    "keyword": null,
+    "joopjwiScore": 1.28
    },
    "price_history": {
-    "previousPrice": 8790,
-    "previousPriceDate": "2026-11-24",
-    "dropPercent": 9,
-    "recentHighPrice": 8790,
-    "offPercent": 9
+    "previousPrice": 1580,
+    "previousPriceDate": "2026-12-08",
+    "dropPercent": 18,
+    "recentHighPrice": 1680,
+    "offPercent": 23
    },
    "tags": [
-    "궁금한 템",
     "만원 이하"
    ],
    "validation": {
