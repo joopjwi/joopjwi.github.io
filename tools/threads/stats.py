@@ -73,7 +73,7 @@ def main():
         src = load(OUT / f"{key}.json", {})
         slot = key[11:]
         rows.append({"key": key, "date": key[:10], "slot": slot, "time": P.SLOTS.get(slot),
-                     "topic": src.get("topic"), "product": bool(v.get("productId")),
+                     "topic": src.get("topic"), "format": src.get("format"), "test": bool(src.get("test")), "product": bool(v.get("productId")),
                      "text": src.get("text", ""), "permalink": v.get("permalink"), **ins})
     rows.sort(key=lambda x: x.get("views", 0), reverse=True)
     (STATS / "posts.json").write_text(json.dumps({"updated": now.strftime("%Y-%m-%d %H:%M"), "posts": rows},
@@ -87,7 +87,7 @@ def main():
            "followers": user.get("followers"), "profileViews": user.get("profileViews"),
            "followersChange": (user["followers"] - prev["followers"])
            if user.get("followers") is not None and prev.get("followers") is not None else None,
-           "posts": [{k: r.get(k) for k in ["slot", "time", "topic", "product", "views", "likes", "replies",
+           "posts": [{k: r.get(k) for k in ["slot", "time", "topic", "format", "test", "product", "views", "likes", "replies",
                                             "reposts", "quotes", "shares", "text"]} for r in mine]}
     (STATS / f"{day}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: rep[k] for k in ["date", "postCount", "total", "followers", "followersChange", "profileViews"]},
