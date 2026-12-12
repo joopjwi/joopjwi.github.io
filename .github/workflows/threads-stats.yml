@@ -1,0 +1,38 @@
+name: 줍쥐 스레드 성과 기록
+
+# 매일 06:47(한국시간) 어제 글별 조회수·좋아요·댓글, 팔로워 수를 site/data/threads/stats/ 에 저장
+# 김신혜(문구 예약 작업)가 07시대에 읽고 보고 + 잘 나온 주제·형식을 반영
+on:
+  schedule:
+    - cron: "47 21 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "기록할 날짜 YYYY-MM-DD (비우면 어제)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: joopjwi-threads-stats
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 성과 가져오기
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          DATE: ${{ inputs.date }}
+        run: python3 tools/threads/stats.py
+      - name: 저장
+        run: |
+          git config user.name "joopjwi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/threads/stats
+          git diff --cached --quiet || git commit -m "줍쥐 스레드 성과 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
