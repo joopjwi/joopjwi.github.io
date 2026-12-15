@@ -72,7 +72,7 @@ def main():
             continue
         src = load(OUT / f"{key}.json", {})
         slot = key[11:]
-        rows.append({"key": key, "date": key[:10], "slot": slot, "time": P.SLOTS.get(slot),
+        rows.append({"key": key, "date": key[:10], "slot": slot, "time": src.get("time") or P.SLOTS.get(slot),
                      "topic": src.get("topic"), "format": src.get("format"), "test": bool(src.get("test")), "product": bool(v.get("productId")),
                      "text": src.get("text", ""), "permalink": v.get("permalink"), **ins})
     rows.sort(key=lambda x: x.get("views", 0), reverse=True)

@@ -1,7 +1,9 @@
-"""줍쥐 스레드 자동 게시 (2026-12-12 대표 지시로 개편: 하루 7개)
+"""줍쥐 스레드 자동 게시 (2026-12-15 대표 지시: 하루 4~8개, 매일 다른 시각)
 
-  s1~s7   site/data/threads/<날짜>-s<N>.json 을 정해진 시각에 게시 (파일 없으면 건너뜀)
-          {"text": "본문", "productId": "선택", "linkDelay": 30~60 (선택, 분)}
+  s1~s8   site/data/threads/<날짜>-s<N>.json 을 파일 안 "time"(한국시간 HH:MM)에 게시 (파일 없으면 건너뜀)
+          {"time": "HH:MM", "text": "본문", "productId": "선택", "linkDelay": 30~60 (선택, 분)}
+          time 이 없으면 예전 고정 시각(SLOTS)을 쓴다. 번호가 클수록 늦은 시각이어야 한다.
+  due     안전장치: 시각이 DUE_GRACE 분 넘게 지났는데 아직 안 올라간 오늘 글을 올린다.
           productId 가 있으면 본문을 먼저 올리고 linkDelay 분 뒤에(기본 30~60분 무작위)
           셀프 댓글로 대가성 문구 + 쿠팡파트너스 링크를 단다.
           문구 파일이 없으면 아무것도 올리지 않는다 (자동으로 상품을 고르지 않음).
@@ -27,7 +29,8 @@ DATA = ROOT / "site" / "data"
 OUT = DATA / "threads"
 API = "https://graph.threads.net"
 # 한국시간 게시 시각 (주제 성격: s1 출근길 / s2 오전 / s3 점심 / s4 오후 / s5 퇴근길 / s6 저녁 / s7 밤)
-SLOTS = {"s1": "08:37", "s2": "10:53", "s3": "12:41", "s4": "15:17", "s5": "18:23", "s6": "20:47", "s7": "22:39"}
+SLOTS = {"s1": "08:37", "s2": "10:53", "s3": "12:41", "s4": "15:17", "s5": "18:23", "s6": "20:47", "s7": "22:39", "s8": "23:31"}
+DUE_GRACE = 20  # due 모드는 예정 시각보다 이만큼 지난 글만 (정시 게시는 day 작업 몫)
 LATE_MIN = 150  # 예약 실행이 이만큼 늦으면 몰아서 올리지 않고 건너뜀
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
@@ -70,7 +73,9 @@ def main():
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
     mode = os.environ["MODE"]
-    target = SLOTS.get(mode)  # 이 시각(한국시간)까지 기다렸다가 게시
+    if mode == "due":
+        return run_due(token, uid, dry, now, today)
+    target = plan_time(today, mode, pull=not dry)  # 이 시각(한국시간)까지 기다렸다가 게시
     if target and not dry:
         h, m = map(int, target.split(":"))
         wait = (now.replace(hour=h, minute=m, second=0) - now).total_seconds()
@@ -81,6 +86,44 @@ def main():
             print(f"{target}까지 {int(wait // 60)}분 대기")
             time.sleep(wait)
             now = datetime.now(KST)
+    post_one(token, uid, dry, today, mode)
+
+
+def plan_time(today, mode, pull=False):
+    """문구 파일의 time, 없으면 예전 고정 시각. 아직 파일이 없으면 한 번 pull 해본다."""
+    if mode not in SLOTS:
+        return None
+    f = OUT / f"{today}-{mode}.json"
+    if not f.exists() and pull:
+        subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT)
+    if f.exists():
+        try:
+            t = str(json.loads(f.read_text(encoding="utf-8")).get("time") or "").strip()
+            datetime.strptime(t, "%H:%M")
+            return t
+        except (ValueError, json.JSONDecodeError):
+            pass
+    return SLOTS[mode]
+
+
+def run_due(token, uid, dry, now, today):
+    subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT)
+    log_path = OUT / "posted.json"
+    for mode in SLOTS:
+        if not (OUT / f"{today}-{mode}.json").exists():
+            continue
+        log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
+        if f"{today}-{mode}" in log:
+            continue
+        h, m = map(int, plan_time(today, mode).split(":"))
+        late = (datetime.now(KST) - now.replace(hour=h, minute=m, second=0)).total_seconds() / 60
+        if DUE_GRACE <= late <= LATE_MIN:
+            print(f"{mode} 예정보다 {int(late)}분 늦음 → 지금 게시")
+            post_one(token, uid, dry, today, mode)
+
+
+def post_one(token, uid, dry, today, mode):
+    now = datetime.now(KST)
     if not dry:  # 그사이 올라온 AI 문구·게시 기록 반영 (중복 게시 방지)
         subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT)
 
