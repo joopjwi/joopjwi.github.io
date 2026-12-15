@@ -1,0 +1,180 @@
+{
+ "date": "2026-12-16",
+ "dateLabel": "12월 16일 (수)",
+ "dataCheckedAt": "2026-12-16 06:47",
+ "items": [
+  {
+   "id": "9192743442",
+   "short": "문풍지",
+   "script": "1번! 창문에서 바람 새면? 끌리온 신소재 대용량 문풍지 20m에 8,630원!"
+  },
+  {
+   "id": "7310061586",
+   "short": "건전지",
+   "script": "2번! 리모컨 갑자기 멈췄을 때! 에너자이저 맥스 AAA 건전지 9,590원 하던 게 오늘 5,390원!"
+  },
+  {
+   "id": "8462910861",
+   "short": "가구 패드",
+   "script": "3번! 의자 끌 때마다 드르륵? 잘 밀리는 가구 슬라이딩 패드 5,700원!"
+  },
+  {
+   "id": "7614436434",
+   "short": "찌개두부",
+   "script": "4번! 추운 날 저녁은 찌개지! 풀무원 소가 찌개두부 1,440원!"
+  },
+  {
+   "id": "9352898666",
+   "short": "치약",
+   "script": "5번! 매일 쓰는 치약도! 페리오 뉴 후레쉬 플러스 치약 11,990원 하던 게 오늘 8,200원!"
+  }
+ ],
+ "chunks": [
+  {
+   "scene": "intro",
+   "display": "칼바람 새는 창문 막을 문풍지,",
+   "spoken": "칼바람 새는 창문 막을 문풍지,"
+  },
+  {
+   "scene": "intro",
+   "display": "20m가 8,630원?",
+   "spoken": "이십미터가 팔천육백삼십원?"
+  },
+  {
+   "scene": 1,
+   "display": "1번!",
+   "spoken": "일번!"
+  },
+  {
+   "scene": 1,
+   "display": "창문에서 바람 새면?",
+   "spoken": "창문에서 바람 새면?"
+  },
+  {
+   "scene": 1,
+   "display": "끌리온 신소재 대용량 문풍지",
+   "spoken": "끌리온 신소재 대용량 문풍지"
+  },
+  {
+   "scene": 1,
+   "display": "20m에 8,630원!",
+   "spoken": "이십미터에 팔천육백삼십원!"
+  },
+  {
+   "scene": 2,
+   "display": "2번!",
+   "spoken": "이번!"
+  },
+  {
+   "scene": 2,
+   "display": "리모컨 갑자기 멈췄을 때!",
+   "spoken": "리모컨 갑자기 멈췄을 때!"
+  },
+  {
+   "scene": 2,
+   "display": "에너자이저 맥스 AAA 건전지",
+   "spoken": "에너자이저 맥스 트리플에이 건전지"
+  },
+  {
+   "scene": 2,
+   "display": "9,590원 하던 게",
+   "spoken": "구천오백구십원 하던 게"
+  },
+  {
+   "scene": 2,
+   "display": "오늘 5,390원!",
+   "spoken": "오늘 오천삼백구십원!"
+  },
+  {
+   "scene": 3,
+   "display": "3번!",
+   "spoken": "삼번!"
+  },
+  {
+   "scene": 3,
+   "display": "의자 끌 때마다 드르륵?",
+   "spoken": "의자 끌 때마다 드르륵?"
+  },
+  {
+   "scene": 3,
+   "display": "잘 밀리는 가구 슬라이딩 패드",
+   "spoken": "잘 밀리는 가구 슬라이딩 패드"
+  },
+  {
+   "scene": 3,
+   "display": "5,700원!",
+   "spoken": "오천칠백원!"
+  },
+  {
+   "scene": 4,
+   "display": "4번!",
+   "spoken": "사번!"
+  },
+  {
+   "scene": 4,
+   "display": "추운 날 저녁은 찌개지!",
+   "spoken": "추운 날 저녁은 찌개지!"
+  },
+  {
+   "scene": 4,
+   "display": "풀무원 소가 찌개두부",
+   "spoken": "풀무원 소가 찌개두부"
+  },
+  {
+   "scene": 4,
+   "display": "1,440원!",
+   "spoken": "천사백사십원!"
+  },
+  {
+   "scene": 5,
+   "display": "5번!",
+   "spoken": "오번!"
+  },
+  {
+   "scene": 5,
+   "display": "매일 쓰는 치약도!",
+   "spoken": "매일 쓰는 치약도!"
+  },
+  {
+   "scene": 5,
+   "display": "페리오 뉴 후레쉬 플러스 치약",
+   "spoken": "페리오 뉴 후레쉬 플러스 치약"
+  },
+  {
+   "scene": 5,
+   "display": "11,990원 하던 게",
+   "spoken": "만천구백구십원 하던 게"
+  },
+  {
+   "scene": 5,
+   "display": "오늘 8,200원!",
+   "spoken": "오늘 팔천이백원!"
+  },
+  {
+   "scene": "outro",
+   "display": "가격은 바뀔 수 있으니까,",
+   "spoken": "가격은 바뀔 수 있으니까,"
+  },
+  {
+   "scene": "outro",
+   "display": "프로필 링크에서",
+   "spoken": "프로필 링크에서"
+  },
+  {
+   "scene": "outro",
+   "display": "번호로 바로 줍쥐!",
+   "spoken": "번호로 바로 줍쥐!"
+  }
+ ],
+ "tts": {
+  "voiceId": "vn80HZNY7EsdYzoFRYZm",
+  "model": "eleven_multilingual_v2",
+  "voiceSettings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  }
+ }
+}
