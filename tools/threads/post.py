@@ -30,6 +30,7 @@ OUT = DATA / "threads"
 API = "https://graph.threads.net"
 # 한국시간 게시 시각 (주제 성격: s1 출근길 / s2 오전 / s3 점심 / s4 오후 / s5 퇴근길 / s6 저녁 / s7 밤)
 SLOTS = {"s1": "08:37", "s2": "10:53", "s3": "12:41", "s4": "15:17", "s5": "18:23", "s6": "20:47", "s7": "22:39", "s8": "23:31"}
+FILE_WAIT_UNTIL = "09:30"  # day 작업이 문구 파일을 기다리는 한계 (한국시간)
 DUE_GRACE = 20  # due 모드는 예정 시각보다 이만큼 지난 글만 (정시 게시는 day 작업 몫)
 LATE_MIN = 150  # 예약 실행이 이만큼 늦으면 몰아서 올리지 않고 건너뜀
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
@@ -94,8 +95,13 @@ def plan_time(today, mode, pull=False):
     if mode not in SLOTS:
         return None
     f = OUT / f"{today}-{mode}.json"
-    if not f.exists() and pull:
+    # 문구는 07시대 예약 작업이 올리므로, 파일이 없으면 FILE_WAIT_UNTIL 까지 5분마다 pull 하며 기다린다
+    while pull and not f.exists():
         subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT)
+        if f.exists() or datetime.now(KST).strftime("%H:%M") >= FILE_WAIT_UNTIL:
+            break
+        print(f"{f.name} 아직 없음 - 5분 뒤 다시 확인")
+        time.sleep(300)
     if f.exists():
         try:
             t = str(json.loads(f.read_text(encoding="utf-8")).get("time") or "").strip()
