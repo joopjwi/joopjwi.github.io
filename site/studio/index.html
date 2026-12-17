@@ -76,6 +76,7 @@
   .done.up{opacity:.55}
   .done .pv{flex:none;width:110px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000}
   .done .pv video,.done .pv img{width:100%;height:100%;object-fit:cover;display:block}
+  .done .pv.wide{width:200px;aspect-ratio:16/9;align-self:flex-start}.done .pv.wide video,.done .pv.wide img{object-fit:contain}
   .done .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
   .done .nm{font-weight:800;font-size:15px}
   .field{background:#0e0e10;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;position:relative}
@@ -166,7 +167,7 @@
   <section class="view" id="v-done">
     <div class="panel" style="padding:12px 16px">
       <div class="row" style="justify-content:space-between">
-        <div class="note" id="doneSummary">불러오는 중…</div>
+        <div class="row" style="gap:10px;flex-wrap:wrap"><div class="seg"><button data-dfold="all" class="on">전체 <b id="nfAll"></b></button><button data-dfold="normal">📁 일반 영상 <b id="nfNormal"></b></button><button data-dfold="mine">📁 Claude 제작 <b id="nfMine"></b></button></div><div class="note" id="doneSummary">불러오는 중…</div></div>
         <div class="seg"><button data-dseg="todo" class="on">업로드 대기 <b id="nTodo"></b></button><button data-dseg="arch">보관함 <b id="nArch"></b></button></div>
       </div>
     </div>
@@ -306,6 +307,7 @@
     hidden: load("st_hidden", {}),
     refs: load("st_refs", []),
     dseg: "todo",
+    dfold: (function(){ try{ return localStorage.getItem("st_dfold") || "all"; }catch(e){ return "all"; } })(),
     done: []
   };
 
@@ -525,11 +527,16 @@
   function renderDone(){
     var el = $("doneList"); if (!el) return;
     var byId = {}; state.done.forEach(function(d){ byId[d.id] = d; });
-    var todo = state.done.filter(function(d){ return !state.uploaded[d.id]; });
+    var isMine = function(d){ return d.folder === "mine"; };
+    var inFold = function(d){ return state.dfold === "all" || (state.dfold === "mine") === isMine(d); };
+    var todoAll = state.done.filter(function(d){ return !state.uploaded[d.id]; });
+    $("nfAll").textContent = todoAll.length; $("nfMine").textContent = todoAll.filter(isMine).length; $("nfNormal").textContent = todoAll.length - todoAll.filter(isMine).length;
+    document.querySelectorAll("[data-dfold]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-dfold") === state.dfold); });
+    var todo = todoAll.filter(inFold);
     var arch = Object.keys(state.uploaded).map(function(id){
       var u = upInfo(id), d = byId[id];
       return d ? Object.assign({}, d, {_up:u}) : Object.assign({id:id, gone:true}, u, {_up:u});
-    }).sort(function(a,b){ return (b._up.at||b._up.date||"").localeCompare(a._up.at||a._up.date||""); });
+    }).filter(inFold).sort(function(a,b){ return (b._up.at||b._up.date||"").localeCompare(a._up.at||a._up.date||""); });
     $("nTodo").textContent = todo.length; $("nArch").textContent = arch.length;
     $("nDone").textContent = todo.length || "";
     $("doneSummary").textContent = state.dseg === "todo" ? "올릴 영상 " + todo.length + "개" : "올린 영상 " + arch.length + "개";
@@ -538,7 +545,7 @@
     el.innerHTML = list.map(function(d){
       var u = d._up;
       return '<div class="done' + (u ? " up" : "") + '" data-did="' + esc(d.id) + '">' +
-        '<div class="pv">' + (d.gone ? (d.poster ? '<img src="' + esc(d.poster) + '" alt="">' : '') : '<video src="' + esc(d.video) + '" poster="' + esc(d.poster || "") + '" preload="none" controls playsinline></video>') + '</div>' +
+        '<div class="pv' + (d.wide ? ' wide' : '') + '">' + (d.gone ? (d.poster ? '<img src="' + esc(d.poster) + '" alt="">' : '') : '<video src="' + esc(d.video) + '" poster="' + esc(d.poster || "") + '" preload="none" controls playsinline></video>') + '</div>' +
         '<div class="info">' +
           '<div class="stats"><span class="tag g">' + esc(d.category || "-") + '</span>' + (d.date && !d.gone ? '<span class="tag">' + esc(d.date) + '</span>' : '') + (d.duration ? '<span class="tag">' + esc(d.duration) + '초</span>' : '') + (u ? '<span class="tag cc">업로드 ' + esc(u.date || "") + '</span>' : '') + '</div>' +
           '<div class="nm">' + esc(d.name || d.id) + '</div>' +
@@ -563,7 +570,7 @@
       var id = e.target.closest("[data-did]").getAttribute("data-did");
       if (e.target.checked){
         var d0 = state.done.filter(function(x){ return x.id === id; })[0] || {};
-        state.uploaded[id] = {date: todayKR(), at: new Date().toISOString(), name: d0.name, category: d0.category,
+        state.uploaded[id] = {date: todayKR(), at: new Date().toISOString(), name: d0.name, category: d0.category, folder: d0.folder,
                               ytTitle: d0.ytTitle, ytDesc: d0.ytDesc, poster: d0.poster};
         toast("보관함으로 옮겼어요");
       } else { delete state.uploaded[id]; toast("업로드 대기로 돌려놨어요"); }
@@ -574,6 +581,11 @@
   document.addEventListener("click", function(e){
     var b = e.target.closest("[data-dseg]"); if (!b) return;
     state.dseg = b.getAttribute("data-dseg"); renderDone();
+  });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-dfold]"); if (!b) return;
+    state.dfold = b.getAttribute("data-dfold"); try{ localStorage.setItem("st_dfold", state.dfold); }catch(_){}
+    renderDone();
   });
 
   // ---------- 레퍼런스 ----------
