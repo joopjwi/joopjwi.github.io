@@ -51,6 +51,20 @@ textarea{min-height:170px;resize:vertical}
 .save{font-size:13px;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin:0}
 .over{color:#ff6b6b!important}
+main section{display:grid;gap:22px}
+h2.sec{font:400 28px/1.2 "Black Han Sans",sans-serif;margin:8px 0 0;display:flex;gap:10px;align-items:center}
+h2.sec span{font:700 15px "Noto Sans KR";color:#111;background:var(--lime);border-radius:999px;padding:2px 10px}
+.grid{display:grid;gap:22px}
+details.drow{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.drow>summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;padding:12px;min-height:44px}
+details.drow>summary::-webkit-details-marker{display:none}
+details.drow>summary img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;filter:grayscale(.35)}
+details.drow>summary .t{flex:1;display:grid;gap:4px}
+details.drow>summary .t b{font-size:17px}
+details.drow>summary .t small{color:var(--mute)}
+.okbadge{background:var(--pur);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+details.drow .card{border:0;border-top:1px solid var(--line);border-radius:0}
+.undo{background:none;border:0;color:var(--lime);font-weight:700;text-decoration:underline;margin-left:10px;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--lime);color:#111;font-weight:700;padding:12px 18px;border-radius:12px;transition:transform .25s}
 #toast.on{transform:translateX(-50%) translateY(0)}
 </style>
@@ -60,7 +74,10 @@ textarea{min-height:170px;resize:vertical}
   <div><h1>숏카인 <b>보관함</b></h1><p>완성 영상 · 썸네일 · 업로드 문구를 한곳에</p></div>
   <div id="stat"></div>
 </div></header>
-<main id="list"><p class="note">불러오는 중…</p></main>
+<main>
+  <section><h2 class="sec">업로드 대기 <span id="ntodo"></span></h2><div id="list" class="grid"><p class="note">불러오는 중…</p></div></section>
+  <section><h2 class="sec">업로드 완료 <span id="ndone"></span></h2><div id="done" class="grid"><p class="note" id="noDone">아직 없어요. 올린 영상은 '업로드 완료'를 누르면 여기로 옮겨져요.</p></div></section>
+</main>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -84,7 +101,7 @@ function card(v){
       <div class="meta"><span class="no">#${esc(v.no)}</span><span>${esc(v.made)}</span><span>· ${esc(v.dur)}</span><span>· ${mb(v.size)}</span></div>
       <h2 class="topic">${esc(v.topic)}</h2>
       <div class="dl"><a class="btn main" href="${esc(v.video)}" download="${esc(v.file)}">영상 다운로드</a><a class="btn" href="${esc(v.thumb)}" download="${esc(v.file.replace(/\.mp4$/, '_썸네일.jpg'))}">썸네일 다운로드</a></div>
-      <p class="note">휴대폰에서 다운로드가 안 되면 영상 재생 화면의 ⋮ 메뉴 → 다운로드를 눌러 주세요.</p>
+      <p class="note">휴대폰에서 다운로드가 안 되면 영상 재생 화면의 ⋮ 메뉴 → 다운로드를 눌러 주세요. 상태·문구 수정은 이 기기에 저장돼요.</p>
       <label><span>제목 <small class="cnt" data-max="100"></small></span><input type="text" id="t-${esc(v.id)}" data-f="title"></label>
       <label><span>설명 · 캡션 <small class="cnt" data-max="5000"></small></span><textarea id="d-${esc(v.id)}" data-f="caption"></textarea></label>
       <label><span>태그 <small>쉼표로 구분</small></span><input type="text" id="g-${esc(v.id)}" data-f="tags"></label>
@@ -99,13 +116,13 @@ function counts(c){
   }
 }
 function stat(){
-  const done = VIDEOS.filter(v => load(v.id).status === 'done').length;
+  const done = VIDEOS.filter(isDone).length;
   $('#stat').innerHTML = `영상 <b>${VIDEOS.length}</b>개 · 업로드 완료 <b>${done}</b>개`;
 }
 function fill(v){
   const c = $('#c-' + v.id), d = load(v.id);
   for (const el of c.querySelectorAll('[data-f]')) el.value = d[el.dataset.f] ?? v[el.dataset.f] ?? '';
-  for (const b of c.querySelectorAll('[data-s]')) b.setAttribute('aria-pressed', String((d.status || 'ready') === b.dataset.s));
+  for (const b of c.querySelectorAll('[data-s]')) b.setAttribute('aria-pressed', String((d.status || v.status || 'ready') === b.dataset.s));
   $('.save', c).textContent = d.updated ? '이 기기에 저장됨' : '초안';
   counts(c);
 }
@@ -118,9 +135,7 @@ function bind(v){
       d.updated = Date.now(); $('.save', c).textContent = store(v.id, d) ? '이 기기에 저장됨' : '저장 안 됨(사생활 보호 모드)';
     }, 500);
   });
-  for (const b of c.querySelectorAll('[data-s]')) b.addEventListener('click', () => {
-    const d = load(v.id); d.status = b.dataset.s; d.updated = d.updated || Date.now(); store(v.id, d); fill(v); stat();
-  });
+  for (const b of c.querySelectorAll('[data-s]')) b.addEventListener('click', () => setStatus(v, b.dataset.s));
   for (const b of c.querySelectorAll('.cp')) b.addEventListener('click', async () => {
     const el = c.querySelector(`[data-f="${b.dataset.c}"]`);
     try { await navigator.clipboard.writeText(el.value); toast('복사했어요'); } catch(e) { el.focus(); el.select(); toast('선택했어요 — 길게 눌러 복사하세요'); }
@@ -135,11 +150,33 @@ function bind(v){
     else if (view.dataset.keep) { view.innerHTML = view.dataset.keep; delete view.dataset.keep; }
   });
 }
-fetch('videos.json?' + Date.now()).then(r => r.json()).then(list => {
-  VIDEOS = list.sort((a, b) => b.no - a.no);
-  $('#list').innerHTML = VIDEOS.map(card).join('');
+const isDone = v => (load(v.id).status || v.status || 'ready') === 'done';
+function render(){
+  const todo = VIDEOS.filter(v => !isDone(v)), done = VIDEOS.filter(isDone);
+  $('#list').innerHTML = todo.length ? todo.map(card).join('') : '<p class="note">모든 영상을 올렸어요!</p>';
+  $('#done').innerHTML = done.length ? done.map(v => {
+    const d = load(v.id), when = d.doneAt ? new Date(d.doneAt).toLocaleDateString('ko-KR') : '';
+    return `<details class="drow" id="r-${esc(v.id)}"><summary><img src="${esc(v.thumb)}" alt=""><span class="t"><b>#${esc(v.no)} ${esc(d.title || v.title || v.topic)}</b><small>${esc(v.topic)}${when ? ' · ' + esc(when) + ' 완료' : ''}</small></span><span class="okbadge">업로드 완료</span></summary>${card(v)}</details>`;
+  }).join('') : '<p class="note">아직 없어요. 올린 영상은 \'업로드 완료\'를 누르면 여기로 옮겨져요.</p>';
   for (const v of VIDEOS) { bind(v); fill(v); }
+  $('#ntodo').textContent = todo.length; $('#ndone').textContent = done.length;
   stat();
+}
+function setStatus(v, st){
+  const d = load(v.id), was = d.status || v.status || 'ready'; d.status = st;
+  if (st === 'done') d.doneAt = Date.now(); else delete d.doneAt;
+  d.updated = d.updated || Date.now(); store(v.id, d);
+  if ((was === 'done') !== (st === 'done')) {
+    render();
+    const t = $('#toast'); t.innerHTML = st === 'done' ? '업로드 완료로 옮겼어요' : '업로드 대기로 되돌렸어요';
+    const u = document.createElement('button'); u.className = 'undo'; u.textContent = '되돌리기'; u.onclick = () => setStatus(v, was); t.appendChild(u);
+    t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4000);
+    if (st !== 'done') document.getElementById('c-' + v.id)?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  } else { fill(v); stat(); }
+}
+fetch('videos.json?' + Date.now()).then(r => r.json()).then(list => {
+  VIDEOS = list.sort((a, b) => b.no - a.no).map(v => Object.assign(v, {thumb: v.thumb + '?r=' + (v.rev || 1)}));
+  render();
 }).catch(() => { $('#list').innerHTML = '<p class="note">목록을 불러오지 못했어요.</p>'; });
 }
 </script>
