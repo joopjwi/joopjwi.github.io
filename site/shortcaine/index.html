@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>숏카인 영상 보관함</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0f;--panel:#16151c;--line:#2a2833;--ink:#f3f2f7;--mute:#9a97a8;--lime:#dbfc04;--pur:#933edf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button,a.btn{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line);background:radial-gradient(900px 300px at 80% 0,#2a1440 0,transparent 70%)}
+header div{max-width:1240px;margin:auto;padding:28px 20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0}
+h1 b{color:var(--lime);font-weight:400}
+header p{margin:6px 0 0;color:var(--mute)}
+#stat{color:var(--mute);font-size:15px}
+#stat b{color:var(--lime)}
+main{max-width:1240px;margin:auto;padding:24px 20px 60px;display:grid;gap:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:860px){.card{grid-template-columns:minmax(0,1fr)}}
+.media{background:#000;align-self:start}
+.media video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.tabs{display:flex;gap:6px;padding:10px}
+.tabs button{min-height:44px;flex:1;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px}
+.tabs button[aria-pressed=true]{background:#24222d;color:var(--ink);border-color:#3a3745}
+.media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.side{padding:22px;display:grid;gap:16px;align-content:start}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.meta .no{background:var(--lime);color:#111;font-weight:900;border-radius:8px;padding:2px 9px}
+.topic{font:700 22px/1.3 "Noto Sans KR";margin:0}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#201f28;padding:0 16px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--lime);border-color:var(--lime);color:#111}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+label span{display:flex;justify-content:space-between;gap:8px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],textarea{width:100%;background:#0f0e14;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}
+textarea{min-height:170px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mini{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;padding:0 12px;font-size:14px;color:var(--mute)}
+.mini:hover{color:var(--ink)}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.status button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 14px;font-size:14px;color:var(--mute)}
+.status button[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.save{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:0}
+.over{color:#ff6b6b!important}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--lime);color:#111;font-weight:700;padding:12px 18px;border-radius:12px;transition:transform .25s}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header><div>
+  <div><h1>숏카인 <b>보관함</b></h1><p>완성 영상 · 썸네일 · 업로드 문구를 한곳에</p></div>
+  <div id="stat"></div>
+</div></header>
+<main id="list"><p class="note">불러오는 중…</p></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mb = n => (n / 1048576).toFixed(1) + 'MB';
+let toastT, VIDEOS = [];
+const STAT = [['ready','업로드 준비'],['scheduled','예약됨'],['done','업로드 완료']];
+const F = ['title','caption','tags'];
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+const load = id => { try { return JSON.parse(localStorage.getItem('sk-' + id)) || {}; } catch(e) { return {}; } };
+const store = (id, d) => { try { localStorage.setItem('sk-' + id, JSON.stringify(d)); return true; } catch(e) { return false; } };
+
+function card(v){
+  return `<article class="card" id="c-${esc(v.id)}">
+    <div class="media">
+      <div class="view"><video controls playsinline preload="metadata" poster="${esc(v.thumb)}" src="${esc(v.video)}"></video></div>
+      <div class="tabs"><button data-v="video" aria-pressed="true">영상</button><button data-v="thumb" aria-pressed="false">썸네일</button></div>
+    </div>
+    <div class="side">
+      <div class="meta"><span class="no">#${esc(v.no)}</span><span>${esc(v.made)}</span><span>· ${esc(v.dur)}</span><span>· ${mb(v.size)}</span></div>
+      <h2 class="topic">${esc(v.topic)}</h2>
+      <div class="dl"><a class="btn main" href="${esc(v.video)}" download="${esc(v.file)}">영상 다운로드</a><a class="btn" href="${esc(v.thumb)}" download="${esc(v.file.replace(/\.mp4$/, '_썸네일.jpg'))}">썸네일 다운로드</a></div>
+      <p class="note">휴대폰에서 다운로드가 안 되면 영상 재생 화면의 ⋮ 메뉴 → 다운로드를 눌러 주세요.</p>
+      <label><span>제목 <small class="cnt" data-max="100"></small></span><input type="text" id="t-${esc(v.id)}" data-f="title"></label>
+      <label><span>설명 · 캡션 <small class="cnt" data-max="5000"></small></span><textarea id="d-${esc(v.id)}" data-f="caption"></textarea></label>
+      <label><span>태그 <small>쉼표로 구분</small></span><input type="text" id="g-${esc(v.id)}" data-f="tags"></label>
+      <div class="status">${STAT.map(([k,l]) => `<button data-s="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
+      <div class="row"><div class="dl"><button class="mini cp" data-c="title">제목 복사</button><button class="mini cp" data-c="caption">설명 복사</button><button class="mini cp" data-c="tags">태그 복사</button><button class="mini rs">초안으로 되돌리기</button></div><span class="save"></span></div>
+    </div></article>`;
+}
+function counts(c){
+  for (const s of c.querySelectorAll('.cnt')) {
+    const el = s.closest('label').querySelector('input,textarea'), n = el.value.length, m = +s.dataset.max;
+    s.textContent = n + '/' + m; s.classList.toggle('over', n > m);
+  }
+}
+function stat(){
+  const done = VIDEOS.filter(v => load(v.id).status === 'done').length;
+  $('#stat').innerHTML = `영상 <b>${VIDEOS.length}</b>개 · 업로드 완료 <b>${done}</b>개`;
+}
+function fill(v){
+  const c = $('#c-' + v.id), d = load(v.id);
+  for (const el of c.querySelectorAll('[data-f]')) el.value = d[el.dataset.f] ?? v[el.dataset.f] ?? '';
+  for (const b of c.querySelectorAll('[data-s]')) b.setAttribute('aria-pressed', String((d.status || 'ready') === b.dataset.s));
+  $('.save', c).textContent = d.updated ? '이 기기에 저장됨' : '초안';
+  counts(c);
+}
+function bind(v){
+  const c = $('#c-' + v.id); let tm;
+  c.addEventListener('input', e => {
+    if (!e.target.dataset.f) return; counts(c);
+    clearTimeout(tm); tm = setTimeout(() => {
+      const d = load(v.id); for (const el of c.querySelectorAll('[data-f]')) d[el.dataset.f] = el.value;
+      d.updated = Date.now(); $('.save', c).textContent = store(v.id, d) ? '이 기기에 저장됨' : '저장 안 됨(사생활 보호 모드)';
+    }, 500);
+  });
+  for (const b of c.querySelectorAll('[data-s]')) b.addEventListener('click', () => {
+    const d = load(v.id); d.status = b.dataset.s; d.updated = d.updated || Date.now(); store(v.id, d); fill(v); stat();
+  });
+  for (const b of c.querySelectorAll('.cp')) b.addEventListener('click', async () => {
+    const el = c.querySelector(`[data-f="${b.dataset.c}"]`);
+    try { await navigator.clipboard.writeText(el.value); toast('복사했어요'); } catch(e) { el.focus(); el.select(); toast('선택했어요 — 길게 눌러 복사하세요'); }
+  });
+  $('.rs', c).addEventListener('click', () => {
+    const d = load(v.id); for (const f of F) delete d[f]; delete d.updated; store(v.id, d); fill(v); toast('초안으로 되돌렸어요');
+  });
+  for (const b of c.querySelectorAll('.tabs button')) b.addEventListener('click', () => {
+    for (const x of c.querySelectorAll('.tabs button')) x.setAttribute('aria-pressed', String(x === b));
+    const view = $('.view', c);
+    if (b.dataset.v === 'thumb') { const vid = $('video', view); if (vid) vid.pause(); view.dataset.keep = view.innerHTML; view.innerHTML = `<img src="${esc(v.thumb)}" alt="${esc(v.topic)} 썸네일">`; }
+    else if (view.dataset.keep) { view.innerHTML = view.dataset.keep; delete view.dataset.keep; }
+  });
+}
+fetch('videos.json?' + Date.now()).then(r => r.json()).then(list => {
+  VIDEOS = list.sort((a, b) => b.no - a.no);
+  $('#list').innerHTML = VIDEOS.map(card).join('');
+  for (const v of VIDEOS) { bind(v); fill(v); }
+  stat();
+}).catch(() => { $('#list').innerHTML = '<p class="note">목록을 불러오지 못했어요.</p>'; });
+}
+</script>
+</body>
+</html>
