@@ -5,7 +5,9 @@
 ## 0. 준비
 - 저장소: `joopjwi/joopjwi.github.io` (add_repo, access push) → 클론 (`/home/claude/jj`)
 - 상품 데이터와 이미지: 같은 저장소의 `media` 브랜치를 별도 폴더에 클론 (`git clone --depth 1 -b media ... /home/claude/media`)
-  - `media/products.json`의 `checkedAt` 날짜가 **오늘(한국시간)** 이 아니면 아무것도 만들지 말고 "오늘 데이터 갱신이 안 됐어요"라고 보고하고 끝낸다.
+  - `media/products.json`의 `checkedAt` 날짜가 **오늘(한국시간)** 이 아니면: GitHub 예약 실행이 3~6시간씩 밀리므로(12/17~) 직접 갱신을 실행한다 (대표 승인 12/24):
+    `gh api -X POST repos/joopjwi/joopjwi.github.io/actions/workflows/update.yml/dispatches -f ref=main`
+    → 20초 간격으로 최대 10분 `git ls-remote ... media` 가 바뀌는지 보고, 바뀌면 media를 다시 클론해 `checkedAt`이 오늘인지 확인. 그래도 오늘이 아니거나 실행이 실패하면 아무것도 만들지 말고 이유를 보고하고 끝낸다.
   - 오늘 릴스가 이미 있으면(`site/data/reels/<오늘>.json` 존재) 중복 제작하지 말고 끝낸다.
 
 ## 0-1. 성과 분석 → 오늘 기획에 반영 (매일, 상품 고르기 전에)
