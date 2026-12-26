@@ -1,9 +1,9 @@
 {
  "apiVersion": 1,
  "status": "ok",
- "dataDate": "2026-12-26",
- "lastSuccessAt": "2026-12-26T09:33:23+09:00",
- "lastAttemptAt": "2026-12-26T09:33:23+09:00",
+ "dataDate": "2026-12-27",
+ "lastSuccessAt": "2026-12-27T07:26:50+09:00",
+ "lastAttemptAt": "2026-12-27T07:26:50+09:00",
  "apiCalls": 15,
  "error": null
 }
