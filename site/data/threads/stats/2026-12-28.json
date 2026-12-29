@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-28",
+ "measuredAt": "2026-12-29 13:02",
+ "postCount": 4,
+ "total": {
+  "views": 21,
+  "likes": 0,
+  "replies": 2,
+  "reposts": 0,
+  "quotes": 0,
+  "shares": 0
+ },
+ "followers": 21,
+ "profileViews": 40,
+ "followersChange": 0,
+ "posts": [
+  {
+   "slot": "s1",
+   "time": "10:37",
+   "topic": "다이소",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 2,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "다이소는 구경만 하러 가는 곳인데 왜 나올땐 손이 무거워지지ㅠ\n공주는 5천원만 쓰려고 들어갓다가 늘 2만원 넘겨서 나옴ㅋㅋ\n스친들 다이소 가면 평균 얼마 쓰고 나와?\n금액만 슬쩍 남겨줘💸"
+  },
+  {
+   "slot": "s2",
+   "time": "12:17",
+   "topic": "마트·장보기",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 1,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "점심 뭐먹지 고민하다가 계란 특가 발견🥚\n공주가 찾은 오늘의 줍줍템 곰곰 1+등급 무항생제 특란\n어제 4,340원 → 오늘 3,770원\n스친이들 계란은 반숙파 vs 완숙파?\n궁금한 스친들 위해 이따 댓글에 남겨둘게"
+  },
+  {
+   "slot": "s3",
+   "time": "15:44",
+   "topic": "밈·유행어",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 3,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "월요일 오후 3시는 ㄹㅇ 시간이 안감ㅠㅠ\n심심해서 갑자기 스친들 MBTI가 궁금해짐\n공주는 댓글 달리면 신나는 극E ㅋㅋ\n알파벳 4개로만 남겨줘 같은 MBTI 스친 찾아갈게"
+  },
+  {
+   "slot": "s4",
+   "time": "22:07",
+   "topic": "골프",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 15,
+   "likes": 0,
+   "replies": 2,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "골프 스승님들 덕분에 요즘 연습장 가는게 재밋어짐⛳\n공주 새해 목표는 첫 필드 나가보기!\n골프 치는 스친이들 배우고 몇달만에 필드 나갓어?\n숫자만 알려주고 \"공주님 굿샷\" 남겨주면 맞팔하러 갈게🌙"
+  }
+ ]
+}
