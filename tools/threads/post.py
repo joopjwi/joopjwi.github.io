@@ -89,8 +89,12 @@ def dedupe(token, dry):
         for ts, pid in items[1:]:
             print(f"중복 글 삭제: {pid} ({ts:%H:%M}) {text[:20]}...")
             if not dry:
-                req = urllib.request.Request(f"{API}/v1.0/{pid}?access_token={token}", method="DELETE")
-                print(json.loads(urllib.request.urlopen(req, timeout=30).read()))
+                req = urllib.request.Request(f"{API}/v1.0/{pid}?access_token={urllib.parse.quote(token)}",
+                                             method="DELETE")
+                try:
+                    print(json.loads(urllib.request.urlopen(req, timeout=30).read()))
+                except urllib.error.HTTPError as e:
+                    print("삭제 실패:", e.code, e.read().decode("utf-8", "replace"))
 
 
 def publish(uid, token, params):
