@@ -12,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "day(하루 글 예약) / due(밀린 글) / s1~s8 / custom"
+        description: "day(하루 글 예약) / due(밀린 글) / dedupe(같은 글 중복 삭제) / s1~s8 / custom"
         type: choice
-        options: [day, due, s1, s2, s3, s4, s5, s6, s7, s8, custom]
+        options: [day, due, dedupe, s1, s2, s3, s4, s5, s6, s7, s8, custom]
         default: day
       dry_run:
         description: "테스트만 (게시하지 않고 토큰·문구만 확인)"

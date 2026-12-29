@@ -54,6 +54,45 @@ def won(n):
     return f"{n:,}원"
 
 
+def save_log(log, msg):
+    """게시 기록을 바로 저장·push (링크 댓글을 기다리는 동안 due 가 같은 글을 또 올리지 않게)."""
+    log_path = OUT / "posted.json"
+    OUT.mkdir(parents=True, exist_ok=True)
+    log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+    for cmd in (["git", "config", "user.name", "joopjwi-bot"],
+                ["git", "config", "user.email", "actions@users.noreply.github.com"],
+                ["git", "add", str(log_path)], ["git", "commit", "-q", "-m", msg]):
+        subprocess.run(cmd, cwd=ROOT)
+    for _ in range(3):
+        if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT).returncode == 0 and \
+                subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
+            return
+        time.sleep(5)
+
+
+def recent_texts(token, hours=20):
+    """최근에 올린 내 글 본문 (같은 글 두 번 올리기 방지)."""
+    r = call("GET", "/v1.0/me/threads", {"fields": "id,text,timestamp", "limit": 25, "access_token": token})
+    cut = datetime.now(timezone.utc) - timedelta(hours=hours)
+    out = {}
+    for x in r.get("data", []):
+        ts = datetime.strptime(x["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+        if ts >= cut and x.get("text"):
+            out.setdefault(x["text"].strip(), []).append((ts, x["id"]))
+    return out
+
+
+def dedupe(token, dry):
+    """오늘 같은 본문이 2개 이상이면 먼저 올린 것만 남기고 나머지를 지운다."""
+    for text, items in recent_texts(token).items():
+        items.sort()
+        for ts, pid in items[1:]:
+            print(f"중복 글 삭제: {pid} ({ts:%H:%M}) {text[:20]}...")
+            if not dry:
+                req = urllib.request.Request(f"{API}/v1.0/{pid}?access_token={token}", method="DELETE")
+                print(json.loads(urllib.request.urlopen(req, timeout=30).read()))
+
+
 def publish(uid, token, params):
     c = call("POST", f"/v1.0/{uid}/threads", {**params, "access_token": token})
     cid = c["id"]
@@ -76,6 +115,8 @@ def main():
     mode = os.environ["MODE"]
     if mode == "due":
         return run_due(token, uid, dry, now, today)
+    if mode == "dedupe":
+        return dedupe(token, dry)
     target = plan_time(today, mode, pull=not dry)  # 이 시각(한국시간)까지 기다렸다가 게시
     if target and not dry:
         h, m = map(int, target.split(":"))
@@ -177,8 +218,15 @@ def post_one(token, uid, dry, today, mode):
         print("DRY RUN: 게시하지 않음")
         return
 
+    if text.strip() in recent_texts(token):
+        print("같은 본문이 이미 올라가 있어 건너뜀 (중복 방지)")
+        return
     post_id = publish(uid, token, {"media_type": "TEXT", "text": text})
     print("본문 게시:", post_id)
+    log[key] = {"post": post_id, "reply": None, "permalink": None,
+                "productId": product["id"] if product else None, "name": product["name"] if product else None,
+                "replyPending": bool(reply)}
+    save_log(log, f"줍쥐 스레드 게시 {today} {mode} (본문)")
     reply_id = None
     if reply:
         wait = delay * 60 if product else 5
@@ -188,6 +236,8 @@ def post_one(token, uid, dry, today, mode):
         reply_id = publish(uid, token, {"media_type": "TEXT", "text": reply, "reply_to_id": post_id})
         print("댓글 게시:", reply_id)
     link = call("GET", f"/v1.0/{post_id}", {"fields": "permalink", "access_token": token}).get("permalink")
+    subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT)
+    log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
     log[key] = {"post": post_id, "reply": reply_id, "permalink": link,
                 "productId": product["id"] if product else None, "name": product["name"] if product else None}
     OUT.mkdir(parents=True, exist_ok=True)
