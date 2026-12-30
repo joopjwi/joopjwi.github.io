@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-29",
+ "measuredAt": "2026-12-30 11:17",
+ "postCount": 5,
+ "total": {
+  "views": 12,
+  "likes": 0,
+  "replies": 1,
+  "reposts": 0,
+  "quotes": 0,
+  "shares": 0
+ },
+ "followers": 21,
+ "profileViews": 53,
+ "followersChange": 0,
+ "posts": [
+  {
+   "slot": "s1",
+   "time": "09:48",
+   "topic": "연말·시즌",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 1,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "2026년 이제 진짜 3일 남앗대ㅠㅠ\n공주는 올해 한것도 없는데 벌써 연말이라니\n스친이들 올해 점수 매기면 몇 점이야?\n100점 만점에 숫자만 남겨줘 공주는 72점ㅋㅋ"
+  },
+  {
+   "slot": "s2",
+   "time": "12:46",
+   "topic": "카페·디저트",
+   "format": null,
+   "test": false,
+   "product": true,
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "점심 먹고 달달한거 땡기는 시간🍌\n공주가 찾은 오늘의 줍줍템 바나나맛우유\n어제 8,670원 → 오늘 8,260원\n스친들은 바나나우유파 vs 딸기우유파?\n궁금한 스친이들 이따 댓글에 남겨둘게"
+  },
+  {
+   "slot": "s3",
+   "time": "16:23",
+   "topic": "여행·주말 나들이",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 2,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "새해 첫날 해돋이 보러 갈까 고민중🌅\n근데 새벽에 일어날 자신이 1도 없음ㅋㅋ\n스친들은 해돋이 직관파 vs 집에서 영상으로 보는파?\n한 글자로 답해줘 직 / 집"
+  },
+  {
+   "slot": "s4",
+   "time": "19:34",
+   "topic": "자동차·운전",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 7,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "퇴근길에 차 타면 핸들이 ㄹㅇ 얼음장이야🥶\n히터 나올때까지 손 비비면서 기다리는중ㅋㅋ\n운전하는 스친이들 겨울에 예열 하고 출발해?\n한다 ㅇ / 안한다 ㄴ 로 알려줘"
+  },
+  {
+   "slot": "s5",
+   "time": "22:41",
+   "topic": "일상 공감",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 1,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "화요일 밤인데 벌써 금요일 같은 기분은 뭐지ㅋㅋ\n연말이라 그런가 하루가 순삭임\n같이 올해 마무리할 스친 구함!\n댓글에 '공주님 올해 수고햇어요' 남겨주면 맞팔하러 갈게🌙"
+  }
+ ]
+}
