@@ -7,93 +7,11 @@
  "maxPrice": 50000,
  "currency": "KRW",
  "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 updatedAt 기준이며 쿠팡에서 바뀔 수 있음. 이미지 저작권은 판매자에게 있음.",
- "selection": "auto",
+ "selection": "curated",
  "count": 5,
  "items": [
   {
    "rank": 1,
-   "productId": "8258156663",
-   "productName": "순창샘물 생수 무라벨, 24개, 1L",
-   "price": 9960,
-   "imageUrl": "https://ads-partners.coupang.com/image1/j-S8fhL3_Xre_kVTj5SBBEp0kPmBx4aMZDFFx4IAKX0kfRbUeFJ8VsSrr0u3cnDKDfn5RQnTcS83I29Yjp_4j7OnjN5iy2WTFZyuwaHHc6masnskn5oybWcZBKsREP_XYucpdOHpU56hh19r-XmuIVIWhPky4BkqM5Qb-13sZc4L60rrNMvDpx0_LqnlqoHQK2opinQpuK9xBqVcHZZbMpEDA9a8Za6FquDZuyIw8oek1v05FXZmJEzusujAhZCJIdymEz6PiCATKeYeob-VAvFVAXevEuFMaYWe7PdZZDywzJvhPSh8B8zdKSbqRQfUcE8Flohtb3gbpCVv1zpkGXNFwek-RF8i6llvcl7j0xe0AQ8IxPV29BUjyyULzvRes1xEOlWwNV2gj5Nb2FOadm9x9DcAVhgqybcMPRny2kT0jlBnD7LQBYwdUpw4M4prv3rDtgoUv5kEH1cI66KQN_tUS94VKn_WaF3hmjHLu--9yDaX6dBixVjZS0OGaDZSv8M6sv5wG8Q36VY=",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8258156663&itemId=28888286012&vendorItemId=95820948842&traceid=V0-153-3bc387aea35ddac1&clickBeacon=4f702df0-0632-11f2-8649-8fe1f39013c2%7E3&requestid=20270102072555237012817502&token=31850C%7CMIXED&pt=1&slot=6",
-   "category": "곳간 먹거리",
-   "updatedAt": "2027-01-02T07:25:54+09:00",
-   "overallRank": 2,
-   "subCategory": "생수",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 6,
-    "keyword": "생수",
-    "joopjwiScore": 1.45
-   },
-   "price_history": {
-    "previousPrice": 9960,
-    "previousPriceDate": "2027-01-01",
-    "dropPercent": 0,
-    "recentHighPrice": 19920,
-    "offPercent": 50
-   },
-   "tags": [
-    "매일 쓰는 템",
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 2,
-   "productId": "7689270513",
-   "productName": "탐사 샘물",
-   "price": 5990,
-   "imageUrl": "https://ads-partners.coupang.com/image1/tGifj6GFqpb38g47tFkBgKxt_RYSOwyrL4l6nzz0pxI5sxghIaT5sB_iCG8lbLyu1ITjBJ16IulRBbunYECwtpJ7YuPCNL-exHTQBfx1bhu13r4UmV2x0FM7kVnEkHYNdAZTQ_DDRjXxVh7NR3e7S-Lnf8VCioHSg_hTYYuP4DKQnqKQTwpt4P4UH1vyeCx7NRMuWRfNZjncOCZsiT457N8XKKMhYaloeovLhRlNGWVPk9ANJDvz9Qkp_ufyFJRumdQw-d_3FUVwvk2krd6YGqOACAZQfdutg3An-ZV4AOFHqDp6v8fAJDKzg6CZM_AIjh61R-xqWtYinl0Duvj7uXfdpENvsG2ilrLWRSzmco3TiOEFvGBBee-EfKOEh0duuP-JGtKM7iGenQqP6QefJ7tPFuFy14UcSi1giZX6OyiogE2ez7cMPY9HFkjbA3zWQU3125EdDpAx5l13WfUkhlp500ONWvpNJOwTvwZ6R6opdxqsOJ7s1PnRnnkBKReyrfw2bM05soCkkjQ0mgq9VKXp",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7689270513&itemId=20877904723&vendorItemId=87945140904&traceid=V0-153-6080a97a4592b297&requestid=20270102072555237012817502&token=31850C%7CMIXED&pt=0&slot=10",
-   "category": "곳간 먹거리",
-   "updatedAt": "2027-01-02T07:25:54+09:00",
-   "overallRank": 3,
-   "subCategory": "생수",
-   "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
-    "shippingFee": null
-   },
-   "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 10,
-    "keyword": "생수",
-    "joopjwiScore": 1.41
-   },
-   "price_history": {
-    "previousPrice": 15990,
-    "previousPriceDate": "2027-01-01",
-    "dropPercent": 63,
-    "recentHighPrice": 15990,
-    "offPercent": 63
-   },
-   "tags": [
-    "매일 쓰는 템",
-    "만원 이하"
-   ],
-   "validation": {
-    "price": "ok",
-    "affiliateUrl": "ok",
-    "image": "ok",
-    "imageReuseRights": "unverified",
-    "stock": "unverified"
-   }
-  },
-  {
-   "rank": 3,
    "productId": "7951153048",
    "productName": "물빠짐 과일 야채 그릇 접시 스탠드 깔때기 주방 인테리어 소품 디자인 아이디어 상품, 1개",
    "price": 3900,
@@ -120,6 +38,87 @@
     "dropPercent": 43,
     "recentHighPrice": 6900,
     "offPercent": 43
+   },
+   "tags": [
+    "궁금한 템",
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 2,
+   "productId": "9389565227",
+   "productName": "불곰하사 파스형 쏘핫 붙이는 핫팩 50g",
+   "price": 8990,
+   "imageUrl": "https://image9.coupangcdn.com/image/retail/images/342776865001164-0bd4a37c-58d1-4ea1-9979-9ee8c09a24bd.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9389565227&itemId=28078584977&vendorItemId=3378631126&traceid=V0-113-bd60194d41df370f&pt=0&slot=10",
+   "category": "곳간 살림",
+   "updatedAt": "2027-01-02T07:25:54+09:00",
+   "overallRank": 22,
+   "subCategory": "홈인테리어",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_best_category",
+    "coupangRank": 10,
+    "keyword": null,
+    "joopjwiScore": 1.21
+   },
+   "price_history": {
+    "previousPrice": 16620,
+    "previousPriceDate": "2027-01-01",
+    "dropPercent": 46,
+    "recentHighPrice": 16620,
+    "offPercent": 46
+   },
+   "tags": [
+    "만원 이하"
+   ],
+   "validation": {
+    "price": "ok",
+    "affiliateUrl": "ok",
+    "image": "ok",
+    "imageReuseRights": "unverified",
+    "stock": "unverified"
+   }
+  },
+  {
+   "rank": 3,
+   "productId": "8508532070",
+   "productName": "피닉스 김서림방지 안티포그액 PNA-500 스펀지형",
+   "price": 5000,
+   "imageUrl": "https://ads-partners.coupang.com/image1/0bYln7yCkEFYbvwo0a94OLXfbXaHIYeS11QoevMeDpJ0LGZMPm8s1klXTy8d4UwhtYo6D13tH6UY-THID82htB9GMAC_gylKUWBp076RTd26VPha9IPWHDDIeRGcx61Fj827YlsffBBUUpBuvRNxoui0hysX5HcI-EpmlD2IceCPql3lEXmQ3gYc4uxueOrBXUpBmzK_xNnggr0yX_shDVVdGDED_5-3-RCzB7k2DcKa_XH4VWfkUIDc9KNIcHfvO6LIKZWCJHOc4V9Lz1Ua8PuBtMGlhT4Xfav4dLAKQDRjuWngZu2q7hgDVEtr9-inHEoFd2Yk5NTHV-yaX7oyYW9iFYEUdOxXgnRaXVykf2US8l9flVPfd94nON1hYyE6ky1Lqvbp1L_8syXEBJba-o4wWgBINreMUu7HN3E_YAIS4XWBoGbdfS1SiuGy0I2GBvdNnFdoxkFZP6akwBRR6go8fItRIL2NiN8jX_tNLtGsSwUn8MNtWsC8VQDqjuw7TKAMfU9gBJy-dms1",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8508532070&itemId=15456067413&vendorItemId=3199285771&traceid=V0-153-841be45e3b493412&requestid=20270102072602657153222074&token=31850C%7CGM&pt=0&slot=4",
+   "category": "신기한템",
+   "updatedAt": "2027-01-02T07:25:54+09:00",
+   "overallRank": 77,
+   "subCategory": "살림 꿀템",
+   "shipping": {
+    "isRocket": true,
+    "isFreeShipping": false,
+    "shippingFee": null
+   },
+   "popularity": {
+    "source": "coupang_keyword_search",
+    "coupangRank": 4,
+    "keyword": "살림 꿀템",
+    "joopjwiScore": 1.07
+   },
+   "price_history": {
+    "previousPrice": 5000,
+    "previousPriceDate": "2026-12-29",
+    "dropPercent": 0,
+    "recentHighPrice": null,
+    "offPercent": 0
    },
    "tags": [
     "궁금한 템",
@@ -176,15 +175,15 @@
   },
   {
    "rank": 5,
-   "productId": "8633922167",
-   "productName": "코멧 더 포켓 미니 물티슈",
-   "price": 3110,
-   "imageUrl": "https://ads-partners.coupang.com/image1/uBGnYxsOcC34wFU9uAZA7Z5UH9Ls52t2L1D3EPw_UstRHRo2Hb7CigW4dGLhMzSDg1JERqDP4fivL8PdvhlRAEouVwk8M6G_NGE7yPMEz-N6duHpRWiFh3L4nR8SQfnK3IpOpp8WUD297sDVDgPuFIMSKqAw7rbesCXKY-Bds5pP7cizLKNV7eAumXHiyZ2i9bxC48clnSQcNfs6rYYRMwE3MZCA_J4HssAWKj20N99hdihwSYrshs9oPtJfA9SRMp8sUL9qxA-UHEdjtmOH9E2beyIr8dKqJCBy2omVEsFZb1RNBotnRluNxax9ufFvndvoh0bni1Fr5I3bkzaH0gmy_l-HZwbU6XeRDlI7pZtF2UYB77BBcx6yEVsFQGaoWyVelPD3NStgU7wpFBigH72Vjr2AMZzLngUPQUcWU_JYnPSx5WLTo83OO_9Y9Q8NM8TxPmSkHbPGSMzIUqUnWyqPSNwCiAyuOkJrXlYqkZmZjERgW4cUbsK7ENq4Z1Up9XCyWBBmGz4gT_FVH_W_RpE=",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8633922167&itemId=25050009539&vendorItemId=92054477728&traceid=V0-153-2f9c7788f1614322&requestid=20270102072602657153222074&token=31850C%7CGM&pt=0&slot=2",
-   "category": "신기한템",
+   "productId": "7689270513",
+   "productName": "탐사 샘물",
+   "price": 5990,
+   "imageUrl": "https://ads-partners.coupang.com/image1/tGifj6GFqpb38g47tFkBgKxt_RYSOwyrL4l6nzz0pxI5sxghIaT5sB_iCG8lbLyu1ITjBJ16IulRBbunYECwtpJ7YuPCNL-exHTQBfx1bhu13r4UmV2x0FM7kVnEkHYNdAZTQ_DDRjXxVh7NR3e7S-Lnf8VCioHSg_hTYYuP4DKQnqKQTwpt4P4UH1vyeCx7NRMuWRfNZjncOCZsiT457N8XKKMhYaloeovLhRlNGWVPk9ANJDvz9Qkp_ufyFJRumdQw-d_3FUVwvk2krd6YGqOACAZQfdutg3An-ZV4AOFHqDp6v8fAJDKzg6CZM_AIjh61R-xqWtYinl0Duvj7uXfdpENvsG2ilrLWRSzmco3TiOEFvGBBee-EfKOEh0duuP-JGtKM7iGenQqP6QefJ7tPFuFy14UcSi1giZX6OyiogE2ez7cMPY9HFkjbA3zWQU3125EdDpAx5l13WfUkhlp500ONWvpNJOwTvwZ6R6opdxqsOJ7s1PnRnnkBKReyrfw2bM05soCkkjQ0mgq9VKXp",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7689270513&itemId=20877904723&vendorItemId=87945140904&traceid=V0-153-6080a97a4592b297&requestid=20270102072555237012817502&token=31850C%7CMIXED&pt=0&slot=10",
+   "category": "곳간 먹거리",
    "updatedAt": "2027-01-02T07:25:54+09:00",
-   "overallRank": 14,
-   "subCategory": "살림 꿀템",
+   "overallRank": 3,
+   "subCategory": "생수",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -192,19 +191,19 @@
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 2,
-    "keyword": "살림 꿀템",
-    "joopjwiScore": 1.29
+    "coupangRank": 10,
+    "keyword": "생수",
+    "joopjwiScore": 1.41
    },
    "price_history": {
-    "previousPrice": 3890,
-    "previousPriceDate": "2026-12-29",
-    "dropPercent": 20,
-    "recentHighPrice": 3890,
-    "offPercent": 20
+    "previousPrice": 15990,
+    "previousPriceDate": "2027-01-01",
+    "dropPercent": 63,
+    "recentHighPrice": 15990,
+    "offPercent": 63
    },
    "tags": [
-    "궁금한 템",
+    "매일 쓰는 템",
     "만원 이하"
    ],
    "validation": {
