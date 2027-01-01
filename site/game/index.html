@@ -30,16 +30,17 @@ main{max-width:1180px;margin:auto;padding:22px 16px 60px;display:grid;gap:32px}
 #rank b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rank .top{background:var(--red);color:#fff;height:54px}#rank .top i{background:#b51f12}#rank .top .num{font-size:30px}
 #txt{width:100%;height:220px;font-size:16px}#txt[hidden]{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar button{flex:none}.bar h1{font-size:clamp(28px,8.6vw,38px)}#lock{margin:6px 0}
 #pin{height:44px;width:130px;border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:0 12px}[hidden]{display:none!important}
 .view .edit{display:none}.view .c select,.view .pay{pointer-events:none}.view .h input[type=text]{border-color:transparent}
 .sum{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-top:6px}
 </style>
 <section class="side">
-<h1>커플 게임 기록판</h1>
+<div class="bar"><h1>커플 게임 기록판</h1><button type="button" id="open">수정</button></div>
+<form id="lock" class="row"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="비밀번호" aria-label="수정 비밀번호" hidden><button id="go" hidden>확인</button><span class="note" id="why" role="status"></span></form>
 <p class="sum"><span id="prog"></span><span id="paid"></span></p>
 <ol id="rank" aria-live="polite"></ol>
 <div class="row"><button id="copy">순위 복사</button><span class="note" id="copied" role="status"></span></div><textarea id="txt" aria-label="순위 글" readonly hidden></textarea>
-<form id="lock" class="row"><button type="button" id="open">점수 입력하기</button><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="비밀번호" aria-label="입력 비밀번호" hidden><button id="go" hidden>확인</button><span class="note" id="why" role="status"></span></form>
 <p class="note" id="state">불러오는 중</p>
 </section>
 <div>
@@ -145,7 +146,7 @@ $('copy').onclick=async()=>{const S=on().map(t=>({t,p:total(t)})).sort((a,b)=>b.
   catch{$('txt').hidden=false;$('txt').value=x;$('txt').select();$('copied').textContent='아래 글을 길게 눌러 복사하세요.'}};
 $('add').onclick=()=>put('cfg_teams',nT()+1);
 const why=t=>$('why').textContent=t;
-function mode(){document.body.className=pin?'':'view';$('open').textContent=pin?'입력 끝내기':'점수 입력하기';$('open').hidden=false;$('pin').hidden=$('go').hidden=true;sig='';paint()}
+function mode(){document.body.className=pin?'':'view';$('open').textContent=pin?'수정 끝':'수정';$('open').hidden=false;$('pin').hidden=$('go').hidden=true;sig='';paint()}
 function lock(){pin='';try{localStorage.removeItem('pin')}catch{}mode()}
 $('open').onclick=()=>{why('');if(pin)return lock();$('open').hidden=true;$('pin').hidden=$('go').hidden=false;$('pin').focus()};
 $('lock').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim();if(!p)return;why('확인 중');
