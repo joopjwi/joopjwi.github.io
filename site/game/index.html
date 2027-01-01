@@ -69,10 +69,14 @@ input::placeholder{color:var(--mute);opacity:1;font-weight:400}
 .set{margin-top:30px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 #games{list-style:none;margin:10px 0 0;padding:0}
 #games li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,auto);gap:8px;align-items:center;min-height:46px;padding:6px 12px 6px 6px;border-radius:8px;background:var(--card);margin-bottom:4px}
+#games .grip{display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;background:none;color:var(--ink);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#games .grip::before{content:"";width:20px;height:14px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
+body:not(.view) #games li{grid-template-columns:30px minmax(0,1fr) minmax(0,auto) 44px;padding:2px 4px 2px 6px}
+#games .drag{position:relative;z-index:2;box-shadow:0 6px 18px #0006;outline:3px solid var(--blue)}
 #games .num{font-size:22px;text-align:center}#games b,#games span{overflow-wrap:anywhere}#games .no{font-weight:400;color:var(--mute)}
 #join button{background:var(--card);color:var(--mute);text-decoration:line-through;padding:0 12px}#join button[aria-pressed=true]{background:var(--ink);color:var(--bg);text-decoration:none}
 </style>
-<section class="set"><h2>게임 목록</h2><p class="note">커플팀 칸에 적은 게임이 번호순으로 모여요.</p><ol id="games"></ol></section>
+<section class="set"><h2>게임 목록</h2><p class="note">커플팀 칸에 적은 게임이 번호순으로 모여요.<span class="edit"> 오른쪽 손잡이를 끌면 순서가 바뀌고, 넣은 점수는 그대로 따라가요.</span></p><ol id="games"></ol></section>
 <section class="set edit"><h2>참가 팀</h2><p class="note">누르면 빠지고, 다시 누르면 기록 그대로 돌아와요.</p><div class="row" id="join"></div>
 <div class="row"><button id="add">팀 추가</button></div></section>
 </div></main>
@@ -95,7 +99,8 @@ const mem=t=>val('m_'+t,BASE[t-1]??'');
 const name=t=>val('n_'+t,'').trim()||mem(t).trim()||t+'번 팀';
 const rk=(t,g)=>val('r_'+t+'_'+g,0);
 // 게임 번호 = 준비한 팀 번호. 빠진 팀의 게임도 등수가 있으면 남긴다.
-const gs=()=>all().filter(g=>!val('off_'+g,false)||all().some(t=>rk(t,g)));
+const ord=()=>String(val('cfg_order','')).split(',').map(Number).filter(Boolean);
+const gs=()=>{const o=ord(),at=g=>{const i=o.indexOf(g);return i<0?100+g:i};return all().filter(g=>!val('off_'+g,false)||all().some(t=>rk(t,g))).sort((a,b)=>at(a)-at(b))};
 const no=g=>gs().indexOf(g)+1,gn=g=>val('g_'+g,'').trim();
 const total=t=>gs().reduce((s,g)=>s+P[rk(t,g)],0);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -109,6 +114,23 @@ async function flush(k,retry){
     if(e!=='bad'&&e!=='locked'&&!retry){setTimeout(()=>flush(k,1),900);return}
     state('저장이 안 됐어요. 이 폰에는 남아 있고, 연결되면 다시 저장할게요.');return}
   busy[k]=0;if(dirty[k])flush(k)}
+// 게임 순서: 끄는 줄은 그대로 두고 이웃 줄을 옮긴다 (아이폰에서 터치가 끊기지 않게)
+let drag=null;
+const saveOrder=v=>{const n=[...v,...ord().filter(g=>!v.includes(g))].join();if(n!==val('cfg_order',''))put('cfg_order',n);else paint()};
+function grab(e,l){
+  if(drag||e.button)return;e.preventDefault();
+  const was=gs().join(),y0=e.pageY,o0=l.offsetTop,id=e.pointerId;drag=l;l.classList.add('drag');
+  const mv=x=>{if(x.pointerId!==id)return;const y=o0+x.pageY-y0;
+    for(let p;(p=l.previousElementSibling)&&y<p.offsetTop+p.offsetHeight/2;)l.after(p);
+    for(let n;(n=l.nextElementSibling)&&y+l.offsetHeight>n.offsetTop+n.offsetHeight/2;)l.before(n);
+    l.style.transform=`translateY(${y-l.offsetTop}px)`;
+    [...$('games').children].forEach((c,i)=>c.firstChild.textContent=i+1)};
+  const up=x=>{if(x.pointerId!==id)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+    const v=[...$('games').children].map(c=>+c.dataset.g);drag=null;
+    if(x.type==='pointerup'&&v.join()!==was)saveOrder(v);else paint()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+function nudge(e,g){const d={ArrowUp:-1,ArrowDown:1}[e.key];if(!d)return;e.preventDefault();const v=gs(),i=v.indexOf(g),j=i+d;if(j<0||j>=v.length)return;
+  [v[i],v[j]]=[v[j],v[i]];saveOrder(v);document.querySelector(`#games [data-g="${g}"] .grip`)?.focus()}
 const state=s=>$('state').textContent=s;
 function field(k,ph,cls,lab){const i=el('input',cls);i.readOnly=!pin;i.type='text';i.id=k;i.placeholder=ph;i.setAttribute('aria-label',lab);i.maxLength=20;i.autocomplete='off';i.oninput=()=>put(k,i.value);return i}
 function build(){
@@ -129,7 +151,8 @@ function paint(){
   for(const t of T){set($('n_'+t),val('n_'+t,''));set($('m_'+t),mem(t));$('p_'+t).checked=!!val('p_'+t,false);$('s_'+t).textContent=total(t)+'점';
     for(const g of G){const x=$('r_'+t+'_'+g),r=rk(t,g);x.value=r;x.parentNode.className='c r'+r;x.previousSibling.textContent=r?r+'등':'–';x.setAttribute('aria-label',name(t)+' '+(gn(g)||no(g)+'번 게임')+' 등수')}}
   for(const t of T)set($('g_'+t),val('g_'+t,''));
-  $('games').replaceChildren(...G.map(g=>{const l=el('li');l.append(el('span','num',no(g)),el('b',gn(g)?'':'no',gn(g)||'아직 안 적었어요'),el('span','note',name(g)));return l}));
+  if(!drag)$('games').replaceChildren(...G.map(g=>{const l=el('li');l.dataset.g=g;l.append(el('span','num',no(g)),el('b',gn(g)?'':'no',gn(g)||'아직 안 적었어요'),el('span','note',name(g)));
+    if(pin){const h=el('button','grip');h.type='button';h.setAttribute('aria-label',(gn(g)||name(g)+' 게임')+' 순서 바꾸기, 위아래 화살표로도 이동');h.onpointerdown=e=>grab(e,l);h.onkeydown=e=>nudge(e,g);l.append(h)}return l}));
   const S=T.map(t=>({t,p:total(t)})).sort((a,b)=>b.p-a.p||a.t-b.t),max=S[0]?.p||0;
   $('rank').replaceChildren(...S.map(o=>{const r=1+S.filter(q=>q.p>o.p).length,l=el('li',max&&r===1?'top':''),i=el('i');i.style.width=(max?o.p/max*100:0)+'%';
     l.append(i,el('span','num',max?r:'–'),el('b','',name(o.t)),el('span','num',o.p+'점'));return l}));
