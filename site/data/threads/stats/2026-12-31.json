@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-31",
+ "measuredAt": "2027-01-01 11:13",
+ "postCount": 5,
+ "total": {
+  "views": 17,
+  "likes": 1,
+  "replies": 1,
+  "reposts": 0,
+  "quotes": 0,
+  "shares": 0
+ },
+ "followers": 21,
+ "profileViews": 33,
+ "followersChange": 0,
+ "posts": [
+  {
+   "slot": "s1",
+   "time": "11:24",
+   "topic": "날씨",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 3,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "올해 마지막날인데 곳곳에 눈이랑 비 온대ㅠㅠ\n밤부터는 기온도 뚝 떨어진다니까 스친들 우산이랑 목도리 꼭 챙겨\n나는 눈 오면 아직도 설레는데 스친이들은?\n설렘 / 귀찮음 한 단어로 골라줘❄️"
+  },
+  {
+   "slot": "s2",
+   "time": "13:41",
+   "topic": "자취·살림",
+   "format": null,
+   "test": false,
+   "product": true,
+   "views": 5,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "냉동실에 대패 우삼겹 쟁여두면 ㄹㅇ 마음이 든든함🥩\n귀찮은날엔 숙주 넣고 볶아먹는게 최애ㅋㅋ\n스친이들은 우삼겹 구워먹는파야 볶아먹는파야?\n구이 / 볶음 댓글로 알려줘"
+  },
+  {
+   "slot": "s3",
+   "time": "17:08",
+   "topic": "당구",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 4,
+   "likes": 1,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "당구장 한판 치고 싶어지는 목요일 저녁🎱\n근데 당구장 가면 짜장면 시켜먹는거 국룰 아님?\n공주는 당구보다 짜장면 먹으러 가는 사람임ㅋㅋ\n스친들 인정하면 ㅇㅈ 아니면 ㄴㅇㅈ"
+  },
+  {
+   "slot": "s4",
+   "time": "20:17",
+   "topic": "연말·시즌",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 3,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "올해 마지막밤은 카운트다운 기다리면서 귤 까먹는중🍊\n공주는 손 노래질때까지 먹는 스타일ㅋㅋ\n스친이들은 앉은자리에서 몇개까지 먹어봣어?\n숫자만 남겨줘 공주 기록 깰 사람 구함"
+  },
+  {
+   "slot": "s5",
+   "time": "23:27",
+   "topic": "골프",
+   "format": null,
+   "test": false,
+   "product": false,
+   "views": 2,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "text": "이제 곧 2027년이야🎉\n공주 새해 소원 1순위는 첫 필드에서 공 안잃어버리기ㅋㅋ\n골프 치는 스친이들 내년 목표 타수 숫자로만 알려줘\n같이 새해 맞는 스친 구함! '공주님 해피뉴이어' 남기면 맞팔하러 갈게🌙"
+  }
+ ]
+}
