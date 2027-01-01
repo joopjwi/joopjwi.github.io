@@ -47,6 +47,7 @@ main{max-width:1180px;margin:auto;padding:22px 16px 60px;display:grid;gap:32px}
 <style>
 .pts{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}.pts span{padding:4px 12px;border-radius:7px;font-weight:700;background:var(--card)}
 .pts .r1,.c.r1{background:var(--red);color:#fff}.pts .r2,.c.r2{background:var(--blue);color:#fff}.pts .r3,.c.r3{background:var(--teal);color:#fff}
+.pts .bp{background:var(--ink);color:var(--bg)}
 .t{background:var(--card);border-radius:14px;padding:10px 12px 12px;margin-bottom:10px}
 .h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;align-items:center}
 .h input[type=text]{width:100%;border:0;background:none;height:44px;padding:0;border-bottom:2px dashed var(--mute);border-radius:0}
@@ -60,12 +61,11 @@ input::placeholder{color:var(--mute);opacity:1;font-weight:400}
 .c small{display:block;font-size:13px;line-height:1;padding-top:7px;opacity:.85}.c b{font-size:16px;line-height:1.5;white-space:nowrap}
 .c select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .c.bo{outline:2px dashed var(--ink);outline-offset:-2px}.c.bo.has{background:var(--ink);color:var(--bg)}.c.bo:focus-within{outline:3px solid var(--blue)}
-.c.bo input{width:100%;height:30px;padding:0;border:0;background:none;text-align:center;font-weight:700;font-size:16px;outline:0}.view .c.bo{pointer-events:none}.c.bo.has input::placeholder{color:inherit}
+button.c{width:100%;padding:0;min-height:0;color:inherit;font-weight:400}button.c:disabled{opacity:1;cursor:default}
 #dup{font-weight:700;margin-bottom:10px}#dup:empty{display:none}
 </style>
 <h2>게임별 등수</h2>
-<div class="pts"><span class="r1">1등 10점</span><span class="r2">2등 5점</span><span class="r3">3등 3점</span></div>
-<p class="note edit" style="margin:-6px 0 12px">보너스 칸에는 점수를 숫자로 바로 적어요.</p>
+<div class="pts"><span class="r1">1등 10점</span><span class="r2">2등 5점</span><span class="r3">3등 3점</span><span class="bp">보너스 2점</span></div>
 <p id="dup" role="status"></p>
 <div id="teams"></div>
 <style>
@@ -106,10 +106,10 @@ const rk=(t,g)=>val('r_'+t+'_'+g,0);
 const ord=()=>String(val('cfg_order','')).split(',').map(Number).filter(Boolean);
 const gs=()=>{const o=ord(),at=g=>{const i=o.indexOf(g);return i<0?100+g:i};return all().filter(g=>!val('off_'+g,false)||all().some(t=>rk(t,g))).sort((a,b)=>at(a)-at(b))};
 const no=g=>gs().indexOf(g)+1,gn=g=>val('g_'+g,'').trim();
-const bo=t=>+val('b_'+t,0)||0;
+const bo=t=>val('b_'+t,0)?2:0; // 보너스는 2점
 const total=t=>gs().reduce((s,g)=>s+P[rk(t,g)],bo(t));
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function put(k,v){V[k]=v;dirty[k]=1;keep();paint();clearTimeout(put[k]);put[k]=setTimeout(()=>flush(k),/^[nmgb]_/.test(k)?500:0)}
+function put(k,v){V[k]=v;dirty[k]=1;keep();paint();clearTimeout(put[k]);put[k]=setTimeout(()=>flush(k),/^[nmg]_/.test(k)?500:0)}
 async function flush(k,retry){
   if(!pin||!ready||busy[k]||!dirty[k])return;
   busy[k]=1;delete dirty[k];
@@ -148,8 +148,7 @@ function build(){
     g.append(...gs().map(n=>{const b=el('label','c'),x=el('select');x.id='r_'+t+'_'+n;x.disabled=!pin;
       ['등수 없음','1등 (10점)','2등 (5점)','3등 (3점)'].forEach((o,i)=>x.add(new Option(o,i)));
       x.onchange=()=>put(x.id,+x.value);b.append(el('small','',no(n)),el('b'),x);return b}));
-    const z=el('label','c bo'),y=el('input');y.type='text';y.inputMode='numeric';y.id='b_'+t;y.maxLength=3;y.placeholder='–';y.autocomplete='off';y.readOnly=!pin;
-    y.oninput=()=>{y.value=y.value.replace(/\D/g,'');put(y.id,+y.value||0)};y.onfocus=()=>y.select();z.append(el('small','','보너스'),y);g.append(z);
+    const z=el('button','c bo');z.type='button';z.id='b_'+t;z.disabled=!pin;z.onclick=()=>put(z.id,bo(t)?0:2);z.append(el('small','','보너스'),el('b'));g.append(z);
     c.append(h,g);return c}));
 }
 function set(i,v){if(i&&document.activeElement!==i&&i.value!==v)i.value=v}
@@ -160,7 +159,7 @@ function paint(){
   for(const t of T)set($('g_'+t),val('g_'+t,''));
   if(!drag)$('games').replaceChildren(...G.map(g=>{const l=el('li');l.dataset.g=g;l.append(el('span','num',no(g)),el('b',gn(g)?'':'no',gn(g)||'아직 안 적었어요'),el('span','note',name(g)));
     if(pin){const h=el('button','grip');h.type='button';h.setAttribute('aria-label',(gn(g)||name(g)+' 게임')+' 순서 바꾸기, 위아래 화살표로도 이동');h.onpointerdown=e=>grab(e,l);h.onkeydown=e=>nudge(e,g);l.append(h)}return l}));
-  for(const t of T){const y=$('b_'+t),v=bo(t);set(y,v?String(v):'');y.parentNode.classList.toggle('has',v>0);y.setAttribute('aria-label',name(t)+' 보너스 점수')}
+  for(const t of T){const y=$('b_'+t),v=bo(t);y.lastChild.textContent=v?'+2점':'–';y.classList.toggle('has',v>0);y.setAttribute('aria-pressed',v>0);y.setAttribute('aria-label',name(t)+' 보너스 2점')}
   $('bno').textContent=G.length+1;set($('g_0'),val('g_0',''));$('g_0').readOnly=!pin;
   const S=T.map(t=>({t,p:total(t)})).sort((a,b)=>b.p-a.p||a.t-b.t),max=S[0]?.p||0;
   $('rank').replaceChildren(...S.map(o=>{const r=1+S.filter(q=>q.p>o.p).length,l=el('li',max&&r===1?'top':''),i=el('i');i.style.width=(max?o.p/max*100:0)+'%';
