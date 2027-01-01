@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="커플 게임 기록판"><meta property="og:description" content="실시간 점수와 순위">
+<title>커플 게임 기록판</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd21f,#211b05);--ink:light-dark(#1b1605,#fff3c4);--card:light-dark(#fff,#332b0e);--cell:light-dark(#f6edcf,#4a3f18);--mute:light-dark(#6a5c26,#cdbd84);--red:#d92b1c;--blue:#1d4fd8;--teal:#0b7467}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,.num{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:38px}h2{font-size:26px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:0 16px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+button:disabled{opacity:.35}
+:focus-visible,.c:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:22px 16px 60px;display:grid;gap:32px}
+.note{font-size:14px;color:var(--mute)}
+@media(min-width:960px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.side{position:sticky;top:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#rank{list-style:none;margin:14px 0 8px;padding:0}
+#rank li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;height:40px;position:relative;padding:0 10px 0 6px;border-radius:8px;overflow:hidden;margin-bottom:4px;background:var(--card)}
+#rank i{position:absolute;inset:0 auto 0 0;background:var(--cell);transition:width .4s}
+#rank li>:not(i){position:relative}
+#rank .num{font-size:22px;text-align:center}
+#rank b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rank .top{background:var(--red);color:#fff;height:54px}#rank .top i{background:#b51f12}#rank .top .num{font-size:30px}
+#txt{width:100%;height:220px;font-size:16px}#txt[hidden]{display:none}
+#pin{height:44px;width:130px;border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:0 12px}[hidden]{display:none!important}
+.view .edit{display:none}.view .c select,.view .pay{pointer-events:none}.view .h input[type=text]{border-color:transparent}
+.sum{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-top:6px}
+</style>
+<section class="side">
+<h1>커플 게임 기록판</h1>
+<p class="sum"><span id="prog"></span><span id="paid"></span></p>
+<ol id="rank" aria-live="polite"></ol>
+<div class="row"><button id="copy">순위 복사</button><span class="note" id="copied" role="status"></span></div><textarea id="txt" aria-label="순위 글" readonly hidden></textarea>
+<form id="lock" class="row"><button type="button" id="open">점수 입력하기</button><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="비밀번호" aria-label="입력 비밀번호" hidden><button id="go" hidden>확인</button><span class="note" id="why" role="status"></span></form>
+<p class="note" id="state">불러오는 중</p>
+</section>
+<div>
+<style>
+.pts{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}.pts span{padding:4px 12px;border-radius:7px;font-weight:700;background:var(--card)}
+.pts .r1,.c.r1{background:var(--red);color:#fff}.pts .r2,.c.r2{background:var(--blue);color:#fff}.pts .r3,.c.r3{background:var(--teal);color:#fff}
+.t{background:var(--card);border-radius:14px;padding:10px 12px 12px;margin-bottom:10px}
+.h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;align-items:center}
+.h input[type=text]{width:100%;border:0;background:none;height:44px;padding:0;border-bottom:2px dashed var(--mute);border-radius:0}
+.h .n{font-weight:700;font-size:18px}.h .m{height:32px!important;font-size:16px;border:0!important;color:var(--mute)}
+input::placeholder{color:var(--mute);opacity:1;font-weight:400}
+.pay{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}.pay input{width:24px;height:24px;accent-color:var(--teal);margin:0}
+.two{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.h .num{font-size:30px;min-width:58px;text-align:right}
+.g{display:grid;gap:4px;margin-top:6px}
+.c{position:relative;height:52px;border-radius:8px;background:var(--cell);text-align:center;display:block}
+.c small{display:block;font-size:13px;line-height:1;padding-top:7px;opacity:.85}.c b{font-size:16px;line-height:1.5;white-space:nowrap}
+.c select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#dup{font-weight:700;margin-bottom:10px}#dup:empty{display:none}
+</style>
+<h2>게임별 등수</h2>
+<div class="pts"><span class="r1">1등 10점</span><span class="r2">2등 5점</span><span class="r3">3등 3점</span></div>
+<p id="dup" role="status"></p>
+<div id="teams"></div>
+<style>
+.set{margin-top:30px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#games{list-style:none;margin:10px 0 0;padding:0}
+#games li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,auto);gap:8px;align-items:center;min-height:46px;padding:6px 12px 6px 6px;border-radius:8px;background:var(--card);margin-bottom:4px}
+#games .num{font-size:22px;text-align:center}#games b,#games span{overflow-wrap:anywhere}#games .no{font-weight:400;color:var(--mute)}
+#join button{background:var(--card);color:var(--mute);text-decoration:line-through;padding:0 12px}#join button[aria-pressed=true]{background:var(--ink);color:var(--bg);text-decoration:none}
+</style>
+<section class="set"><h2>게임 목록</h2><p class="note">커플팀 칸에 적은 게임이 번호순으로 모여요.</p><ol id="games"></ol></section>
+<section class="set edit"><h2>참가 팀</h2><p class="note">누르면 빠지고, 다시 누르면 기록 그대로 돌아와요.</p><div class="row" id="join"></div>
+<div class="row"><button id="add">팀 추가</button></div></section>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i),P=[0,10,5,3];
+const BASE=['준성 도연','태흔 신혜','동준 경아','정석 은지','상진 상진','명규 명규','성준 여친','민지 남친','홍지 여친'];
+const URL_='https://riwewboluckcerrudydk.supabase.co/rest/v1/',KEY='sb_publishable_lqYEnrdx1q6iNl9VljSm4A_NgBO9Ty3'; // 공개용 키: 읽기만 되고, 쓰기는 비밀번호 필요
+const V={},dirty={},busy={};let ready=false,sig='',pin='';
+try{pin=localStorage.getItem('pin')||''}catch{}
+const H={apikey:KEY,'Content-Type':'application/json'};
+async function call(k,v,p=pin){const q=await fetch(URL_+'rpc/put_cell',{method:'POST',headers:H,body:JSON.stringify({pin:p,k,v})});if(!q.ok)throw Error(q.status);return q.json()}
+try{Object.assign(V,JSON.parse(localStorage.getItem('board2')||'{}'));Object.assign(dirty,JSON.parse(localStorage.getItem('unsent2')||'{}'))}catch{}
+function keep(){try{localStorage.setItem('board2',JSON.stringify(V));localStorage.setItem('unsent2',JSON.stringify(dirty))}catch{}}
+const val=(k,d)=>V[k]??d;
+const nT=()=>val('cfg_teams',9);
+const all=()=>Array.from({length:nT()},(_,i)=>i+1);
+const on=()=>all().filter(t=>!val('off_'+t,false));
+const mem=t=>val('m_'+t,BASE[t-1]??'');
+const name=t=>val('n_'+t,'').trim()||mem(t).trim()||t+'번 팀';
+const rk=(t,g)=>val('r_'+t+'_'+g,0);
+// 게임 번호 = 준비한 팀 번호. 빠진 팀의 게임도 등수가 있으면 남긴다.
+const gs=()=>all().filter(g=>!val('off_'+g,false)||all().some(t=>rk(t,g)));
+const no=g=>gs().indexOf(g)+1,gn=g=>val('g_'+g,'').trim();
+const total=t=>gs().reduce((s,g)=>s+P[rk(t,g)],0);
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function put(k,v){V[k]=v;dirty[k]=1;keep();paint();clearTimeout(put[k]);put[k]=setTimeout(()=>flush(k),/^[nmg]_/.test(k)?500:0)}
+async function flush(k,retry){
+  if(!pin||!ready||busy[k]||!dirty[k])return;
+  busy[k]=1;delete dirty[k];
+  try{const a=await call(k,V[k]);if(a!=='ok')throw a;keep();state('모두 저장됨')}
+  catch(e){dirty[k]=1;busy[k]=0;keep();
+    if(e==='bad'){lock();why('비밀번호를 다시 넣어 주세요.')}
+    if(e!=='bad'&&e!=='locked'&&!retry){setTimeout(()=>flush(k,1),900);return}
+    state('저장이 안 됐어요. 이 폰에는 남아 있고, 연결되면 다시 저장할게요.');return}
+  busy[k]=0;if(dirty[k])flush(k)}
+const state=s=>$('state').textContent=s;
+function field(k,ph,cls,lab){const i=el('input',cls);i.readOnly=!pin;i.type='text';i.id=k;i.placeholder=ph;i.setAttribute('aria-label',lab);i.maxLength=20;i.autocomplete='off';i.oninput=()=>put(k,i.value);return i}
+function build(){
+  $('teams').replaceChildren(...on().map(t=>{
+    const c=el('article','t'),h=el('div','h'),w=el('div','two'),l=el('label','pay'),p=el('input'),g=el('div','g');
+    w.append(field('n_'+t,pin?'팀 이름':'팀 이름 없음','n',t+'번 팀 이름'),field('g_'+t,pin?'게임 이름':'게임 미정','n',t+'번 팀이 준비한 게임 이름'));
+    p.type='checkbox';p.id='p_'+t;p.disabled=!pin;p.onchange=()=>put('p_'+t,p.checked);l.append(p,'회비');
+    const s=el('span','num');s.id='s_'+t;h.append(w,field('m_'+t,'두 사람 이름','m',t+'번 팀 멤버'),l,s);
+    g.style.gridTemplateColumns=`repeat(${gs().length>8?5:gs().length},minmax(0,1fr))`;
+    g.append(...gs().map(n=>{const b=el('label','c'),x=el('select');x.id='r_'+t+'_'+n;x.disabled=!pin;
+      ['등수 없음','1등 (10점)','2등 (5점)','3등 (3점)'].forEach((o,i)=>x.add(new Option(o,i)));
+      x.onchange=()=>put(x.id,+x.value);b.append(el('small','',no(n)),el('b'),x);return b}));
+    c.append(h,g);return c}));
+}
+function set(i,v){if(i&&document.activeElement!==i&&i.value!==v)i.value=v}
+function paint(){
+  const T=on(),G=gs(),s=T.join()+'|'+G.join();if(s!==sig){sig=s;build()}
+  for(const t of T){set($('n_'+t),val('n_'+t,''));set($('m_'+t),mem(t));$('p_'+t).checked=!!val('p_'+t,false);$('s_'+t).textContent=total(t)+'점';
+    for(const g of G){const x=$('r_'+t+'_'+g),r=rk(t,g);x.value=r;x.parentNode.className='c r'+r;x.previousSibling.textContent=r?r+'등':'–';x.setAttribute('aria-label',name(t)+' '+(gn(g)||no(g)+'번 게임')+' 등수')}}
+  for(const t of T)set($('g_'+t),val('g_'+t,''));
+  $('games').replaceChildren(...G.map(g=>{const l=el('li');l.append(el('span','num',no(g)),el('b',gn(g)?'':'no',gn(g)||'아직 안 적었어요'),el('span','note',name(g)));return l}));
+  const S=T.map(t=>({t,p:total(t)})).sort((a,b)=>b.p-a.p||a.t-b.t),max=S[0]?.p||0;
+  $('rank').replaceChildren(...S.map(o=>{const r=1+S.filter(q=>q.p>o.p).length,l=el('li',max&&r===1?'top':''),i=el('i');i.style.width=(max?o.p/max*100:0)+'%';
+    l.append(i,el('span','num',max?r:'–'),el('b','',name(o.t)),el('span','num',o.p+'점'));return l}));
+  const played=G.filter(g=>T.some(t=>rk(t,g)===1)).length;
+  $('prog').textContent=`게임 ${G.length}개 중 ${played}개 끝`;
+  $('paid').textContent=`회비 ${T.filter(t=>val('p_'+t,false)).length}/${T.length}팀`;
+  $('dup').textContent=G.flatMap(g=>[1,2,3].filter(r=>T.filter(t=>rk(t,g)===r).length>1).map(r=>`${no(g)}번 게임 ${r}등이 ${T.filter(t=>rk(t,g)===r).length}팀이에요.`)).join(' ');
+  $('join').replaceChildren(...all().map(t=>{const b=el('button','',name(t)),off=!!val('off_'+t,false);b.setAttribute('aria-pressed',!off);b.onclick=()=>put('off_'+t,!off);return b}));
+  $('add').disabled=nT()>19;
+}
+$('copy').onclick=async()=>{const S=on().map(t=>({t,p:total(t)})).sort((a,b)=>b.p-a.p||a.t-b.t);
+  const x=['커플 게임 순위',$('prog').textContent,'',...S.map(o=>`${1+S.filter(q=>q.p>o.p).length}위 ${name(o.t)} ${o.p}점`)].join('\n');
+  try{await navigator.clipboard.writeText(x);$('copied').textContent='복사했어요. 카톡에 붙여넣으세요.'}
+  catch{$('txt').hidden=false;$('txt').value=x;$('txt').select();$('copied').textContent='아래 글을 길게 눌러 복사하세요.'}};
+$('add').onclick=()=>put('cfg_teams',nT()+1);
+const why=t=>$('why').textContent=t;
+function mode(){document.body.className=pin?'':'view';$('open').textContent=pin?'입력 끝내기':'점수 입력하기';$('open').hidden=false;$('pin').hidden=$('go').hidden=true;sig='';paint()}
+function lock(){pin='';try{localStorage.removeItem('pin')}catch{}mode()}
+$('open').onclick=()=>{why('');if(pin)return lock();$('open').hidden=true;$('pin').hidden=$('go').hidden=false;$('pin').focus()};
+$('lock').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim();if(!p)return;why('확인 중');
+  try{const a=await call(null,null,p);if(a!=='ok'){why(a==='locked'?'너무 많이 틀렸어요. 10분 뒤에 다시 해 주세요.':'비밀번호가 달라요.');return}
+    pin=p;try{localStorage.setItem('pin',p)}catch{}$('pin').value='';why('');mode();again()}catch{why('연결이 안 돼요. 다시 눌러 주세요.')}};
+const again=()=>Object.keys(dirty).forEach(k=>flush(k));
+addEventListener('online',again);setInterval(again,15000);
+mode();
+// 3초마다 바뀐 칸만 받아온다. 20번에 한 번은 전체를 받는다.
+let last='',turn=0,pulling=0;
+async function pull(){
+  if(pulling||document.hidden)return;pulling=1;
+  try{const full=!last||turn++%20===0;
+    const q=await fetch(URL_+'cells?select=k,v,at&order=at'+(full?'':'&at=gte.'+encodeURIComponent(new Date(Date.parse(last)-5000).toISOString())),{headers:H,cache:'no-store',signal:AbortSignal.timeout?.(9000)});
+    if(!q.ok)throw 0;const d=await q.json();let ch=!ready;
+    if(full){const have=new Set(d.map(x=>x.k));for(const k of Object.keys(V))if(!have.has(k)&&!dirty[k]&&!busy[k]){delete V[k];ch=true}}
+    for(const x of d){if(!dirty[x.k]&&!busy[x.k]&&V[x.k]!==x.v){V[x.k]=x.v;ch=true}last=x.at}
+    ready=true;if(ch){keep();paint()}
+    if(!Object.keys(dirty).length)state(pin?'모두 저장됨':'점수가 바뀌면 바로 반영돼요.');else again()}
+  catch{state('연결이 끊겼어요. 다시 연결하는 중이에요.')}
+  pulling=0}
+pull();setInterval(pull,3000);document.addEventListener('visibilitychange',pull);
+}
+</script></body></html>
