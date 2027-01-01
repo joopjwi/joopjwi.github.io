@@ -59,10 +59,13 @@ input::placeholder{color:var(--mute);opacity:1;font-weight:400}
 .c{position:relative;height:52px;border-radius:8px;background:var(--cell);text-align:center;display:block}
 .c small{display:block;font-size:13px;line-height:1;padding-top:7px;opacity:.85}.c b{font-size:16px;line-height:1.5;white-space:nowrap}
 .c select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.c.bo{outline:2px dashed var(--ink);outline-offset:-2px}.c.bo.has{background:var(--ink);color:var(--bg)}.c.bo:focus-within{outline:3px solid var(--blue)}
+.c.bo input{width:100%;height:30px;padding:0;border:0;background:none;text-align:center;font-weight:700;font-size:16px;outline:0}.view .c.bo{pointer-events:none}.c.bo.has input::placeholder{color:inherit}
 #dup{font-weight:700;margin-bottom:10px}#dup:empty{display:none}
 </style>
 <h2>게임별 등수</h2>
 <div class="pts"><span class="r1">1등 10점</span><span class="r2">2등 5점</span><span class="r3">3등 3점</span></div>
+<p class="note edit" style="margin:-6px 0 12px">보너스 칸에는 점수를 숫자로 바로 적어요.</p>
 <p id="dup" role="status"></p>
 <div id="teams"></div>
 <style>
@@ -73,10 +76,11 @@ input::placeholder{color:var(--mute);opacity:1;font-weight:400}
 #games .grip::before{content:"";width:20px;height:14px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
 body:not(.view) #games li{grid-template-columns:30px minmax(0,1fr) minmax(0,auto) 44px;padding:2px 4px 2px 6px}
 #games .drag{position:relative;z-index:2;box-shadow:0 6px 18px #0006;outline:3px solid var(--blue)}
+#bonus{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;min-height:48px;padding:2px 12px 2px 6px;border-radius:8px;background:var(--card);outline:2px dashed var(--ink);outline-offset:-2px}#bonus .num{font-size:22px;text-align:center}#bonus input{border:0;background:none;height:44px;width:100%;font-weight:700;padding:0}
 #games .num{font-size:22px;text-align:center}#games b,#games span{overflow-wrap:anywhere}#games .no{font-weight:400;color:var(--mute)}
 #join button{background:var(--card);color:var(--mute);text-decoration:line-through;padding:0 12px}#join button[aria-pressed=true]{background:var(--ink);color:var(--bg);text-decoration:none}
 </style>
-<section class="set"><h2>게임 목록</h2><p class="note">커플팀 칸에 적은 게임이 번호순으로 모여요.<span class="edit"> 오른쪽 손잡이를 끌면 순서가 바뀌고, 넣은 점수는 그대로 따라가요.</span></p><ol id="games"></ol></section>
+<section class="set"><h2>게임 목록</h2><p class="note">커플팀 칸에 적은 게임이 번호순으로 모여요.<span class="edit"> 오른쪽 손잡이를 끌면 순서가 바뀌고, 넣은 점수는 그대로 따라가요.</span></p><ol id="games"></ol><div id="bonus"><span class="num" id="bno"></span></div></section>
 <section class="set edit"><h2>참가 팀</h2><p class="note">누르면 빠지고, 다시 누르면 기록 그대로 돌아와요.</p><div class="row" id="join"></div>
 <div class="row"><button id="add">팀 추가</button></div></section>
 </div></main>
@@ -102,9 +106,10 @@ const rk=(t,g)=>val('r_'+t+'_'+g,0);
 const ord=()=>String(val('cfg_order','')).split(',').map(Number).filter(Boolean);
 const gs=()=>{const o=ord(),at=g=>{const i=o.indexOf(g);return i<0?100+g:i};return all().filter(g=>!val('off_'+g,false)||all().some(t=>rk(t,g))).sort((a,b)=>at(a)-at(b))};
 const no=g=>gs().indexOf(g)+1,gn=g=>val('g_'+g,'').trim();
-const total=t=>gs().reduce((s,g)=>s+P[rk(t,g)],0);
+const bo=t=>+val('b_'+t,0)||0;
+const total=t=>gs().reduce((s,g)=>s+P[rk(t,g)],bo(t));
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function put(k,v){V[k]=v;dirty[k]=1;keep();paint();clearTimeout(put[k]);put[k]=setTimeout(()=>flush(k),/^[nmg]_/.test(k)?500:0)}
+function put(k,v){V[k]=v;dirty[k]=1;keep();paint();clearTimeout(put[k]);put[k]=setTimeout(()=>flush(k),/^[nmgb]_/.test(k)?500:0)}
 async function flush(k,retry){
   if(!pin||!ready||busy[k]||!dirty[k])return;
   busy[k]=1;delete dirty[k];
@@ -139,10 +144,12 @@ function build(){
     w.append(field('n_'+t,pin?'팀 이름':'팀 이름 없음','n',t+'번 팀 이름'),field('g_'+t,pin?'게임 이름':'게임 미정','n',t+'번 팀이 준비한 게임 이름'));
     p.type='checkbox';p.id='p_'+t;p.disabled=!pin;p.onchange=()=>put('p_'+t,p.checked);l.append(p,'회비');
     const s=el('span','num');s.id='s_'+t;h.append(w,field('m_'+t,'두 사람 이름','m',t+'번 팀 멤버'),l,s);
-    g.style.gridTemplateColumns=`repeat(${gs().length>8?5:gs().length},minmax(0,1fr))`;
+    g.style.gridTemplateColumns=`repeat(${gs().length>7?5:gs().length+1},minmax(0,1fr))`;
     g.append(...gs().map(n=>{const b=el('label','c'),x=el('select');x.id='r_'+t+'_'+n;x.disabled=!pin;
       ['등수 없음','1등 (10점)','2등 (5점)','3등 (3점)'].forEach((o,i)=>x.add(new Option(o,i)));
       x.onchange=()=>put(x.id,+x.value);b.append(el('small','',no(n)),el('b'),x);return b}));
+    const z=el('label','c bo'),y=el('input');y.type='text';y.inputMode='numeric';y.id='b_'+t;y.maxLength=3;y.placeholder='–';y.autocomplete='off';y.readOnly=!pin;
+    y.oninput=()=>{y.value=y.value.replace(/\D/g,'');put(y.id,+y.value||0)};y.onfocus=()=>y.select();z.append(el('small','','보너스'),y);g.append(z);
     c.append(h,g);return c}));
 }
 function set(i,v){if(i&&document.activeElement!==i&&i.value!==v)i.value=v}
@@ -153,11 +160,13 @@ function paint(){
   for(const t of T)set($('g_'+t),val('g_'+t,''));
   if(!drag)$('games').replaceChildren(...G.map(g=>{const l=el('li');l.dataset.g=g;l.append(el('span','num',no(g)),el('b',gn(g)?'':'no',gn(g)||'아직 안 적었어요'),el('span','note',name(g)));
     if(pin){const h=el('button','grip');h.type='button';h.setAttribute('aria-label',(gn(g)||name(g)+' 게임')+' 순서 바꾸기, 위아래 화살표로도 이동');h.onpointerdown=e=>grab(e,l);h.onkeydown=e=>nudge(e,g);l.append(h)}return l}));
+  for(const t of T){const y=$('b_'+t),v=bo(t);set(y,v?String(v):'');y.parentNode.classList.toggle('has',v>0);y.setAttribute('aria-label',name(t)+' 보너스 점수')}
+  $('bno').textContent=G.length+1;set($('g_0'),val('g_0',''));$('g_0').readOnly=!pin;
   const S=T.map(t=>({t,p:total(t)})).sort((a,b)=>b.p-a.p||a.t-b.t),max=S[0]?.p||0;
   $('rank').replaceChildren(...S.map(o=>{const r=1+S.filter(q=>q.p>o.p).length,l=el('li',max&&r===1?'top':''),i=el('i');i.style.width=(max?o.p/max*100:0)+'%';
     l.append(i,el('span','num',max?r:'–'),el('b','',name(o.t)),el('span','num',o.p+'점'));return l}));
-  const played=G.filter(g=>T.some(t=>rk(t,g)===1)).length;
-  $('prog').textContent=`게임 ${G.length}개 중 ${played}개 끝`;
+  const played=G.filter(g=>T.some(t=>rk(t,g)===1)).length+(T.some(t=>bo(t))?1:0);
+  $('prog').textContent=`게임 ${G.length+1}개 중 ${played}개 끝`;
   $('paid').textContent=`회비 ${T.filter(t=>val('p_'+t,false)).length}/${T.length}팀`;
   $('dup').textContent=G.flatMap(g=>[1,2,3].filter(r=>T.filter(t=>rk(t,g)===r).length>1).map(r=>`${no(g)}번 게임 ${r}등이 ${T.filter(t=>rk(t,g)===r).length}팀이에요.`)).join(' ');
   $('join').replaceChildren(...all().map(t=>{const b=el('button','',name(t)),off=!!val('off_'+t,false);b.setAttribute('aria-pressed',!off);b.onclick=()=>put('off_'+t,!off);return b}));
@@ -177,6 +186,7 @@ $('lock').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim();if
     pin=p;try{localStorage.setItem('pin',p)}catch{}$('pin').value='';why('');mode();again()}catch{why('연결이 안 돼요. 다시 눌러 주세요.')}};
 const again=()=>Object.keys(dirty).forEach(k=>flush(k));
 addEventListener('online',again);setInterval(again,15000);
+$('bonus').append(field('g_0','보너스 게임','','보너스 게임 이름'));
 mode();
 // 3초마다 바뀐 칸만 받아온다. 20번에 한 번은 전체를 받는다.
 let last='',turn=0,pulling=0;
