@@ -2,45 +2,45 @@
  "apiVersion": 1,
  "status": "ok",
  "dataDate": "2027-01-01",
- "updatedAt": "2027-01-01T07:28:13+09:00",
+ "updatedAt": "2027-01-01T10:38:58+09:00",
  "expiresAt": "2027-01-02T09:00:00+09:00",
  "maxPrice": 50000,
  "currency": "KRW",
  "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 updatedAt 기준이며 쿠팡에서 바뀔 수 있음. 이미지 저작권은 판매자에게 있음.",
- "selection": "curated",
+ "selection": "auto",
  "count": 5,
  "items": [
   {
    "rank": 1,
-   "productId": "9086009338",
-   "productName": "시크하우스 간편한 무타공 수납형 드라이기 거치대, 블랙, 1개",
-   "price": 6710,
-   "imageUrl": "https://ads-partners.coupang.com/image1/qtd6IP8fqiHvXqBaqvPEP39H5H2w_aSiqMtYXyd7637wT1m5VQ5jQQD2uyQfvR939Pw4nODb2ni_dm8jDYmrwI2arM0Fk-HnqiupHYP0XZwQPTWPkF5zoexY2mlBLEFH7jJXlpHIYT3gdlDQUj252Auj1OCuw1_Vz0YFJOII_LPvAJ8Wesa4HsH8Ya_ZIPqu-Hrd5opVZvfYRmFDdgfMXGE7vLDv9RXltbNGUajG_a8ctPe4nXe2biUMcxQASEUtOpSYWeTJF9_DJmgbZTgoHbHeXVDzD17Jt63DQu7rWs6Sp3elkqVbZ4k7Iwth6xB31F-rD7sQWhEgw1_kt6L-4y8TJJTVIC2GI32MEdM6-z1l2-z8L_R6bxN0jNtcxZwr3LvuyWr0eKupwN_rQabRJASSchTfMjZK_W7yo0yvtW7A7P6fF80po8WkzUQfKYpHZ7XNpJb380y7qSJv5-HEZcYTuHd2UpzrW07ZkhZbPXkL0Xbye5zY8GJwTmDUpo1JfdGj-2GhqaKALvDZTw33gHWxAJR3avgddp8lqzY-PN4a4KZdivbCHBSqwPj7kau8ue0qrcUMOryTXsVCXdtJ3kdoRhPp",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9086009338&itemId=26696248348&vendorItemId=89469723997&traceid=V0-153-96f11a54108fa74b&clickBeacon=7d7aa000-0569-11f2-97d3-d6e45a58bd13%7E3&requestid=20270101072823633180431384&token=31850C%7CMIXED&pt=1&slot=4",
-   "category": "신기한템",
-   "updatedAt": "2027-01-01T07:28:13+09:00",
-   "overallRank": 73,
-   "subCategory": "욕실 꿀템",
+   "productId": "7869554357",
+   "productName": "동원샘물 무라벨 생수, 500ml, 20개",
+   "price": 4410,
+   "imageUrl": "https://ads-partners.coupang.com/image1/QSE2vy12G8TWIQgoQYHstFOTr-PWA6T03vkS721HVVCQqMYVRG7awa-42J4X1vWrOszhKWO0RE3_ihKrqeayJkrENgYwq1lRHarQITDMfPGf1A6HeNoeum7a8quz7Cw0ydOBRBPO_4Vd1veGj0GjRgfYpqM3oOsuawD3fvRt9-w73mmbdRFWiq07grXHGSuKi2ziQHTeO-KjaANl3s5hMZrJ3vbyyKMgDr41uubpSRM-8gfzCmkWJ2KSa8pKqWoIXb-ac44VC0lOeUdbTl9KPpWRNOFGq8ErhndfaaWfXQtOcRifAbtzhhXfHJ7Qyx90mXm2FXEn4O80tmPmIlO_tjps0NlkXuf6C3QQI-u29MRDOeVrRpM2zQnYSefN4G-eI2OOhfGUQxd-eVWV1Oz3UZj8_xq8eFeLAZXq-02WVqgaawBq5YPZ26VfLO3XeRP96_gUxkmUqK0HJ6x0PSIxkrI1k_PapxLyk6lcU0NwR2iAFUUGdKpqdmDWl1l_b4E_cB1J0V4SoiPyqhH0IroN0TXKOG7sREU5",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7869554357&itemId=19206839621&vendorItemId=91037010826&traceid=V0-153-17c2a755e3c9640f&clickBeacon=1d1760c0-0584-11f2-9eb5-45f0443ab869%7E3&requestid=20270101103858350158272588&token=31850C%7CMIXED&pt=1&slot=6",
+   "category": "곳간 먹거리",
+   "updatedAt": "2027-01-01T10:38:58+09:00",
+   "overallRank": 2,
+   "subCategory": "생수",
    "shipping": {
-    "isRocket": true,
-    "isFreeShipping": false,
+    "isRocket": false,
+    "isFreeShipping": true,
     "shippingFee": null
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 4,
-    "keyword": "욕실 꿀템",
-    "joopjwiScore": 1.07
+    "coupangRank": 6,
+    "keyword": "생수",
+    "joopjwiScore": 1.45
    },
    "price_history": {
-    "previousPrice": 6710,
-    "previousPriceDate": "2026-12-28",
-    "dropPercent": 0,
-    "recentHighPrice": null,
-    "offPercent": 0
+    "previousPrice": 4490,
+    "previousPriceDate": "2026-12-31",
+    "dropPercent": 2,
+    "recentHighPrice": 8560,
+    "offPercent": 48
    },
    "tags": [
-    "궁금한 템",
+    "매일 쓰는 템",
     "만원 이하"
    ],
    "validation": {
@@ -53,15 +53,15 @@
   },
   {
    "rank": 2,
-   "productId": "7134558328",
-   "productName": "크리넥스 안심 3겹 키친타올",
-   "price": 6860,
-   "imageUrl": "https://image14.coupangcdn.com/image/retail/images/212202820595125-a3283e0c-7c03-4898-b6ae-731fc724862a.png",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7134558328&itemId=20247515510&vendorItemId=3158599929&traceid=V0-113-1640d8dc2891e05d&pt=0&slot=3",
-   "category": "곳간 살림",
-   "updatedAt": "2027-01-01T07:28:13+09:00",
-   "overallRank": 14,
-   "subCategory": "주방용품",
+   "productId": "6528172171",
+   "productName": "흙대파",
+   "price": 2900,
+   "imageUrl": "https://image8.coupangcdn.com/image/retail/images/4063320789843989-2f070b18-3886-4b8c-871b-2403227cfec9.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=6528172171&itemId=5911958170&vendorItemId=73210037048&traceid=V0-113-ea3e109dddeaf065&pt=0&slot=1",
+   "category": "곳간 먹거리",
+   "updatedAt": "2027-01-01T10:38:58+09:00",
+   "overallRank": 5,
+   "subCategory": "식품",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -69,16 +69,16 @@
    },
    "popularity": {
     "source": "coupang_best_category",
-    "coupangRank": 3,
+    "coupangRank": 1,
     "keyword": null,
-    "joopjwiScore": 1.28
+    "joopjwiScore": 1.38
    },
    "price_history": {
-    "previousPrice": 11820,
+    "previousPrice": 2800,
     "previousPriceDate": "2026-12-31",
-    "dropPercent": 42,
-    "recentHighPrice": null,
-    "offPercent": 0
+    "dropPercent": 0,
+    "recentHighPrice": 5780,
+    "offPercent": 50
    },
    "tags": [
     "만원 이하"
@@ -93,15 +93,15 @@
   },
   {
    "rank": 3,
-   "productId": "7718451619",
-   "productName": "[로켓프레시] 풀무원 쌀 떡국떡",
-   "price": 2500,
-   "imageUrl": "https://ads-partners.coupang.com/image1/2Wj1-ykWu2CW4u3P2Z4JkKAvfueOuNurZ08ZQk8ZBw73f62URG0Eigl8znZwAAnJ_IqqWXgvkgPvMS6zAA-eN0UCQb-izOmuv6Q5oxbbFBqxIUuq8YfTWaK15jWxezbpKZliLsCM-K25Se9mSOiKJYjuITYx8LNltr8EkDFdfwoG4eBlwQKlx6PsRzl8N_3ml2t8mkz3L-Cdnn1Vr4zO_C7qha3F9waxjCL2N6ikC3MbCmfJvOxgG0hXsFxjXRaEQuSgdP-SqxVKDd_JkKaVvKSSVVchs7QqEC0mNs3ArvD2Ehy8lxgGZyRUBE3cGA_D1394ATu60awXEvOkJfJJp1WdtPeBqfx2nwClXpZPWNmA12pI0_9yd85wyivldSVUOl1XxLH--fMj9nqsS2uNsjDSHS1YtVtd0v0FEGy5EBznieioGHELKFyEmaR3Ck4_KGt0DD2F6K3EjkadOkcPOcI8dD0N86Mo3vDhAhmRejrIEifQYJLoabCDzJ9v0T3Vkua2Y560Sxe41G45",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7718451619&itemId=20707985960&vendorItemId=87779110514&traceid=V0-153-e91ea11507225275&requestid=20270101072829632024440615&token=31850C%7CMIXED&pt=0&slot=1",
-   "category": "계절템",
-   "updatedAt": "2027-01-01T07:28:13+09:00",
-   "overallRank": 57,
-   "subCategory": "떡국떡",
+   "productId": "48172",
+   "productName": "페리오 뉴 후레쉬 알파 치약",
+   "price": 1290,
+   "imageUrl": "https://ads-partners.coupang.com/image1/dGX_QwDe5RvVY34LdCnu3aBE9zs3wmsfOgOVkQWwOGKp3UdYcazfYgGIr3AEzW0-sZ9tGNiWxgRvwW-j8NsDHorWr2QkZnNCxOwW602j1w6jveYrCakYFM1amb27kNKV1W-Acs39pPzk9IGr6tofKD7EUx8nCPoW99JvRCBAGviFvZ-Ldn6_MVgDEscKtwsjNaPnZNRxnq7cj8pMeCmyYaKXO-iPfmYM2q4jlIZNS_jDZ0it1ZH7PnOcJG-ZRT-l6OCDXdblT4OZHEjlpwreGv7tOPBDXRbDoPGThJvQ_O5UzQ4rT1GBBaxffitS4f8L4DdSTz39cylUQJUB3kaumlARqXZ5rqjLr9tDasx3FV8yFIcZD7rF1dq4KCeerwNsbQhYZ8i47Y1OwLAHm5idnKiSSOZ0k0EsdShT9fiyJiPFFW6SpHsKIdW1ZgP1GC--OqyF8Q_yasu71AChUZP13F6PUsmBCTKboSGkquQ6cskcJ-5xSsfTICijXUzvrqQItkry7LhaOfUeRdlvo-9xS1cTImBxk2L5dZfSdrpxpR82cpwE8Htz23Y81f-Uc3ElYzU8yt_RZmp5SA==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=48172&itemId=117534&vendorItemId=88352794283&traceid=V0-153-affe53097c8bfdd9&requestid=20270101103903868225907094&token=31850C%7CMIXED&pt=0&slot=10",
+   "category": "곳간 살림",
+   "updatedAt": "2027-01-01T10:38:58+09:00",
+   "overallRank": 9,
+   "subCategory": "치약",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
@@ -109,19 +109,19 @@
    },
    "popularity": {
     "source": "coupang_keyword_search",
-    "coupangRank": 1,
-    "keyword": "떡국떡",
-    "joopjwiScore": 1.1
+    "coupangRank": 10,
+    "keyword": "치약",
+    "joopjwiScore": 1.33
    },
    "price_history": {
-    "previousPrice": 2500,
-    "previousPriceDate": "2026-12-28",
-    "dropPercent": 0,
+    "previousPrice": 3640,
+    "previousPriceDate": "2026-12-26",
+    "dropPercent": 65,
     "recentHighPrice": null,
     "offPercent": 0
    },
    "tags": [
-    "계절템",
+    "매일 쓰는 템",
     "만원 이하"
    ],
    "validation": {
@@ -134,35 +134,34 @@
   },
   {
    "rank": 4,
-   "productId": "9515051799",
-   "productName": "nimin 욕실 물때 제거제 유리 물때 닦는 크림 화장실 거울 주방 샤워부스 주방 다용도 클리너,대용량",
-   "price": 8900,
-   "imageUrl": "https://ads-partners.coupang.com/image1/Wjl7tBzpxs2FjCvYWhDSnfRKkUjbIRVLzOLAYWlQ0P5SDsWuNfg4IoODeAuuIJ63-XOLz-RJwjhEXKhkm-zJ2sD1WBLC7xcYHprEpCjGv1M3JAH8pkrMP9AHO4N8lYuIPDPqVklxgaaG7xLE6UAg4TKC2iNjXHnKDcCLp6V_Z6UctxcEbjLrq1NmgXgVVr1IboMOIeBZXaiICcXUr3gnGpd8yykCGZrCjS9_C822GftfSOfys1jng0fnbx9_R_vK9Z3A7EPpY_BnfFuFdFUlh1YhHij4a0Ojra8E7Jdv19XalgoDdUv3RvtE5TPaR5kZ6-IiyA3MIQy12misU5LsbXl2-ib_1HJ5Om_lBm3uJQZW-mcm1PIQtmc3GzsxgyeSnmpijGJRmta3Tq6X7qgOciSRTTSxfkaBulf51H55fhtDvoNZHvz86NRghc-fQLj6RTPZwmaKl20lUOWipA21FQLnKMexEubwqfu_CpxiUwCboYOKpLsihoSlK6eKt4c9uzQonUkaUBm0mEUb8qj_t9bDALx5YfZQjppWXA9Jj4LYG-y_9qCLbn8KvEFYtKjIq5jfjhCQVqNm0ZT29C4I4nOOtrAaYCO2fISDNebEWQ==",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9515051799&itemId=28358481548&vendorItemId=94976541972&traceid=V0-153-c2594b8a135b398d&requestid=20270101072823633180431384&token=31850C%7CMIXED&pt=0&slot=5",
-   "category": "신기한템",
-   "updatedAt": "2027-01-01T07:28:13+09:00",
-   "overallRank": 79,
-   "subCategory": "욕실 꿀템",
+   "productId": "8255612928",
+   "productName": "코멧 손이 편한 위생장갑",
+   "price": 5280,
+   "imageUrl": "https://image13.coupangcdn.com/image/retail/images/526942403074766-9f48cebd-764c-49c0-b77a-76a38de541f2.jpg",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=8255612928&itemId=23774321269&vendorItemId=90798555812&traceid=V0-113-eedf29f11fed63c4&pt=0&slot=2",
+   "category": "곳간 살림",
+   "updatedAt": "2027-01-01T10:38:58+09:00",
+   "overallRank": 12,
+   "subCategory": "주방용품",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_keyword_search",
-    "coupangRank": 5,
-    "keyword": "욕실 꿀템",
-    "joopjwiScore": 1.06
+    "source": "coupang_best_category",
+    "coupangRank": 2,
+    "keyword": null,
+    "joopjwiScore": 1.29
    },
    "price_history": {
-    "previousPrice": 8900,
-    "previousPriceDate": "2026-12-28",
+    "previousPrice": 5280,
+    "previousPriceDate": "2026-12-31",
     "dropPercent": 0,
-    "recentHighPrice": null,
-    "offPercent": 0
+    "recentHighPrice": 10240,
+    "offPercent": 48
    },
    "tags": [
-    "궁금한 템",
     "만원 이하"
    ],
    "validation": {
@@ -175,34 +174,35 @@
   },
   {
    "rank": 5,
-   "productId": "7370852457",
-   "productName": "벡셀 알카라인 AA 건전지",
-   "price": 7850,
-   "imageUrl": "https://image7.coupangcdn.com/image/retail/images/1078146430561617-8522720d-73d1-4d63-a403-1e3b1f9e4bc6.jpg",
-   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=7370852457&itemId=19013340292&vendorItemId=3191160606&traceid=V0-113-127dcc7e8403d34b&pt=0&slot=3",
-   "category": "곳간 살림",
-   "updatedAt": "2027-01-01T07:28:13+09:00",
-   "overallRank": 15,
-   "subCategory": "홈인테리어",
+   "productId": "9174369730",
+   "productName": "존글로벌 다용도 보관함, 4개, 투명",
+   "price": 7990,
+   "imageUrl": "https://ads-partners.coupang.com/image1/pd80tM4cwxEo4nY4pc_kgYrM4yG9JXewGo31WoD97-ynPCr_GFOuPlQM5OPQFlOZZ_-HrzWPxr4wNDHPrqFN-YQcYLOlqlvb66XSXZHn1ONxsqBdSkvwH4d1rsBWH1M-SRM0DzHKWzqYWhKa96IXUymfgyAaZHPm_ORCx01MNw0Wr0L2EItr31NGY6IVJzvKe4arVXZSGX4K2Di2ZnAMJjYFnyg8e1lM5_nxdLnVwFmR1rIb59ZDs8rHzhLm6y9U8xImwpEzuOxrn_cF3Qn-s16dJlWNDpm_TtlAYg1dnngKMn6M0pqmGoQc6g69hCjNqKObQxv7b6ppEzyD2h8Q3ZYRQ7KC1W8aflm-dAgyyEG0vQpUyqRpceTtEAfrU-VJEQIaoJesa4ObDZ3fnIQt9kM34Mnx7nRxCI945VCIpp9opK_kJJlYFVs5LRh6I4Y5E5ecArUavf5KeTV2favt9bJKOkDnD4YyJQLEFp3qwXw0ZuBK1Ifb2dE6CILrb95BIetzr5E1pA==",
+   "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF7198996&pageKey=9174369730&itemId=27631955826&vendorItemId=94044785569&traceid=V0-153-2bcadb510196d7ad&clickBeacon=22cdc7c0-0584-11f2-9d9e-1eed592f46c4%7E3&requestid=20270101103907930225908134&token=31850C%7CMIXED&pt=1&slot=2",
+   "category": "신기한템",
+   "updatedAt": "2027-01-01T10:38:58+09:00",
+   "overallRank": 61,
+   "subCategory": "다용도 정리함",
    "shipping": {
     "isRocket": true,
     "isFreeShipping": false,
     "shippingFee": null
    },
    "popularity": {
-    "source": "coupang_best_category",
-    "coupangRank": 3,
-    "keyword": null,
-    "joopjwiScore": 1.28
+    "source": "coupang_keyword_search",
+    "coupangRank": 2,
+    "keyword": "다용도 정리함",
+    "joopjwiScore": 1.09
    },
    "price_history": {
-    "previousPrice": 13980,
-    "previousPriceDate": "2026-12-31",
-    "dropPercent": 44,
-    "recentHighPrice": 16900,
-    "offPercent": 54
+    "previousPrice": 7990,
+    "previousPriceDate": "2026-12-29",
+    "dropPercent": 0,
+    "recentHighPrice": null,
+    "offPercent": 0
    },
    "tags": [
+    "궁금한 템",
     "만원 이하"
    ],
    "validation": {
